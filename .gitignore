@@ -1,0 +1,10 @@
+node_modules/
+out/
+work/
+teardown/work/
+takes/
+kit/public/*/
+!kit/public/fonts/
+*.mp4
+*.wav
+__pycache__/

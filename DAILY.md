@@ -1,0 +1,107 @@
+# DAILY.md — one new Short a day for the RIU channel (Stick Man Clips)
+
+This file is the brief for the session that a scheduled task starts every morning. Follow it from top to bottom,
+unattended: nobody answers questions during the run. Reply to the user in Korean; the narration is in English.
+
+## The day's timetable (Korean time, Asia/Seoul)
+
+| When | What |
+|---|---|
+| about 10:30 | this session starts (scheduled task "daily film") |
+| 10:30–14:30 | make the film, version 1 to version 5 at most |
+| by 14:50 | today's film is on the `upload` branch (`video.mp4` + `meta.json`) |
+| 15:00 | a second scheduled task ("daily upload") posts it to YouTube through Zapier, public |
+
+If it is 14:30 and v5 isn't done, stop the loop and publish the best finished version. A late film is better than none,
+but never publish a version that hasn't been rendered and checked in full.
+
+## 0. Set up (about 1 minute)
+
+1. Attach and clone this repository with push access (add_repo `R1XIU/daily-short`, access push), into
+   `/home/user/daily-short`.
+2. `bash /home/user/daily-short/setup.sh` — the skills (style-short, reverse-video), `/opt/rv` (Python for the
+   measuring and sound scripts), `/opt/piper` (the voice), the kit's npm packages.
+3. Read the style-short skill (`~/.claude/skills/style-short/SKILL.md` and its `references/`) and follow its loop,
+   with the changes below. The reference channel is already torn down: the targets are in `kit/STYLE.md`, the two
+   piles in `kit/PILES.md`. Don't fetch or re-measure the reference videos.
+
+Every render needs:
+```
+export REMOTION_GL=swangle REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+PY=/opt/rv/bin/python
+```
+
+## 1. Topic and script (no approval needed: the user asked Claude to choose)
+
+- Pick a new topic: a "What happens if / Can you ... ?" science question with a surprising true answer. Not one in
+  `films/` (brain tickle, deepest ocean, black hole, Jupiter). Prefer a different field from the last film.
+- Check the facts. Write `films/NN-name/PILES.md` with a short fact check, as `films/04-jupiter/PILES.md` does.
+- Write the narration to the beat map in `kit/STYLE.md`: a strange-claim hook in the first second, "See," for the
+  background, Otto tries, a turn ("Surely..." / "Then..."), the answer, a one-line ending. About 210–221 words,
+  60–67 s. Otto and Mabel are the cast. Original lines only, never the reference channel's.
+
+## 2. The voice (free, local)
+
+```
+cd /home/user/daily-short/kit
+/opt/piper/bin/python -I scripts/local/piper_voice.py --film <name> --model /opt/piper/voice/en-us-lessac-medium.onnx --length 0.92
+```
+Aim for 200–211 words a minute while talking, longest gap under 0.25 s (adjust `--length` within 0.86–0.96).
+
+## 3. Build version 1
+
+- Make `kit/src/films/<name>/` from the closest earlier film (`kit/src/films/jupiter/` is the newest: its `film.ts`
+  machinery, `looks.ts`, `world.ts` helpers, the pod, the ship, the cast). Add it to `kit/src/films/index.ts`.
+- Times always from the words (`W`, `at(word, n)`), never raw seconds.
+- Sound: copy `kit/scripts/local/make_sound_jup.py` to `make_sound_<name>.py`, change its sections and events to the
+  new words, run it with `$PY -I`.
+- Render in parts from a snapshot (about 23 minutes):
+  `FILM=<name> ID=<Id> nohup bash scripts/local/render_snap.sh v1 0 3 > out/render_v1.log 2>&1 &`
+  then wait with a background until-loop (no sleep chains), then
+  `$PY -I scripts/mix.py --film <name> out/<name>/v1.mp4 out/<name>/v1_mix.mp4`.
+
+## 4. The loop: v2 … v5, then stop
+
+Each round, as the skill's `references/loop.md` says: measure ours
+(`RV=~/.claude/skills/reverse-video/scripts; export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1`,
+`$PY -I $RV/fetch.py <video> <new work folder>`, `$PY -I $RV/measure.py <folder>`, `$PY -I scripts/detail.py <video> --step 2`),
+look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, render the next version.
+
+- **Stop at v5.** Never render a v6.
+- One gap a round. A fix that doesn't move its number is undone.
+- Log every round in `films/NN-name/REVISIONS.md`, in Korean, with true times from `date -u` (write `@@END@@`, then
+  `sed -i "s/@@END@@/$(date -u +%H:%M)/"`).
+- The yours pile (Otto and Mabel, the pastel palette, Fredoka, the coded music, the Piper voice) never moves towards
+  the reference channel.
+
+## 5. Publish (by 14:50 KST)
+
+1. Compress the final mix under GitHub's 100 MB file limit:
+   `ffmpeg -y -i <final_mix.mp4> -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart video.mp4`
+   (about 65 MB for 64 s).
+2. Write `meta.json`:
+   ```json
+   {"date": "YYYY-MM-DD (Korean date)", "title": "<the question, under 70 characters> #shorts",
+    "description": "<two plain sentences on the answer>\n\n#shorts #science #space", "tags": ["shorts", "science", "..."],
+    "version": "v5"}
+   ```
+3. Put both on the `upload` branch as a single fresh commit (an orphan branch, force-pushed, so old videos don't pile
+   up in the repository):
+   ```
+   cd /tmp && rm -rf up && mkdir up && cd up && git init -q -b upload && cp <video.mp4> <meta.json> .
+   git add . && git commit -qm "Film for YYYY-MM-DD" && git remote add origin https://github.com/R1XIU/daily-short
+   git push -f origin upload
+   ```
+   Check `https://raw.githubusercontent.com/R1XIU/daily-short/upload/meta.json` shows today's date.
+4. On `main`: commit `kit/src/films/<name>/`, `kit/scripts/local/make_sound_<name>.py`, the `index.ts` change and
+   `films/NN-name/` (script.txt, PILES.md, REVISIONS.md). No videos, no wav files on `main`. Push `main`.
+5. Send the final video to the user (SendUserFile) with a few Korean lines: the topic, the numbers against the
+   targets, what's left.
+
+## Rules
+
+- No paid services (ElevenLabs, Higgsfield, Krea, anything with credits) and no new accounts.
+- Never use or propose the host `us.aws.cdn.hf.co`.
+- Don't upload to YouTube from this session: the 15:00 task does that.
+- Stop only processes this session started.
+- Keep the user's personal details out of commits, files and requests to outside services.
