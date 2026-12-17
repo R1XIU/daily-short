@@ -79,12 +79,19 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
 1. Compress the final mix under GitHub's 100 MB file limit:
    `ffmpeg -y -i <final_mix.mp4> -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart video.mp4`
    (about 65 MB for 64 s).
-2. Write `meta.json`:
+2. Write `meta.json` — the title, description and hashtags are Claude's job (the user asked for all three):
    ```json
-   {"date": "YYYY-MM-DD (Korean date)", "title": "<the question, under 70 characters> #shorts",
-    "description": "<two plain sentences on the answer>\n\n#shorts #science #space", "tags": ["shorts", "science", "..."],
+   {"date": "YYYY-MM-DD (Korean date)",
+    "title": "<the film's question, as in the hook> #shorts",
+    "description": "<2-3 plain sentences: the surprising answer and one fact from the film>\n\n#shorts #science #<topic> #<field>",
+    "tags": ["shorts", "science", "<topic>", "..."],
     "version": "v5"}
    ```
+   - **Title:** the question the film answers, in English, under 70 characters with " #shorts" at the end, like
+     "Can You Land on Jupiter? #shorts". No clickbait the film doesn't pay off; true to the facts in PILES.md.
+   - **Description:** English, 2-3 short sentences, no spoilers of jokes, then a blank line and 3-5 hashtags,
+     `#shorts` first, then `#science` and topic hashtags (`#space`, `#ocean`, `#brain`...). No links, no names.
+   - **Tags:** 8-12 lower-case keywords a viewer would search for (the topic, the field, the key facts).
 3. Put both on the `upload` branch as a single fresh commit (an orphan branch, force-pushed, so old videos don't pile
    up in the repository):
    ```
