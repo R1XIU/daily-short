@@ -7,18 +7,18 @@ unattended: nobody answers questions during the run. Reply to the user in Korean
 
 | When | What |
 |---|---|
-| about 10:30 | this session starts (scheduled task "daily film") |
-| 10:30–14:30 | make the film, version 1 to version 5 at most |
-| by 14:50 | today's film is on the `upload` branch (`video.mp4` + `meta.json`) |
-| 15:00 | a second scheduled task ("daily upload") posts it to YouTube through Zapier, public |
+| 10:20 | the scheduled task "daily film (this session)" wakes the setup session (it holds push access to this repository and the Zapier connector) |
+| 10:20–14:30 | make the film, version 1 to version 5 at most |
+| by 14:50 | today's film is on the `upload` branch (`video.mp4` + `post.json`) |
+| 15:00 | "daily upload (this session)" wakes the same session, which posts it to YouTube through Zapier, public (`UPLOAD.md`) |
 
 If it is 14:30 and v5 isn't done, stop the loop and publish the best finished version. A late film is better than none,
 but never publish a version that hasn't been rendered and checked in full.
 
 ## 0. Set up (about 1 minute)
 
-1. Attach and clone this repository with push access (add_repo `R1XIU/daily-short`, access push), into
-   `/home/user/daily-short`.
+1. The repository is attached to this session with push access. If `/home/user/daily-short` is missing (a fresh
+   container), clone `https://github.com/R1XIU/daily-short` there; otherwise `git -C /home/user/daily-short pull --ff-only`.
 2. `bash /home/user/daily-short/setup.sh` — the skills (style-short, reverse-video), `/opt/rv` (Python for the
    measuring and sound scripts), `/opt/piper` (the voice), the kit's npm packages.
 3. Read the style-short skill (`~/.claude/skills/style-short/SKILL.md` and its `references/`) and follow its loop,
@@ -79,7 +79,7 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
 1. Compress the final mix under GitHub's 100 MB file limit:
    `ffmpeg -y -i <final_mix.mp4> -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart video.mp4`
    (about 65 MB for 64 s).
-2. Write `meta.json` — the title, description and hashtags are Claude's job (the user asked for all three):
+2. Write `post.json` (not `meta.json`: an old scheduled task reads that name) — the title, description and hashtags are Claude's job (the user asked for all three):
    ```json
    {"date": "YYYY-MM-DD (Korean date)",
     "title": "<the film's question, as in the hook> #shorts",
@@ -95,11 +95,11 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
 3. Put both on the `upload` branch as a single fresh commit (an orphan branch, force-pushed, so old videos don't pile
    up in the repository):
    ```
-   cd /tmp && rm -rf up && mkdir up && cd up && git init -q -b upload && cp <video.mp4> <meta.json> .
+   cd /tmp && rm -rf up && mkdir up && cd up && git init -q -b upload && cp <video.mp4> <post.json> .
    git add . && git commit -qm "Film for YYYY-MM-DD" && git remote add origin https://github.com/R1XIU/daily-short
    git push -f origin upload
    ```
-   Check `https://raw.githubusercontent.com/R1XIU/daily-short/upload/meta.json` shows today's date.
+   Check `https://raw.githubusercontent.com/R1XIU/daily-short/upload/post.json` shows today's date.
 4. On `main`: commit `kit/src/films/<name>/`, `kit/scripts/local/make_sound_<name>.py`, the `index.ts` change and
    `films/NN-name/` (script.txt, PILES.md, REVISIONS.md). No videos, no wav files on `main`. Push `main`.
 5. Send the final video to the user (SendUserFile) with a few Korean lines: the topic, the numbers against the
@@ -109,6 +109,6 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
 
 - No paid services (ElevenLabs, Higgsfield, Krea, anything with credits) and no new accounts.
 - Never use or propose the host `us.aws.cdn.hf.co`.
-- Don't upload to YouTube from this session: the 15:00 task does that.
+- Don't upload to YouTube before 15:00: the 15:00 wake-up does that, once, following `UPLOAD.md`.
 - Stop only processes this session started.
 - Keep the user's personal details out of commits, files and requests to outside services.
