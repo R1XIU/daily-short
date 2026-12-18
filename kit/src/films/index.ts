@@ -1,8 +1,9 @@
 // Every film in this project. A new film: copy films/starter (the minimal template, a day and a night look) or
 // films/mill (the full worked example) to films/<name>, then add it here.
 import { FilmDef } from '../types';
+import { earth } from './earth';
 import { jupiter } from './jupiter';
 import { mill } from './mill';
 import { starterDay, starterNight } from './starter';
 
-export const FILMS: FilmDef[] = [jupiter, mill, starterDay, starterNight];
+export const FILMS: FilmDef[] = [earth, jupiter, mill, starterDay, starterNight];
