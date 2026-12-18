@@ -380,10 +380,11 @@ function shots(): Shot[] {
       a: W.size0 + 0.04, b: W.see - 0.06, look: CITY,
       hand: 0.9,
       cam: (t) => {
-        const p = ottoCity(t);
-        const land = t > W.and0 ? smoothstep(W.and0, W.see, t) : 0;
-        const off = V(0.75, 0.22, 0.9).lerp(V(0.9, 0.55, 1.6), land);
-        return shake({ pos: V(p.x, Math.max(p.y, TOWER.y), p.z).add(off), tgt: V(p.x, Math.max(p.y, TOWER.y), p.z).add(V(-0.1, 0.06, 0)), fov: 54 }, t, W.and0, 0.02, 6);
+        // round 1 (cuts): the camera no longer stops dead when he lands (v1 counted a cut at 3.4 s): it slows onto the
+        // landing spot over the last second of the fall
+        const q = ottoCity(t).lerp(ottoCity(W.and0 + 0.001), smoothstep(W.and0 - 1.1, W.and0 + 0.15, t));
+        const off = V(0.75, 0.22, 0.9).lerp(V(0.9, 0.55, 1.6), smoothstep(W.and0 - 0.8, W.see, t));
+        return shake({ pos: q.clone().add(off), tgt: q.clone().add(V(-0.1, 0.06, 0)), fov: 54 }, t, W.and0, 0.02, 6);
       },
       act: (t, f) => {
         const p = ottoCity(t);
@@ -520,10 +521,10 @@ function shots(): Shot[] {
       a: W.drifts, b: W.an2 - 0.06, look: MICRO_LOOK,
       hand: 0.6,
       cam: (t) => {
-        const p = ottoTable(t);
         const k = smoothstep(W.slowly, W.lands, t);
+        // round 1 (cuts): slows onto the landing spot (v1 counted a cut at 26.8 s)
+        const q = ottoTable(t).lerp(ottoTable(W.lands + 0.001), smoothstep(W.lands - 1.2, W.lands + 0.15, t));
         const off = V(2.6, 4.0, 5.0).lerp(V(1.6, 1.5, 4.6), k);
-        const q = V(p.x, Math.max(p.y, MICRO.y), p.z);
         return { pos: q.clone().add(off), tgt: q.clone().add(V(0, lerp(-2.5, 0.7, k), 0)), fov: 54 };
       },
       act: (t, f) => {
@@ -540,10 +541,9 @@ function shots(): Shot[] {
       a: W.an2 - 0.06, b: W.starts + 0.07, look: CITY,
       hand: 0.8,
       cam: (t) => {
-        const p = antCity(t);
-        const land = smoothstep(W.walk1 - 0.2, W.too, t);
-        const off = V(-0.7, 0.25, 0.85).lerp(V(-0.6, 0.45, 1.3), land);
-        const q = V(p.x, Math.max(p.y, TOWER.y), p.z);
+        // round 1 (cuts): slows onto the landing spot (v1 counted a cut at 30.9 s)
+        const q = antCity(t).lerp(antCity(W.walk1 + 0.001), smoothstep(W.walk1 - 1.1, W.walk1 + 0.15, t));
+        const off = V(-0.7, 0.25, 0.85).lerp(V(-0.6, 0.45, 1.3), smoothstep(W.walk1 - 0.8, W.too, t));
         return shake({ pos: q.clone().add(off), tgt: q.clone().add(V(0.1, 0.05, 0)), fov: 52 }, t, W.walk1, 0.015, 6);
       },
       act: (t, f) => {
@@ -668,7 +668,7 @@ function shots(): Shot[] {
         const pos = MABEL_BACK.clone().add(V(0.3, 1.05, 0.2));
         const beam = smoothstep(W.zaps - 0.05, W.zaps + 0.1, t) * (1 - smoothstep(W.size2, W.size2 + 0.3, t));
         f.world.ray({ pos, to: OTTO_Y.clone().add(V(0, 0.2, 0)), beam, t });
-        f.world.zap({ pos: OTTO_Y.clone().add(V(0, 0.6, 0)), k: beam, t, size: 0.9 });
+        f.world.zap({ pos: OTTO_Y.clone().add(V(0, 0.6, 0)), k: beam, t, size: 0.45 }); // round 1 (cuts): a smaller flash (v1 counted it as a cut at 54.6 s)
         const s = lerp(0.03, 1, easeOutBackish(remap(t, W.back, W.size2)));
         f.put('mabel', MABEL_BACK, { face: t < W.size2 ? 'determined' : 'laugh', arms: 'point', look: 0.5 }, true);
         f.put('otto', OTTO_Y, { face: t < W.size2 ? 'shock' : 'laugh', arms: t < W.size2 ? 'up' : 'wave', phase: t, look: -0.5, shake: t > W.size2 ? 1.5 : 0 }, false, { sx: s, sy: s });
