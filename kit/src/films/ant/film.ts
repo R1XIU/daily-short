@@ -366,7 +366,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ the hook: a tiny Otto steps off a skyscraper
     {
       id: 'hook: off the roof',
-      a: 0, b: W.size0 + 0.04, look: CITY,
+      a: 0, b: W.size0, look: CITY, // round 4 (short shots): the first cut at 0.94 s (v4 measured 1.0, not under a second)
       hand: 0.8,
       // behind him on the roof, looking over the edge to the street far below
       cam: (t) => ({ pos: ROOF_EDGE.clone().add(move(t, 0, 1, V(0.8, 0.32, 0.9), V(0.7, 0.24, 0.8), easeOutCubic)), tgt: ROOF_EDGE.clone().add(V(-0.05, -0.3, 0.15)), fov: 56 }),
@@ -377,7 +377,7 @@ function shots(): Shot[] {
     },
     {
       id: 'down past the glass; lands; walks away',
-      a: W.size0 + 0.04, b: W.see - 0.06, look: CITY,
+      a: W.size0, b: W.see - 0.06, look: CITY,
       hand: 0.9,
       cam: (t) => {
         // round 1 (cuts): the camera no longer stops dead when he lands (v1 counted a cut at 3.4 s): it slows onto the
@@ -661,13 +661,27 @@ function shots(): Shot[] {
     },
     // ------------------------------------------------ Mabel zaps him back to normal size
     {
+      // round 4 (short shots): a quick insert first, up at Mabel from where tiny Otto stands, as she fires
+      id: 'insert: Mabel fires',
+      a: W.mabel1 - 0.06, b: W.zaps + 0.3, look: YARD_RAIN,
+      hand: 1.1,
+      cam: (t) => shake({ pos: OTTO_Y.clone().add(move(t, W.mabel1, W.zaps + 0.3, V(0.3, 0.3, 1.9), V(0.2, 0.28, 1.7))), tgt: MABEL_BACK.clone().add(V(0.25, 0.85, 0)), fov: 50 }, t, W.zaps, 0.03, 5),
+      act: (t, f) => {
+        f.world.yard(t);
+        const pos = MABEL_BACK.clone().add(V(0.45, 0.85, 0.25));
+        const beam = smoothstep(W.zaps - 0.05, W.zaps + 0.1, t);
+        f.world.ray({ pos, to: OTTO_Y.clone().add(V(0, 0.05, 0)), beam, t });
+        f.put('mabel', MABEL_BACK, { face: 'determined', arms: 'point', look: 0.3 }, false);
+      },
+    },
+    {
       id: 'Mabel zaps him back',
-      a: W.mabel1 - 0.06, b: W.so2 - 0.06, look: YARD_RAIN,
+      a: W.zaps + 0.3, b: W.so2 - 0.06, look: YARD_RAIN,
       hand: 0.8,
       cam: (t) => shake({ pos: OTTO_Y.clone().add(move(t, W.mabel1, W.so2, V(1.8, 1.6, 4.4), V(1.4, 1.4, 3.8), easeInOutSine)), tgt: OTTO_Y.clone().add(V(-0.7, 0.8, -0.3)), fov: 52 }, t, W.normal - 0.1, 0.04, 4),
       act: (t, f) => {
         f.world.yard(t);
-        const pos = MABEL_BACK.clone().add(V(0.3, 1.05, 0.2));
+        const pos = MABEL_BACK.clone().add(V(0.45, 0.85, 0.25));
         const beam = smoothstep(W.zaps - 0.05, W.zaps + 0.1, t) * (1 - smoothstep(W.size2, W.size2 + 0.3, t));
         f.world.ray({ pos, to: OTTO_Y.clone().add(V(0, 0.2, 0)), beam, t });
         f.world.zap({ pos: OTTO_Y.clone().add(V(0, 0.6, 0)), k: beam, t, size: 0.45 }); // round 1 (cuts): a smaller flash (v1 counted it as a cut at 54.6 s)
@@ -679,7 +693,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ so: what happens if you shrink to the size of an ant?
     {
       id: 'so: the ant in the grass',
-      a: W.so2 - 0.06, b: W.falling - 0.06, look: MICRO_LOOK,
+      a: W.so2 - 0.06, b: W.falling - 0.02, look: MICRO_LOOK,
       hand: 0.6,
       cam: keyPath([
         K(W.so2 - 0.06, MICRO.clone().add(V(-4, 2.4, 9.5)), MICRO.clone().add(V(1.5, 1.2, 0)), 54),
@@ -694,7 +708,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ falling is easy
     {
       id: 'falling is easy',
-      a: W.falling - 0.06, b: W.rain1 - 0.08, look: CITY,
+      a: W.falling - 0.02, b: W.rain1 - 0.12, look: CITY, // round 4: 0.92 s (v4 measured 1.0)
       hand: 0.7,
       cam: (t) => {
         const p = ottoAir(t);
@@ -709,7 +723,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ rain is the danger
     {
       id: 'rain is the danger',
-      a: W.rain1 - 0.08, b: W.end, look: RAIN,
+      a: W.rain1 - 0.12, b: W.end, look: RAIN,
       hand: 0.6,
       cam: (t) => ({ pos: UNDER.clone().add(move(t, W.rain1, W.end, V(2.8, 0.6, 6.4), V(2.2, 0.7, 5.6), easeInOutSine)), tgt: UNDER.clone().add(V(-0.6, 2.9, 0)), fov: 60 }),
       act: (t, f) => {
@@ -722,6 +736,8 @@ function shots(): Shot[] {
   joinAt(S, 'to the edge of the table', W.he1 + 0.1, 0.9);
   // the drop's fall into its slam: one move
   joinAt(S, 'it slams', W.at0, 0.6);
+  // round 4: the food beat joins the cold shot (same place) as one move, so the Mabel insert adds no cut
+  joinAt(S, 'waits; cold', W.eat - 0.06, 0.9);
   // every shot must start where the one before ends and run forwards
   S.forEach((x, i) => {
     if (!(x.b > x.a) || (i > 0 && Math.abs(x.a - S[i - 1].b) > 1e-6)) throw new Error(`ant: shot "${x.id}" runs ${x.a.toFixed(2)}-${x.b.toFixed(2)}, after one ending at ${i > 0 ? S[i - 1].b.toFixed(2) : '-'}`);
