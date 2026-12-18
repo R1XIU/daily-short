@@ -287,7 +287,7 @@ function ottoCity(t: number) {
   const p = ROOF_EDGE.clone();
   if (t < STEP) return p;
   const land = W.and0;
-  const out = Math.min(t - STEP, 0.6) * 0.75; // he steps out off the parapet and keeps clear of the glass
+  const out = Math.min(t - STEP, 0.6) * 2.0; // he steps out off the parapet and keeps clear of the glass (1.2 m)
   if (t < land) {
     const u = remap(t, STEP, land);
     // slow at first, then a steady drift: the air holds him at a gentle speed (terminal velocity)
@@ -295,7 +295,7 @@ function ottoCity(t: number) {
     return V(p.x + 0.06 * Math.sin(t * 5), y, p.z + out);
   }
   const walk = Math.max(0, t - W.walk0) * 0.45;
-  return V(p.x + walk, TOWER.y, p.z + 0.45);
+  return V(p.x + walk, TOWER.y, p.z + 1.2);
 }
 /** the air shot: tiny Otto in mid-air in front of the glass, drifting gently down */
 const AIR_AT = TOWER.clone().add(V(3.2, 26, 0.8));
@@ -307,9 +307,9 @@ function antCity(t: number) {
   const land = W.walk1;
   if (t < land) {
     const u = remap(t, t0, land);
-    return V(ANT_TOP.x + 0.05 * Math.sin(t * 6), ANT_TOP.y * (1 - (0.25 * u * u + 0.75 * u)) + TOWER.y * 0, ANT_TOP.z + 0.5);
+    return V(ANT_TOP.x + 0.05 * Math.sin(t * 6), ANT_TOP.y * (1 - (0.25 * u * u + 0.75 * u)) + TOWER.y * 0, ANT_TOP.z + 1.2);
   }
-  return V(ANT_TOP.x + (t - land) * 0.32, TOWER.y + 0.02, ANT_TOP.z + 0.5);
+  return V(ANT_TOP.x + (t - land) * 0.32, TOWER.y + 0.02, ANT_TOP.z + 1.2);
 }
 // the garden at our size
 const OTTO_Y = YARD.clone().add(V(1.2, 0, 0.6));
@@ -383,7 +383,9 @@ function shots(): Shot[] {
         // round 1 (cuts): the camera no longer stops dead when he lands (v1 counted a cut at 3.4 s): it slows onto the
         // landing spot over the last second of the fall
         const q = ottoCity(t).lerp(ottoCity(W.and0 + 0.001), smoothstep(W.and0 - 1.1, W.and0 + 0.15, t));
-        const off = V(0.75, 0.22, 0.9).lerp(V(0.9, 0.55, 1.6), smoothstep(W.and0 - 0.8, W.see, t));
+        // round 3 (cuts): v3 counted 10 cuts in this fall, the glass sweeping past; the camera now sits between him and the
+        // glass and looks out over the city, which moves past slowly
+        const off = V(0.25, 0.28, -0.8).lerp(V(0.5, 0.5, -1.0), smoothstep(W.and0 - 0.8, W.see, t));
         return shake({ pos: q.clone().add(off), tgt: q.clone().add(V(-0.1, 0.06, 0)), fov: 54 }, t, W.and0, 0.02, 6);
       },
       act: (t, f) => {
@@ -543,7 +545,7 @@ function shots(): Shot[] {
       cam: (t) => {
         // round 1 (cuts): slows onto the landing spot (v1 counted a cut at 30.9 s)
         const q = antCity(t).lerp(antCity(W.walk1 + 0.001), smoothstep(W.walk1 - 1.1, W.walk1 + 0.15, t));
-        const off = V(-0.7, 0.25, 0.85).lerp(V(-0.6, 0.45, 1.3), smoothstep(W.walk1 - 0.8, W.too, t));
+        const off = V(-0.3, 0.25, -0.75).lerp(V(-0.5, 0.42, -0.95), smoothstep(W.walk1 - 0.8, W.too, t)); // round 3: looks out, as his fall
         return shake({ pos: q.clone().add(off), tgt: q.clone().add(V(0.1, 0.05, 0)), fov: 52 }, t, W.walk1, 0.015, 6);
       },
       act: (t, f) => {

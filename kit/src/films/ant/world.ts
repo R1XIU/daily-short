@@ -345,12 +345,14 @@ function glassTex() {
     c.beginPath();
     c.moveTo(60, 0); c.lineTo(180, 0); c.lineTo(20, 1024); c.lineTo(-100, 1024);
     c.fill();
-    c.fillStyle = PAL.cream;
+    // round 3 (cuts): v3's harder grade made the cream frames and ink lines sweeping past in the falls count as 16 cuts;
+    // the frames are now a pale blue just off the glass, the lines a soft blue-grey, so the fall reads as glass, not flicker
+    c.fillStyle = '#d4ecf6';
     c.fillRect(0, 0, 512, 70); // the floor's slab
     c.fillRect(0, 0, 26, 1024);
     c.fillRect(486, 0, 26, 1024);
-    c.strokeStyle = PAL.ink;
-    c.lineWidth = 8;
+    c.strokeStyle = '#7fa8c8';
+    c.lineWidth = 5;
     c.strokeRect(0, 0, 512, 1024);
     c.beginPath();
     c.moveTo(0, 70); c.lineTo(512, 70);
@@ -795,7 +797,7 @@ export function buildWorld(scene: THREE.Scene): World {
       const d = 70 + r() * 60;
       const h = 30 + r() * 70;
       const w = 14 + r() * 14;
-      const t = new THREE.MeshStandardMaterial({ map: gt.clone(), color: cols[i % cols.length], roughness: 0.4 });
+      const t = new THREE.MeshStandardMaterial({ map: gt.clone(), color: new THREE.Color(cols[i % cols.length]).lerp(new THREE.Color('#ffffff'), 0.45), roughness: 0.4 }); // round 3: seen now in the falls; pale, not navy
       t.map!.repeat.set(w / 4, h / 3.5);
       t.map!.needsUpdate = true;
       mesh(new THREE.BoxGeometry(w, h, w), t, towerG, Math.cos(a) * d, h / 2, Math.sin(a) * d + 20);
@@ -807,7 +809,7 @@ export function buildWorld(scene: THREE.Scene): World {
     mesh(pv, slabs, towerG, 0, 0.01, 7, false).castShadow = false;
     mesh(new THREE.BoxGeometry(60, 0.18, 0.4), flat('#bfb8c4'), towerG, 0, 0.09, 14.2);
     const road = new THREE.PlaneGeometry(260, 260).rotateX(-Math.PI / 2);
-    mesh(road, flat('#8a8298', 0.9), towerG, 0, -0.05, 0, false).castShadow = false;
+    mesh(road, flat('#bdb4cc', 0.9), towerG, 0, -0.05, 0, false).castShadow = false;
     // a lamp post and a bench by the door
     mesh(new THREE.CylinderGeometry(0.08, 0.1, 4.5, 10), flat('#5a4a6a'), towerG, 6, 2.25, 12);
     mesh(new THREE.SphereGeometry(0.3, 14, 10), glowMat('#fff2c8', 1.3), towerG, 6, 4.6, 12, false);
