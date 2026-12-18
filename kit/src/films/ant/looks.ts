@@ -83,7 +83,10 @@ export const COLD: Look = {
 // round 1 (brightness): gamma 1.92 -> 2.15 as well (exposure sits before the tone curve and moves the mean little)
 // round 3 (range): v2 whites 0.754 and blacks 0.058 (Ricks 0.89-0.94, 0.09-0.11) with the mean in range (0.433):
 // white point up (gain 1.19 -> 1.4), blacks up (lift 0.6 -> 1.3), mids down (gamma 2.15 -> 2.6) to hold the mean
-export const TRIM: Partial<Grade> = { exposure: 1, gamma: 2.6, lift: 1.3, contrast: 1.07, sat: 0.95, gain: 1.4 };
+// round 2 (range): v2 brightness 0.543, blacks 0.183, whites 0.843 (Ricks 0.25-0.48, 0.09-0.11, 0.89-0.94): the Earth trim
+// lifted the blacks for its dark space shots; this film is daylight. Exposure down, lift down, contrast and mids down,
+// white point up, saturation down (tried on 19 stills: 0.415 / 0.120 / 0.806 / 0.562 before the last gain and sat step)
+export const TRIM: Partial<Grade> = { exposure: 0.8, gamma: 3.5, lift: 0.2, contrast: 1.35, sat: 0.7, gain: 1.9 };
 
 /** The image-based light, one map per kind (soft fill and gloss). */
 export function skyLight(renderer: THREE.WebGLRenderer): Record<EnvKind, THREE.Texture> {
