@@ -42,19 +42,26 @@ PY=/opt/rv/bin/python
 
 ## 2. The voice (free, local)
 
+The voice is **Piper ryan-high** (a US man), the voice of the channel's first video (the brain film, uploaded as its
+v9; the user asked on 2026-12-19 for that voice on every new film). Not lessac: that was the woman's voice of the
+films from the ocean to the ant.
+
 ```
 cd /home/user/daily-short/kit
-/opt/piper/bin/python -I scripts/local/piper_voice.py --film <name> --model /opt/piper/voice/en-us-lessac-medium.onnx --length 0.92
+/opt/piper/bin/python -I scripts/local/piper_voice.py --film <name> --model /opt/piper/voice/en-us-ryan-high.onnx --length 1.04 --gap 0.12
 ```
-Aim for 200–211 words a minute while talking, longest gap under 0.25 s (adjust `--length` within 0.86–0.96).
+Aim for 200–211 words a minute while talking, longest gap under 0.25 s (adjust `--length` within 1.0–1.1; the brain
+film used 1.02, the ant script at 1.04 ran 214 a minute). Piper differs a little each take: make three and keep the best.
 
 ## 3. Build version 1
 
 - Make `kit/src/films/<name>/` from the closest earlier film (`kit/src/films/jupiter/` is the newest: its `film.ts`
   machinery, `looks.ts`, `world.ts` helpers, the pod, the ship, the cast). Add it to `kit/src/films/index.ts`.
 - Times always from the words (`W`, `at(word, n)`), never raw seconds.
-- Sound: copy `kit/scripts/local/make_sound_jup.py` to `make_sound_<name>.py`, change its sections and events to the
-  new words, run it with `$PY -I`.
+- Sound: copy `kit/scripts/local/make_sound_template.py` to `make_sound_<name>.py`, set its film, anchor words and
+  events to the new words, run it with `$PY -I`. The music is **calm** (the user asked on 2026-12-19: "잔잔한 음악"):
+  the template's bed, about 80 bpm, a held chord, a low pluck, a soft celesta arpeggio and an echo. No drums, shaker,
+  woodblock or pizzicato ostinato, and no round may make the music busier or louder to match a number.
 - Render in parts from a snapshot (about 23 minutes):
   `FILM=<name> ID=<Id> nohup bash scripts/local/render_snap.sh v1 0 3 > out/render_v1.log 2>&1 &`
   then wait with a background until-loop (no sleep chains), then
@@ -71,7 +78,7 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
 - One gap a round. A fix that doesn't move its number is undone.
 - Log every round in `films/NN-name/REVISIONS.md`, in Korean, with true times from `date -u` (write `@@END@@`, then
   `sed -i "s/@@END@@/$(date -u +%H:%M)/"`).
-- The yours pile (Otto and Mabel, the pastel palette, Fredoka, the coded music, the Piper voice) never moves towards
+- The yours pile (Otto and Mabel, the pastel palette, Fredoka, the calm coded music, the Piper ryan voice) never moves towards
   the reference channel.
 
 ## 5. Publish (by 14:50 KST)

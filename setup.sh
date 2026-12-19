@@ -2,7 +2,7 @@
 # Sets up a fresh cloud container for the daily film (idempotent: a step already done is skipped).
 #   bash daily-short/setup.sh
 # Installs: the two skills (kelano86/style-short, kelano86/reverse-video), a small Python venv for the measuring and
-# sound scripts (/opt/rv), Piper with the lessac voice (/opt/piper), and the kit's npm packages.
+# sound scripts (/opt/rv), Piper with the ryan voice (and lessac, the older films') (/opt/piper), and the kit's npm packages.
 set -e
 R="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p ~/.claude/skills
@@ -16,6 +16,10 @@ fi
 if [ ! -x /opt/piper/bin/python ]; then
   python3 -m venv /opt/piper
   /opt/piper/bin/pip install -q piper-tts onnx
+fi
+if [ ! -f /opt/piper/voice/en-us-ryan-high.onnx ]; then
+  mkdir -p /opt/piper/voice
+  curl -sSL https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-ryan-high.tar.gz | tar xz -C /opt/piper/voice
 fi
 if [ ! -f /opt/piper/voice/en-us-lessac-medium.onnx ]; then
   mkdir -p /opt/piper/voice
