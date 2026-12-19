@@ -272,9 +272,11 @@ const OTTO_CAR = inCar(V(-0.42, 0.3, 0.1));
 /** the strikes: the bolt's top in the clouds, the times it lands */
 const CLOUD = (p: THREE.Vector3) => p.clone().add(V(-6, 44, -8));
 // round 2 (cuts): v2 still counted three strikes as cuts (0.43, 55.2, 58.17 s): each now lands on its shot's first frame
-const HOOK_S = -0.05;
-const CAR_S = W.next + 0.02;
-const SO_S = W.so + 0.02;
+// round 3 (cuts): v3 counted the flash's rise just after each of these cuts (0.03, 53.53, 57.83 s): the strike now lands
+// 0.15 s before its shot starts, so the flash is at its peak on the first frame and only fades inside the shot
+const HOOK_S = -0.15;
+const CAR_S = W.next - 0.06 - 0.15;
+const SO_S = W.so - 0.06 - 0.15;
 const STRIKES = () => [HOOK_S, W.crack, W.hits1, CAR_S, SO_S];
 function flash(t: number) {
   let f = 0;
@@ -478,8 +480,7 @@ function shots(): Shot[] {
     {
       id: 'the shoes fly off',
       a: W.blast - 0.06, b: W.red - 0.06, look: STORM,
-      grade: (t) => ({ exposure: (STORM.grade.exposure ?? 1) * (1 + 0.3 * smoothstep(W.blast - 0.04, W.blast + 0.12, t) * Math.exp(-Math.max(0, t - W.blast - 0.12) * 4)) }),
-      hand: 1.0,
+            hand: 1.0,
       cam: (t) => shake({ pos: OTTO.clone().add(move(t, W.blast, W.red, V(2.6, 0.5, 3.4), V(2.0, 0.7, 3.0), easeOutCubic)), tgt: OTTO.clone().add(V(-0.3, 0.9, 0)), fov: 52 }, t, W.blast, 0.08, 6),
       act: (t, f) => {
         f.world.sky(1);
