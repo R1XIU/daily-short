@@ -11,7 +11,7 @@ export const lightning: FilmDef = {
   words: words_,
   // speed lines on the two strikes on him
   bursts: [
-    { a: W.crack - 0.05, b: W.hits1 - 0.1, cx: 0.5, cy: 0.4 },
+    { a: W.crack - 0.05, b: W.hits1 - 0.25, cx: 0.5, cy: 0.4 },
   ],
   // the channel's voice (Piper ryan, PILES.md); words.json is its timing
   voice: 'lightning/voice.wav',
