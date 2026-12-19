@@ -82,13 +82,15 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
 2. Write `post.json` (not `meta.json`: an old scheduled task reads that name) — the title, description and hashtags are Claude's job (the user asked for all three):
    ```json
    {"date": "YYYY-MM-DD (Korean date)",
-    "title": "<the film's question, as in the hook> #shorts",
+    "title": "What happens if you <...>?",
     "description": "<2-3 plain sentences: the surprising answer and one fact from the film>\n\n#shorts #science #<topic> #<field>",
     "tags": ["shorts", "science", "<topic>", "..."],
     "version": "v5"}
    ```
-   - **Title:** the question the film answers, in English, under 70 characters with " #shorts" at the end, like
-     "Can You Land on Jupiter? #shorts". No clickbait the film doesn't pay off; true to the facts in PILES.md.
+   - **Title:** the channel's own format (the user chose it on 2026-12-19): "What happens if you <...>?", in English,
+     under 70 characters, only "What" capitalised (names like Earth, Jupiter keep theirs), no "#shorts" in the title
+     (the description's hashtags carry it). Like "What happens if you try to land on Jupiter?" or "What happens if you
+     shrink to the size of an ant?". No clickbait the film doesn't pay off; true to the facts in PILES.md.
    - **Description:** English, 2-3 short sentences, no spoilers of jokes, then a blank line and 3-5 hashtags,
      `#shorts` first, then `#science` and topic hashtags (`#space`, `#ocean`, `#brain`...). No links, no names.
    - **Tags:** 8-12 lower-case keywords a viewer would search for (the topic, the field, the key facts).
