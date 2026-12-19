@@ -271,7 +271,11 @@ const LYING = OTTO.clone().add(V(0, 0.32, 0));
 const OTTO_CAR = inCar(V(-0.42, 0.3, 0.1));
 /** the strikes: the bolt's top in the clouds, the times it lands */
 const CLOUD = (p: THREE.Vector3) => p.clone().add(V(-6, 44, -8));
-const STRIKES = () => [0.42, W.crack, W.hits1, W.car1 + 0.12, W.so + 0.35];
+// round 2 (cuts): v2 still counted three strikes as cuts (0.43, 55.2, 58.17 s): each now lands on its shot's first frame
+const HOOK_S = -0.05;
+const CAR_S = W.next + 0.02;
+const SO_S = W.so + 0.02;
+const STRIKES = () => [HOOK_S, W.crack, W.hits1, CAR_S, SO_S];
 function flash(t: number) {
   let f = 0;
   // round 1 (cuts): v1 counted each flash as a cut (an instant jump in brightness): it now ramps in over 0.12 s and
@@ -299,12 +303,12 @@ function shots(): Shot[] {
       a: 0, b: W.times - 0.25, look: STORM,
       grade: flashGrade(STORM),
       hand: 0.9,
-      cam: (t) => shake({ pos: OTTO.clone().add(move(t, 0, 1.2, V(3.2, 0.9, 6.2), V(2.9, 1.0, 5.6), easeOutCubic)), tgt: OTTO.clone().add(V(-0.4, 2.4, 0)), fov: 58 }, t, 0.42, 0.12, 5),
+      cam: (t) => shake({ pos: OTTO.clone().add(move(t, 0, 1.2, V(3.2, 0.9, 6.2), V(2.9, 1.0, 5.6), easeOutCubic)), tgt: OTTO.clone().add(V(-0.4, 2.4, 0)), fov: 58 }, t, HOOK_S, 0.12, 5),
       act: (t, f) => {
         f.world.sky(1);
-        bolt(f, t, 0.42, OTTO.clone().add(V(0, 1.9, 0)), 3);
-        f.world.skin({ pos: OTTO, k: smoothstep(0.4, 0.48, t), t });
-        otto(f, { face: t < 0.42 ? 'worried' : 'shock', arms: t < 0.42 ? 'down' : 'up', look: 0.3, shake: t > 0.42 ? 4 : 0 });
+        bolt(f, t, HOOK_S, OTTO.clone().add(V(0, 1.9, 0)), 3);
+        f.world.skin({ pos: OTTO, k: 1, t });
+        otto(f, { face: 'shock', arms: 'up', look: 0.3, shake: 4 });
       },
     },
     {
@@ -499,7 +503,9 @@ function shots(): Shot[] {
       ]),
       act: (t, f) => {
         f.world.arm({ grow: smoothstep(W.red - 0.1, W.arm + 0.2, t), fade: smoothstep(W.fade, W.days + 0.4, t) * 0.8 });
-        f.world.label({ text: t < W.fade - 0.2 ? 'LICHTENBERG FIGURES' : 'FADES IN DAYS', pos: SKIN.clone().add(V(0.2, 2.3, 3)), k: t < W.fade - 0.2 ? smoothstep(W.lichtenberg - 0.1, W.lichtenberg + 0.25, t) * (1 - smoothstep(W.fade - 0.55, W.fade - 0.2, t)) : smoothstep(W.fade - 0.2, W.fade + 0.15, t), size: 0.42 });
+        // round 2 (cuts): v2 counted the label's pop (33.8 s) and the swap (36.5 s) as cuts in this close shot: one label,
+        // smaller, growing in over 0.7 s; the marks fading say the rest
+        f.world.label({ text: 'LICHTENBERG FIGURES', pos: SKIN.clone().add(V(0.2, 2.3, 3)), k: smoothstep(W.lichtenberg - 0.3, W.lichtenberg + 0.4, t), size: 0.3 });
       },
     },
     // ------------------------------------------------ surely the danger is over
@@ -587,10 +593,10 @@ function shots(): Shot[] {
       ]),
       act: (t, f) => {
         f.world.sky(1);
-        bolt(f, t, W.car1 + 0.12, inCar(V(0, 1.72, -0.25)), 17, 0.12);
-        f.world.carZap({ k: smoothstep(W.car1 + 0.1, W.car1 + 0.3, t) * (1 - smoothstep(W.around + 0.3, W.so, t)), t });
+        bolt(f, t, CAR_S, inCar(V(0, 1.72, -0.25)), 17, 0.12);
+        f.world.carZap({ k: smoothstep(CAR_S, CAR_S + 0.3, t) * (1 - smoothstep(W.around + 0.3, W.so, t)), t });
         f.world.label({ text: 'METAL SHELL', pos: inCar(V(0, 2.5, 0)), k: smoothstep(W.metal - 0.1, W.metal + 0.25, t), size: 0.34 });
-        f.put('otto', OTTO_CAR, { face: t < W.car1 + 0.1 ? 'smug' : 'laugh', arms: t < W.car1 + 0.1 ? 'cross' : 'wave', phase: t, look: 0.3 }, false, { sx: 0.7, sy: 0.7, blob: false });
+        f.put('otto', OTTO_CAR, { face: t < W.car1 ? 'shock' : 'laugh', arms: t < W.car1 ? 'up' : 'wave', phase: t, look: 0.3 }, false, { sx: 0.7, sy: 0.7, blob: false });
       },
     },
     // ------------------------------------------------ so what happens if you get struck by lightning?
@@ -602,7 +608,7 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: OTTO.clone().add(move(t, W.so, W.you, V(10, 2.4, 22), V(8, 2.8, 18), easeInOutSine)), tgt: OTTO.clone().add(V(0, 4, 0)), fov: 54 }),
       act: (t, f) => {
         f.world.sky(1);
-        bolt(f, t, W.so + 0.35, OTTO.clone().add(V(-4, 0, -5)).setY(hillY(-4, -5)), 21, 0.18);
+        bolt(f, t, SO_S, OTTO.clone().add(V(-4, 0, -5)).setY(hillY(-4, -5)), 21, 0.18);
       },
     },
     {
