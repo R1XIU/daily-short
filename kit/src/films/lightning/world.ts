@@ -572,6 +572,7 @@ export function buildWorld(scene: THREE.Scene): World {
     const m = new THREE.MeshBasicMaterial({ map: puffTex, color: '#e8e4f0', transparent: true, depthWrite: false, fog: false });
     const o = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m);
     o.userData.billboard = true;
+    o.layers.set(1); // colour only: the ink pass drew each puff's square edge (v1)
     o.userData.seed = [r(), r(), r()];
     steamG.add(o);
     billboards.push(o);

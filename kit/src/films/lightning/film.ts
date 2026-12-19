@@ -274,15 +274,18 @@ const CLOUD = (p: THREE.Vector3) => p.clone().add(V(-6, 44, -8));
 const STRIKES = () => [0.42, W.crack, W.hits1, W.car1 + 0.12, W.so + 0.35];
 function flash(t: number) {
   let f = 0;
-  for (const s of STRIKES()) if (t >= s - 0.02) f += Math.exp(-(t - s) * 9) * (1 + 0.4 * Math.sin((t - s) * 70));
+  // round 1 (cuts): v1 counted each flash as a cut (an instant jump in brightness): it now ramps in over 0.12 s and
+  // dies over about half a second, lower, with a gentle flicker
+  for (const s of STRIKES()) if (t >= s - 0.04) f += smoothstep(s - 0.04, s + 0.12, t) * Math.exp(-Math.max(0, t - s - 0.12) * 4) * (1 + 0.15 * Math.sin((t - s) * 40));
   return Math.max(0, f);
 }
-const flashGrade = (look: Look, k = 1) => (t: number): Partial<Grade> => ({ exposure: (look.grade.exposure ?? 1) * (1 + 0.8 * k * flash(t)) });
-const bolt = (f: Film, t: number, s: number, to: THREE.Vector3, seed: number, w = 0.12) => {
+const flashGrade = (look: Look, k = 1) => (t: number): Partial<Grade> => ({ exposure: (look.grade.exposure ?? 1) * (1 + 0.45 * k * flash(t)) });
+const bolt = (f: Film, t: number, s: number, to: THREE.Vector3, seed: number, w = 0.12, halo = 3.5) => {
   const u = t - s;
-  if (u < -0.08 || u > 0.55) return;
-  f.world.bolt({ from: CLOUD(to), to, grow: clamp01((u + 0.08) / 0.08), k: u < 0 ? 1 : Math.max(0, 1 - u / 0.55) * (0.7 + 0.3 * Math.sin(u * 60)), seed, w });
-  f.world.flash({ pos: to.clone().add(V(0, 1, 0)), k: u < 0 ? 0 : Math.exp(-u * 8), size: 3.5 });
+  if (u < -0.15 || u > 1.1) return;
+  // round 1 (cuts): no flicker, a slow even fade (v1 and a test counted the glow's drop as a cut)
+  f.world.bolt({ from: CLOUD(to), to, grow: clamp01((u + 0.15) / 0.15), k: 1 - smoothstep(0.1, 1.05, u), seed, w });
+  f.world.flash({ pos: to.clone().add(V(0, 1, 0)), k: smoothstep(-0.04, 0.15, u) * (1 - smoothstep(0.15, 1.0, u)), size: halo });
 };
 const STORMY = (k: number): Look => mixLook(SUNNY, STORM, k);
 
@@ -318,7 +321,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.sky(1);
         f.world.bolt({ from: CLOUD(OTTO.clone().add(V(0, 1.9, 0))), to: OTTO.clone().add(V(0, 1.9, 0)), grow: 1, k: 0.9 + 0.1 * Math.sin(t * 30), seed: 3 });
-        f.world.label({ text: '5 × HOTTER THAN THE SUN', pos: OTTO.clone().add(V(-1.9, 6.0 + 11 * easeInOutSine(remap(t, W.times, W.and0)), -0.5)), k: smoothstep(W.hotter - 0.1, W.hotter + 0.25, t), size: 0.55 });
+        f.world.label({ text: '5 × HOTTER THAN THE SUN', pos: OTTO.clone().add(V(-2.6, 6.0 + 11 * easeInOutSine(remap(t, W.times, W.and0)), -0.5)), k: smoothstep(W.hotter - 0.1, W.hotter + 0.25, t), size: 0.45 });
         otto(f, { face: 'shock', arms: 'up', look: 0.3, shake: 3 });
       },
     },
@@ -348,9 +351,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.sky(1);
         // the bolt flicks on and is gone: a split second
-        const on = t > W.bolt0 && t < W.bolt0 + 0.25;
-        if (on) f.world.bolt({ from: CLOUD(OTTO.clone().add(V(-3, 0, -6))), to: OTTO.clone().add(V(-3, 0, -6)), grow: 1, k: 1, seed: 7 });
-        f.world.flash({ pos: OTTO.clone().add(V(-3, 1, -6)), k: on ? 1 : 0, size: 6 });
+        bolt(f, t, W.bolt0, OTTO.clone().add(V(-3, 0, -6)), 7);
         f.world.label({ text: 'SPLIT SECOND', pos: OTTO.clone().add(V(-0.3, 3.1, 0)), k: smoothstep(W.split - 0.1, W.split + 0.25, t), size: 0.28 });
         otto(f, { face: t < W.too ? 'worried' : 'smug', arms: t < W.too ? 'down' : 'hips', look: -0.4 }, { soot: 0.7 });
       },
@@ -413,7 +414,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ Crack. A bolt hits him.
     {
       id: 'crack',
-      a: W.crack - 0.06, b: W.a1 - 0.06, look: STORM,
+      a: W.crack - 0.06, b: W.hits1 - 0.06, look: STORM, // round 1: the cut lands on the second strike (v1 counted the strike as one more cut)
       grade: flashGrade(STORM),
       hand: 1.2,
       cam: (t) => shake({ pos: OTTO.clone().add(V(-6, 2.0, 14)), tgt: OTTO.clone().add(V(-1.5, 8, -3)), fov: 62 }, t, W.crack, 0.2, 4),
@@ -426,15 +427,15 @@ function shots(): Shot[] {
     },
     {
       id: 'a bolt hits him',
-      a: W.a1 - 0.06, b: W.most1 - 0.06, look: STORM,
+      a: W.hits1 - 0.06, b: W.most1 - 0.06, look: STORM,
       grade: flashGrade(STORM),
       hand: 1.0,
-      cam: (t) => shake({ pos: OTTO.clone().add(move(t, W.a1, W.most1, V(2.2, 1.3, 4.4), V(1.6, 1.3, 3.6), easeOutCubic)), tgt: OTTO.clone().add(V(0, 1.4, 0)), fov: 50 }, t, W.hits1, 0.12, 5),
+      cam: (t) => shake({ pos: OTTO.clone().add(move(t, W.hits1, W.most1, V(2.2, 1.3, 4.4), V(1.6, 1.3, 3.6), easeOutCubic)), tgt: OTTO.clone().add(V(0, 1.4, 0)), fov: 50 }, t, W.hits1, 0.12, 5),
       act: (t, f) => {
         f.world.sky(1);
-        bolt(f, t, W.hits1, OTTO.clone().add(V(0, 1.9, 0)), 13, 0.12);
-        f.world.skin({ pos: OTTO, k: smoothstep(W.hits1, W.hits1 + 0.1, t), t });
-        f.world.zap({ pos: OTTO.clone().add(V(0, 0.1, 0)), k: smoothstep(W.hits1, W.hits1 + 0.1, t), t, size: 0.8 });
+        bolt(f, t, W.hits1, OTTO.clone().add(V(0, 1.9, 0)), 13, 0.12, 1.2);
+        f.world.skin({ pos: OTTO, k: smoothstep(W.hits1, W.hits1 + 0.3, t), t });
+        f.world.zap({ pos: OTTO.clone().add(V(0, 0.1, 0)), k: 0.6 * smoothstep(W.hits1, W.hits1 + 0.25, t), t, size: 0.5 });
         otto(f, { face: 'shock', arms: 'up', look: 0, shake: t > W.hits1 ? 5 : 1 });
       },
     },
@@ -473,7 +474,7 @@ function shots(): Shot[] {
     {
       id: 'the shoes fly off',
       a: W.blast - 0.06, b: W.red - 0.06, look: STORM,
-      grade: (t) => ({ exposure: (STORM.grade.exposure ?? 1) * (1 + 0.8 * Math.exp(-Math.max(0, t - W.blast) * 8)) }),
+      grade: (t) => ({ exposure: (STORM.grade.exposure ?? 1) * (1 + 0.3 * smoothstep(W.blast - 0.04, W.blast + 0.12, t) * Math.exp(-Math.max(0, t - W.blast - 0.12) * 4)) }),
       hand: 1.0,
       cam: (t) => shake({ pos: OTTO.clone().add(move(t, W.blast, W.red, V(2.6, 0.5, 3.4), V(2.0, 0.7, 3.0), easeOutCubic)), tgt: OTTO.clone().add(V(-0.3, 0.9, 0)), fov: 52 }, t, W.blast, 0.08, 6),
       act: (t, f) => {
@@ -498,7 +499,7 @@ function shots(): Shot[] {
       ]),
       act: (t, f) => {
         f.world.arm({ grow: smoothstep(W.red - 0.1, W.arm + 0.2, t), fade: smoothstep(W.fade, W.days + 0.4, t) * 0.8 });
-        f.world.label({ text: t < W.fade - 0.2 ? 'LICHTENBERG FIGURES' : 'FADES IN DAYS', pos: SKIN.clone().add(V(0.2, 2.3, 3)), k: t < W.fade - 0.2 ? smoothstep(W.lichtenberg - 0.1, W.lichtenberg + 0.25, t) : smoothstep(W.fade - 0.2, W.fade + 0.15, t), size: 0.42 });
+        f.world.label({ text: t < W.fade - 0.2 ? 'LICHTENBERG FIGURES' : 'FADES IN DAYS', pos: SKIN.clone().add(V(0.2, 2.3, 3)), k: t < W.fade - 0.2 ? smoothstep(W.lichtenberg - 0.1, W.lichtenberg + 0.25, t) * (1 - smoothstep(W.fade - 0.55, W.fade - 0.2, t)) : smoothstep(W.fade - 0.2, W.fade + 0.15, t), size: 0.42 });
       },
     },
     // ------------------------------------------------ surely the danger is over
@@ -568,21 +569,10 @@ function shots(): Shot[] {
     // ------------------------------------------------ his heart starts again
     {
       id: 'his heart starts again',
-      a: W.his2 - 0.06, b: W.again + 0.3, look: HEART_L,
+      a: W.his2 - 0.06, b: W.next - 0.06, look: HEART_L, // round 1: runs on to "Next" (v1 had a 0.14 s shot after it)
       hand: 0.6,
-      cam: (t) => ({ pos: HEART.clone().add(move(t, W.his2, W.again + 0.3, V(-0.4, 0.4, 8.4), V(-0.2, 0.3, 7.8), easeInOutSine)), tgt: HEART.clone().add(V(0, 0.3, 0)), fov: 42 }),
+      cam: (t) => ({ pos: HEART.clone().add(move(t, W.his2, W.next, V(-0.4, 0.4, 8.4), V(-0.2, 0.3, 7.8), easeInOutSine)), tgt: HEART.clone().add(V(0, 0.3, 0)), fov: 42 }),
       act: (t, f) => f.world.heart({ t, flatFrom: W.stops, restart: W.again }),
-    },
-    {
-      id: 'he sits up',
-      a: W.again + 0.3, b: W.next - 0.06, look: STORM,
-      hand: 0.7,
-      cam: (t) => ({ pos: OTTO.clone().add(V(1.6, 1.4, 3.6)), tgt: OTTO.clone().add(V(0.4, 0.9, 0)), fov: 46 }),
-      act: (t, f) => {
-        f.world.sky(1);
-        f.put('mabel', MABEL_CPR.clone().add(V(0.2, 0, -0.4)), { face: 'laugh', arms: 'up', look: -0.3 }, true);
-        f.put('otto', OTTO, { face: 'laugh', arms: 'wave', phase: t, look: 0.4, soot: 0.7 });
-      },
     },
     // ------------------------------------------------ next time he waits in the car; the bolt runs round the metal
     {
@@ -641,6 +631,8 @@ function shots(): Shot[] {
   joinAt(S, 'Mabel yells from the car', W.but - 0.06, 1.0);
   // the CPR follows the run as one move
   joinAt(S, 'Mabel runs up the hill', W.cpr - 0.3, 0.9);
+  // round 1 (cuts): his fall joins Mabel's run, one move on the hilltop
+  joinAt(S, 'he falls', W.mabel1 - 0.06, 0.9);
   // every shot must start where the one before ends and run forwards
   S.forEach((x, i) => {
     if (!(x.b > x.a) || (i > 0 && Math.abs(x.a - S[i - 1].b) > 1e-6)) throw new Error(`lightning: shot "${x.id}" runs ${x.a.toFixed(2)}-${x.b.toFixed(2)}, after one ending at ${i > 0 ? S[i - 1].b.toFixed(2) : '-'}`);
