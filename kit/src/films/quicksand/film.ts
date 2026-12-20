@@ -233,7 +233,7 @@ const rotY = (p: THREE.Vector3, a: number) => p.clone().applyAxisAngle(V(0, 1, 0
 /** how deep Otto's feet are under the quicksand's surface (0.9: up to his waist) */
 const WAIST = 0.9;
 function depth(t: number) {
-  if (t < W.the0) return 0;
+  if (t < W.the0) return 0.12 * smoothstep(W.feet, W.the0, t);
   if (t < W.he2) return WAIST * easeInOutSine(remap(t, W.the0, W.waist)) + (t > W.waist ? 0.03 * Math.sin(t * 1.6) : 0);
   return lerp(WAIST, 0.45, easeInOutSine(remap(t, W.lies, W.floats)));
 }
@@ -295,19 +295,31 @@ function shots(): Shot[] {
     // ------------------------------------------------ Otto wants to test it: he walks to the patch and steps in
     {
       id: 'Otto wants to test it; steps in',
-      a: W.otto0 - 0.06, b: W.the0 - 0.06, look: BEACH_L,
+      a: W.otto0 - 0.06, b: W.feet - 0.06, look: BEACH_L,
       hand: 0.7,
       cam: keyPath([
         K(W.otto0 - 0.06, START.clone().add(V(1.2, 1.4, 3.6)), START.clone().add(V(0, 1.3, 0)), 46),
         K(W.patch, START.clone().add(V(3.0, 1.6, 5.0)), START.clone().add(V(2.5, 0.9, -1)), 50),
         K(W.steps, QS.clone().add(V(0.6, 1.6, 5.4)), QS.clone().add(V(-1.0, 0.8, 0)), 50),
-        K(W.the0 - 0.06, QS.clone().add(V(1.2, 1.4, 4.4)), QS.clone().add(V(0, 0.9, 0)), 48),
+        K(W.feet - 0.06, QS.clone().add(V(1.0, 1.5, 4.6)), QS.clone().add(V(0, 0.9, 0)), 48),
       ]),
       act: (t, f) => {
         beach(f, t, 0);
         const p = walkTo(t);
         const walking = t > W.he0 && t < W.in0;
         otto(f, p, { face: t < W.he0 ? 'determined' : 'smug', arms: t < W.he0 ? 'point' : 'down', look: 0.4, walk: walking ? (t - W.he0) * 2 : undefined }, {});
+      },
+    },
+    // round 2: feet first, a short low close on his shoes going in (one more shot under 1 s)
+    {
+      id: 'feet first (short)',
+      a: W.feet - 0.06, b: W.the0 - 0.06, look: BEACH_L,
+      hand: 0.6,
+      cam: (t) => ({ pos: QS.clone().add(move(t, W.feet, W.the0, V(0.9, 0.35, 1.7), V(0.8, 0.32, 1.5), easeInOutSine)), tgt: QS.clone().add(V(0, 0.2, 0)), fov: 46 }),
+      act: (t, f) => {
+        beach(f, t, smoothstep(W.feet, W.the0, t));
+        f.world.ripple({ pos: QS, k: smoothstep(W.feet, W.the0, t), t });
+        inSand(f, t, { face: 'smug', arms: 'down', look: 0.2 });
       },
     },
     // ------------------------------------------------ the sand turns to liquid; he slides down to his waist
