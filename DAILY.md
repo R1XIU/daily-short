@@ -34,7 +34,7 @@ PY=/opt/rv/bin/python
 ## 1. Topic and script (no approval needed: the user asked Claude to choose)
 
 - Pick a new topic: a "What happens if / Can you ... ?" science question with a surprising true answer. Not one in
-  `films/` (brain tickle, deepest ocean, black hole, Jupiter). Prefer a different field from the last film.
+  `films/` (brain tickle, deepest ocean, black hole, Jupiter, Earth stops spinning, ant size, lightning, quicksand). Prefer a different field from the last film.
 - Check the facts. Write `films/NN-name/PILES.md` with a short fact check, as `films/04-jupiter/PILES.md` does.
 - Write the narration to the beat map in `kit/STYLE.md`: a strange-claim hook in the first second, "See," for the
   background, Otto tries, a turn ("Surely..." / "Then..."), the answer, a one-line ending. About 210–221 words,
@@ -55,8 +55,8 @@ film used 1.02, the ant script at 1.04 ran 214 a minute). Piper differs a little
 
 ## 3. Build version 1
 
-- Make `kit/src/films/<name>/` from the closest earlier film (`kit/src/films/jupiter/` is the newest: its `film.ts`
-  machinery, `looks.ts`, `world.ts` helpers, the pod, the ship, the cast). Add it to `kit/src/films/index.ts`.
+- Make `kit/src/films/<name>/` from the closest earlier film (`kit/src/films/quicksand/` is the newest: its `film.ts`
+  machinery, `looks.ts`, `world.ts` helpers with labels that take `dim`, the cast). Add it to `kit/src/films/index.ts`.
 - Times always from the words (`W`, `at(word, n)`), never raw seconds.
 - Sound: copy `kit/scripts/local/make_sound_template.py` to `make_sound_<name>.py`, set its film, anchor words and
   events to the new words, run it with `$PY -I`. The music is **calm** (the user asked on 2026-12-19: "잔잔한 음악"):
@@ -66,6 +66,34 @@ film used 1.02, the ant script at 1.04 ran 214 a minute). Piper differs a little
   `FILM=<name> ID=<Id> nohup bash scripts/local/render_snap.sh v1 0 3 > out/render_v1.log 2>&1 &`
   then wait with a background until-loop (no sleep chains), then
   `$PY -I scripts/mix.py --film <name> out/<name>/v1.mp4 out/<name>/v1_mix.mp4`.
+
+## 3b. Quality first (the user asked on 2026-12-20: "다음부터 퀄리티 더 좋게 해줘")
+
+The quicksand film met almost every number by v3, then spent rounds 3 and 4 on grade decimals, and its v1 still had
+clipped labels and a character out of frame. Spend the time on what a viewer sees instead:
+
+- **Plan richer.** At least 4 distinct places or looks (not one patch of ground seen from different sides), a cutaway
+  or diagram for each key fact, and a range of shot sizes: wide establishing, medium, close-up, low or high angle.
+  Mabel acts, not just talks. Every line of the script has a picture that shows it (a label, a gesture, a prop, an effect).
+- **Act every line.** Faces and arms change with the words (Pose: face, arms, look, lean, talk for lip sync); nobody
+  stands still for more than about 2 s; small life everywhere (ripples, grass, drifting particles, a moving sea or sky).
+- **Check every shot before v1.** Render half-size stills at the start, middle and end of every shot (about 60
+  frames, `scripts/stills.mjs` + `scripts/sheet.py`) and fix everything wrong before the first full render: a
+  character or label cut off by the frame edge, text too small, washed out or blurred, props blocking the subject,
+  empty or flat frames, a camera aimed at nothing. Check again after each fix. Label size ≈ (target width in m) /
+  (characters × 0.62 + 1.2); visible width = 2·distance·tan(fov/2)·9/16.
+- **Defects don't wait for a round.** A clipped, unreadable or blocked thing seen in any version is fixed in the next
+  round as well as that round's one gap (log it separately as a defect, not as the gap).
+- **When every number is in range,** the round's gap is the biggest thing a viewer would notice in the full-size
+  frames, in this order: defects, then acting (poses that don't match the line, stiff characters), then empty or
+  repetitive shots (add set dressing, motion, effects, a new angle), then clarity of the facts. Don't nudge a number
+  that is already inside its range.
+- **Motion blur on the last version.** If v5's render can start by 13:30 KST (04:30 UTC), render it at `quality 1`
+  (each shot's motion blur: about 2.2× slower, about 53 minutes): `FILM=<name> ID=<Id> nohup bash
+  scripts/local/render_snap.sh v5 1 3 > ...`. Later than that, render v5 at quality 0. If a quality 1 v5 isn't done
+  by 14:30, publish v4.
+- Score each version out of 10 on look, motion, pace, captions, sound and story in REVISIONS.md, and end with how the
+  film compares with the last one.
 
 ## 4. The loop: v2 … v5, then stop
 
@@ -83,9 +111,10 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
 
 ## 5. Publish (by 14:50 KST)
 
-1. Compress the final mix under GitHub's 100 MB file limit:
+1. Compress the final mix:
    `ffmpeg -y -i <final_mix.mp4> -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart video.mp4`
-   (about 65 MB for 64 s).
+   and keep it under 45 MB: if it's bigger, redo it at `-crf 22` (quicksand: 38 MB at crf 22). A 53.7 MB file failed
+   three Zapier uploads with a 429 on 2026-12-19; the 38 MB file on 2026-12-20 went up at the first try.
 2. Write `post.json` (not `meta.json`: an old scheduled task reads that name) — the title, description and hashtags are Claude's job (the user asked for all three):
    ```json
    {"date": "YYYY-MM-DD (Korean date)",
