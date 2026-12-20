@@ -323,7 +323,7 @@ export interface World {
   /** water seeping down round his legs (dashes running down), 0..1 */
   seep: (o: { pos: THREE.Vector3; k: number; t: number; dir?: number } | null) => void;
   /** a tag in the air at pos (one of the LABELS) */
-  label: (o: { text: string; pos: THREE.Vector3; k: number; size?: number } | null) => void;
+  label: (o: { text: string; pos: THREE.Vector3; k: number; size?: number; dim?: number } | null) => void;
   dome: SpaceSky;
   face: (cam: THREE.Camera) => void;
   reset: (t: number) => void;
@@ -610,6 +610,9 @@ export function buildWorld(scene: THREE.Scene): World {
         if (s.visible && o) {
           s.position.copy(o.pos);
           s.scale.setScalar((o.size ?? 1) * Math.max(0.01, easeOutBack(on)));
+          const m = s.material as THREE.MeshStandardMaterial; // round 4: a label under the cutaway's studio light washed out
+          m.color.setScalar(o.dim ?? 1);
+          m.emissiveIntensity = 0.3 * (o.dim ?? 1) ** 3;
         }
       }
     },

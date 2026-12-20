@@ -380,7 +380,7 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: CUT.clone().add(move(t, W.when, W.pulling, V(0.4, -0.8, 7.4), V(0.1, -1.0, 6.4), easeInOutSine)), tgt: CUT.clone().add(V(0, -1.1, 0)), fov: 44 }),
       act: (t, f) => {
         f.world.cut({ pack: smoothstep(W.struggles, W.pack + 0.4, t), water: smoothstep(W.squeezes - 0.1, W.grains + 0.4, t), t });
-        f.world.label({ text: 'PACKED TIGHT', pos: CUT.clone().add(V(0, 1.15, 0.6)), k: LBL(t, W.pack), size: 0.34 });
+        f.world.label({ text: 'PACKED TIGHT', pos: CUT.clone().add(V(0, 0.55, 0.6)), k: LBL(t, W.pack), size: 0.2, dim: 0.75 });
       },
     },
     // ------------------------------------------------ the force to lift a car
