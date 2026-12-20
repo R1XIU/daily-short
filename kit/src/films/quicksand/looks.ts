@@ -28,7 +28,7 @@ export const BEACH_L: Look = {
   fog: '#e8dcec', fogDensity: 0.004, clear: '#e8dcec',
   tint: [1, 0.98, 0.96],
   ink: 0.9, bloom: 0.25, bloomThreshold: 1.0,
-  grade: { exposure: 0.52, lift: 0.1, gain: 1.0, sat: 1.0, contrast: 1.05, liftTint: [1.0, 0.95, 1.05] },
+  grade: { exposure: 0.46, lift: 0.1, gain: 1.0, sat: 1.0, contrast: 1.05, liftTint: [1.0, 0.95, 1.05] },
   shadow: [0, 0, 26, 0],
   sky: { ...SKY, top: '#7d9ae6', bottom: '#f6dcc8' },
   snow: 0.0, snowSpeed: 0.0, snowColor: '#ffffff', snowSize: 0.8,

@@ -280,15 +280,16 @@ function shots(): Shot[] {
       hand: 0.7,
       cam: keyPath([
         K(W.quick0 + 0.2, QS.clone().add(V(1.6, 1.1, 3.6)), QS.clone().add(V(0, 0.6, 0)), 46),
-        K(W.dense, QS.clone().add(V(0.6, 1.0, 3.0)), QS.clone().add(V(0, 0.7, 0)), 46),
-        K(W.water0 - 0.2, QS.clone().add(V(2.0, 1.6, -0.5)), QS.clone().add(V(2.5, -0.5, -12)), 50),
+        K(W.dense, QS.clone().add(V(0.6, 1.1, 3.0)), QS.clone().add(V(0, 0.75, 0)), 46),
+        K(W.dense + 1.1, QS.clone().add(V(0.4, 1.1, 2.7)), QS.clone().add(V(0, 0.75, 0)), 46),
+        K(W.beach0, QS.clone().add(V(1.6, 1.4, -0.5)), BALL.clone().setY(sandY(0, -26) + 0.2), 46),
         K(W.otto0 - 0.06, BALL.clone().add(V(-1.6, 0.4, 3.0)).setY(sandY(0, -26) + 0.8), BALL.clone().setY(sandY(0, -26) + 0.2), 44),
       ]),
       act: (t, f) => {
         beach(f, t);
         f.world.ripple({ pos: QS, k: 0.5, t });
         otto(f, sunk(WAIST), { face: t < W.see ? 'smug' : 'neutral', arms: t < W.see ? 'hips' : 'down', look: 0.2 });
-        f.world.label({ text: '2× DENSER THAN YOU', pos: QS.clone().add(V(0.4, 1.6, 0.4)), k: LBL(t, W.dense) * (1 - smoothstep(W.water0 - 0.6, W.water0 - 0.3, t)), size: 0.14 });
+        f.world.label({ text: '2× DENSER THAN YOU', pos: QS.clone().add(V(0.08, 1.42, 0.2)), k: LBL(t, W.dense) * (1 - smoothstep(W.water0 - 0.6, W.water0 - 0.3, t)), size: 0.065 });
       },
     },
     // ------------------------------------------------ Otto wants to test it: he walks to the patch and steps in
@@ -379,7 +380,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         beach(f, t);
         otto(f, CAR_FRONT.clone().add(rotY(V(0.1, 0, 0.35), CAR_YAW)), { face: 'angry', arms: 'grope', phase: t, look: -0.5, shake: 4, lean: 0.15 }, { blob: true } as { roll?: number });
-        f.world.label({ text: 'FORCE TO LIFT A CAR', pos: CAR_FRONT.clone().add(V(0, 2.5, 0)), k: LBL(t, W.force), size: 0.2 });
+        f.world.label({ text: 'FORCE TO LIFT A CAR', pos: CAR_FRONT.clone().add(V(0, 2.25, 0)), k: LBL(t, W.force), size: 0.12 });
       },
     },
     // ------------------------------------------------ the tide comes in: the real danger, stuck while the water rises
