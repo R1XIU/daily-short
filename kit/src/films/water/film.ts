@@ -222,6 +222,7 @@ export const W = {
   kidneys1: at('kidneys', 1),
   and6: at('and', 6),
   shrink: at('shrink'),
+  back: at('back'),
   normal: at('normal'),
   in0: at('In'),
   study: at('study'),
@@ -466,7 +467,7 @@ function shots(): Shot[] {
       id: 'in the tent: lying down',
       a: W.more2 - 0.1, b: W.medics - 0.06, look: PARK_L,
       hand: 0.6,
-      cam: (t) => ({ pos: TENT.clone().add(move(t, W.more2, W.medics, V(-0.1, 2.0, 5.0), V(-0.3, 1.8, 4.3), easeInOutSine)), tgt: TENT.clone().add(V(-0.4, 0.9, -1.0)), fov: 50 }),
+      cam: (t) => ({ pos: TENT.clone().add(move(t, W.more2, W.medics, V(-0.1, 2.0, 5.0), V(-0.3, 1.8, 4.3), easeInOutSine)), tgt: TENT.clone().add(V(0.0, 0.9, -1.0)), fov: 50 }),
       act: (t, f) => {
         park(f, t);
         lying(f, { face: 'sleepy', arms: 'belly', look: 0.3 });
@@ -478,7 +479,7 @@ function shots(): Shot[] {
       id: 'the drip',
       a: W.medics - 0.06, b: W.slowly - 0.06, look: PARK_L,
       hand: 0.4,
-      cam: (t) => ({ pos: TENT.clone().add(move(t, W.medics, W.slowly, V(1.4, 1.65, 0.3), V(-1.0, 1.55, 1.2), easeInOutSine)), tgt: TENT.clone().add(V(0.9, 1.5, -1.46)).lerp(TENT.clone().add(V(-1.9, 1.0, -1.2)), smoothstep(W.drip - 0.2, W.slowly, t)), fov: 40 }),
+      cam: (t) => ({ pos: TENT.clone().add(move(t, W.medics, W.slowly, V(1.4, 1.65, 0.3), V(-1.0, 1.55, 1.2), easeInOutSine)), tgt: TENT.clone().add(V(0.9, 1.5, -1.46)).lerp(TENT.clone().add(V(-1.35, 0.95, -1.2)), smoothstep(W.drip - 0.2, W.slowly, t)), fov: 40 }),
       act: (t, f) => {
         park(f, t);
         lying(f, { face: 'sleepy', arms: 'belly', look: 0.3 });
@@ -488,33 +489,34 @@ function shots(): Shot[] {
     // ------------------------------------------------ the kidneys catch up; the cells shrink back (a flight from one to the other)
     {
       id: 'kidneys catch up',
-      a: W.slowly - 0.06, b: W.and6 - 0.06, look: BODY_L,
+      // round 2: the kidney holds through "and his cells shrink"; the cells get a snap under 1 s
+      a: W.slowly - 0.06, b: W.back - 0.08, look: BODY_L,
       hand: 0.5,
       cam: keyPath([
         K(W.slowly - 0.06, KIDNEY.clone().add(V(1.2, 1.0, 11.2)), KIDNEY.clone().add(V(1.2, 0.3, 0)), 48),
-        K(W.and6 - 0.06, KIDNEY.clone().add(V(1.6, 0.8, 10.4)), KIDNEY.clone().add(V(1.4, 0.2, 0)), 48),
+        K(W.back - 0.08, KIDNEY.clone().add(V(1.7, 0.75, 10.0)), KIDNEY.clone().add(V(1.4, 0.2, 0)), 48),
       ]),
       act: (t, f) => {
-        f.world.kidney({ flow: 1, extra: lerp(0.8, 0.1, smoothstep(W.slowly, W.and6, t)), t });
+        f.world.kidney({ flow: 1, extra: lerp(0.8, 0.1, smoothstep(W.slowly, W.back - 0.1, t)), t });
       },
     },
     // round 1: the flight from the kidney to the cells counted as two cuts; a plain cut now
     {
       id: 'cells shrink back',
-      a: W.and6 - 0.06, b: W.in0 - 0.06, look: BODY_L,
+      a: W.back - 0.08, b: W.in0 - 0.2, look: BODY_L,
       hand: 0.5,
-      cam: (t) => ({ pos: CELLS.clone().add(move(t, W.and6, W.in0, V(-0.8, 0.4, 8.6), V(-0.2, 0.3, 9.4), easeInOutSine)), tgt: CELLS.clone().add(V(-0.3, 0, 0)), fov: 46 }),
+      cam: (t) => ({ pos: CELLS.clone().add(move(t, W.back - 0.08, W.in0 - 0.2, V(-0.8, 0.4, 8.0), V(-0.2, 0.3, 9.4), easeOutCubic)), tgt: CELLS.clone().add(V(-0.3, 0, 0)), fov: 46 }),
       act: (t, f) => {
-        f.world.cells({ thin: 0.3, rush: 0, swell: 1 - smoothstep(W.shrink - 0.3, W.normal + 0.3, t), t });
+        f.world.cells({ thin: 0.3, rush: 0, swell: 1 - smoothstep(W.back - 0.1, W.normal + 0.15, t), t });
       },
     },
     // ------------------------------------------------ one in eight runners: the pins at the finish
     {
       id: 'one in eight runners',
-      a: W.in0 - 0.06, b: W.so - 0.06, look: PARK_L,
+      a: W.in0 - 0.2, b: W.so - 0.06, look: PARK_L,
       hand: 0.6,
       cam: keyPath([
-        K(W.in0 - 0.06, V(FIN_X - 22, 2.0, LANE + 1.8), V(FIN_X, 3.0, 0), 50),
+        K(W.in0 - 0.2, V(FIN_X - 22, 2.0, LANE + 1.8), V(FIN_X, 3.0, 0), 50),
         K(W.about1, V(PINS.x + 0.3, 3.0, PINS.z + 8.4), PINS.clone().add(V(0, 0.9, -0.45)), 44),
         K(W.so - 0.06, V(PINS.x + 0.2, 2.7, PINS.z + 7.4), PINS.clone().add(V(0, 0.9, -0.45)), 44),
       ]),
@@ -529,7 +531,7 @@ function shots(): Shot[] {
       id: 'so: safe on the cot',
       a: W.so - 0.06, b: W.your3 - 0.06, look: PARK_L,
       hand: 0.6,
-      cam: (t) => ({ pos: TENT.clone().add(move(t, W.so, W.your3, V(-0.2, 2.1, 5.4), V(-0.3, 1.9, 4.6), easeInOutSine)), tgt: TENT.clone().add(V(-0.4, 1.0, -0.9)), fov: 50 }),
+      cam: (t) => ({ pos: TENT.clone().add(move(t, W.so, W.your3, V(-0.2, 2.1, 5.4), V(-0.3, 1.9, 4.6), easeInOutSine)), tgt: TENT.clone().add(V(0.0, 1.0, -0.9)), fov: 50 }),
       act: (t, f) => {
         park(f, t);
         lying(f, { face: 'laugh', arms: 'wave', phase: t, look: 0.4 });
