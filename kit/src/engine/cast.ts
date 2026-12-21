@@ -14,7 +14,9 @@ export type Arms = 'down' | 'hips' | 'point' | 'up' | 'lantern' | 'cross' | 'ham
   // the brain film: both hands digging into his own ribs; one finger up, wiggling; a hand out on a lever; a prop held to his ribs
   | 'tickle' | 'wiggle' | 'lever' | 'prop'
   // the ocean film: both hands clamped over his ears; a breaststroke (phase runs the stroke); one hand up, waving
-  | 'ears' | 'swim' | 'wave';
+  | 'ears' | 'swim' | 'wave'
+  // the water film: a paper cup tipped to the mouth; a cup held out in each hand
+  | 'drink' | 'cups';
 /** the brain film: a hairstyle (default 'tuft', the kit's own) */
 export type HairStyle = 'tuft' | 'bob' | 'curls';
 
@@ -373,6 +375,10 @@ export class Actor {
         case 'raise':
           // one hand up beside the head: making a point ("the air")
           return side < 0 ? [-215, HEAD_Y - 50, -205, T_TOP + 10] : [112, T_BOT - 36, 122, T_TOP + 120];
+        case 'drink':
+          return side > 0 ? [(p.turn ?? 0) * 48 + 46, HEAD_Y + 92, 160, T_TOP + 60] : [-112, T_BOT - 36, -122, T_TOP + 120];
+        case 'cups':
+          return [side * 175, T_TOP + 40 + 8 * Math.sin(ph * Math.PI * 2 + side), side * 205, T_TOP + 150];
         case 'cough':
           return side > 0 ? [(p.turn ?? 0) * 48 + 18, HEAD_Y + 66, 150, T_TOP + 70] : [-112, T_BOT - 36, -122, T_TOP + 120];
         case 'tickle': {
@@ -440,11 +446,12 @@ export class Actor {
       if (side > 0 && arms === 'coin') this.coins(hx, hy, p.coinMark ?? '');
       if (side > 0 && arms === 'prop' && p.prop) this.prop(hx, hy, p.prop);
       if (side > 0 && arms === 'wiggle') this.finger(hx, hy, ph);
+      if ((side > 0 && arms === 'drink') || arms === 'cups') this.cup(hx, hy, arms === 'drink' ? -1.0 : 0);
       if (arms === 'tickle') this.tickleFingers(hx, hy, side, ph);
       if (side > 0 && (arms === 'match' || (p.armsFrom === 'match' && k < 0.5))) this.match(hx, hy, arms === 'match' ? ph : 1);
     };
     // a hand at the face (fanning, coughing) is drawn over the head; the other arm hangs behind the torso
-    const late = arms === 'fan' || arms === 'cough' || arms === 'hang' || arms === 'match'; // 'hang' lifts the lantern over the hat brim; the match's flame rises past the face
+    const late = arms === 'fan' || arms === 'cough' || arms === 'drink' || arms === 'hang' || arms === 'match'; // 'hang' lifts the lantern over the hat brim; the match's flame rises past the face
     const lateBoth = arms === 'ears'; // the ocean film: both hands over the head
     const front = !late && !lateBoth && arms !== 'down' && arms !== 'point' && arms !== 'lantern' && arms !== 'hammer' && arms !== 'blow';
     if (late) drawArm(-1);
@@ -1026,6 +1033,30 @@ export class Actor {
   }
 
   /** the brain film: a feather (a curved white plume with a quill) or a back scratcher (a stick with a little hand) */
+  /** the water film: a paper cup in the hand, tipped by tilt (radians), water showing at its rim */
+  private cup(x: number, y: number, tilt: number) {
+    const c = this.ctx;
+    c.save();
+    c.translate(x, y - 10);
+    c.rotate(tilt);
+    c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(-34, -52);
+    c.lineTo(34, -52);
+    c.lineTo(24, 40);
+    c.lineTo(-24, 40);
+    c.closePath();
+    c.fillStyle = '#fbf3ea';
+    c.fill();
+    c.fillStyle = '#8fd3ee';
+    c.fillRect(-31, -50, 62, 16);
+    c.fillStyle = '#5fb8e0';
+    c.fillRect(-27, 6, 54, 10);
+    c.strokeStyle = INK;
+    c.lineWidth = 7;
+    c.stroke();
+    c.restore();
+  }
   private prop(x: number, y: number, kind: 'feather' | 'scratcher') {
     const c = this.ctx;
     c.save();
