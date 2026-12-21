@@ -560,8 +560,48 @@ export function buildWorld(scene: THREE.Scene): World {
   // ================================================================ BODY: the pink studio floor under all three inserts
   const body = new THREE.Group();
   root.add(body);
-  mesh(new THREE.PlaneGeometry(120, 60).rotateX(-Math.PI / 2), flat('#f7c6c8', 0.9), body, BODY.x + 16, -2.6, 0, false).castShadow = false;
-  mesh(new THREE.PlaneGeometry(120, 30), flat('#f9d4d0', 0.9), body, BODY.x + 16, 12, -8, false).castShadow = false;
+  // round 3: the studio had no detail (1.0-1.4% edge pixels in every body insert): a tiled floor with ink-rose grout,
+  // and a wall of soft outlined cells, both kept pale so the props still read first
+  const floorTex = canvasTexture(256, 256, (c) => {
+    c.fillStyle = '#f7c6c8';
+    c.fillRect(0, 0, 256, 256);
+    c.fillStyle = '#f2b9bd';
+    c.fillRect(128, 0, 128, 128);
+    c.fillRect(0, 128, 128, 128);
+    c.strokeStyle = '#d68e98';
+    c.lineWidth = 6;
+    c.strokeRect(0, 0, 256, 256);
+    c.beginPath();
+    c.moveTo(128, 0); c.lineTo(128, 256); c.moveTo(0, 128); c.lineTo(256, 128);
+    c.stroke();
+  }, [30, 15]);
+  const wallTex = canvasTexture(512, 512, (c) => {
+    c.fillStyle = '#f9d4d0';
+    c.fillRect(0, 0, 512, 512);
+    const rr = rng(77);
+    for (let k = 0; k < 14; k++) {
+      const x = rr() * 512, y = rr() * 512, rad = 26 + rr() * 30;
+      for (const dx of [-512, 0, 512]) for (const dy of [-512, 0, 512]) {
+        c.beginPath();
+        c.arc(x + dx, y + dy, rad, 0, Math.PI * 2);
+        c.fillStyle = '#fbe0dc';
+        c.fill();
+        c.lineWidth = 6;
+        c.strokeStyle = '#e6a8ad';
+        c.stroke();
+        c.beginPath();
+        c.arc(x + dx + rad * 0.2, y + dy - rad * 0.15, rad * 0.28, 0, Math.PI * 2);
+        c.fillStyle = '#f6cccb';
+        c.fill();
+      }
+    }
+  }, [16, 4]);
+  const floorM = flat('#ffffff', 0.9);
+  floorM.map = floorTex;
+  const wallM = flat('#ffffff', 0.9);
+  wallM.map = wallTex;
+  mesh(new THREE.PlaneGeometry(120, 60).rotateX(-Math.PI / 2), floorM, body, BODY.x + 16, -2.6, 0, false).castShadow = false;
+  mesh(new THREE.PlaneGeometry(120, 30), wallM, body, BODY.x + 16, 12, -8, false).castShadow = false;
   // the kidney under a tap; the BLOOD tank beside it
   const K = KIDNEY;
   const kid = new THREE.Group();
