@@ -294,7 +294,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         const flow = 0.4 + 0.6 * smoothstep(W.see, W.kidneys0 + 0.4, t) + smoothstep(W.drink0, W.faster + 0.5, t);
         f.world.kidney({ flow, extra: smoothstep(W.extra - 0.2, W.blood0 + 0.6, t), t });
-        f.world.label({ text: 'ABOUT 1 LITER AN HOUR', pos: KIDNEY.clone().add(V(0.7, 2.6, 1.2)), k: LBL(t, W.liter) * (1 - smoothstep(W.drink0, W.drink0 + 0.3, t)), size: 0.27 });
+        f.world.label({ text: 'ABOUT 1 LITER AN HOUR', pos: KIDNEY.clone().add(V(0.7, 2.6, 1.2)), k: LBL(t, W.liter) * (1 - smoothstep(W.drink0, W.drink0 + 0.3, t)), size: 0.27, dim: 0.75 });
       },
     },
     // ------------------------------------------------ Otto's first marathon; a hot day; he plays it safe; to the station
@@ -305,10 +305,10 @@ function shots(): Shot[] {
       cam: (t) => {
         const o = runIn(t);
         const k1 = smoothstep(W.its0 - 0.3, W.hot + 0.3, t) * (1 - smoothstep(W.safe - 0.3, W.safe + 0.2, t));
-        const k2 = smoothstep(W.at0 - 0.3, W.station + 0.3, t);
-        const side = V(2.4, 1.3, 3.0).lerp(V(3.0, 0.6, 1.4), k1);
+        const k2 = smoothstep(W.safe - 0.2, W.grabs + 0.2, t); // round 1: a slow swing (a fast one counted as two cuts)
+        const side = V(2.4, 1.3, -3.0).lerp(V(3.0, 0.6, -1.6), k1); // from the -z side, so the swing to the station never passes behind the table
         const pos = o.clone().add(side).lerp(AT_TABLE.clone().add(V(-2.6, 1.5, -2.6)), k2);
-        const tgt = o.clone().add(V(0, 1.1 + 0.5 * k1, 0)).lerp(AT_TABLE.clone().add(V(0.3, 1.1, 0.4)), k2);
+        const tgt = o.clone().add(V(0.3 * k2, 1.1 + 0.5 * k1, 0.2 * k2)); // always on Otto (round 1: mid-swing frames lost him)
         return { pos, tgt, fov: 48 };
       },
       act: (t, f) => {
@@ -337,7 +337,7 @@ function shots(): Shot[] {
       hand: 0.7,
       cam: (t) => {
         const x = 1.5 + 3.0 * (t - W.surely);
-        return { pos: V(x + 2.2, 1.3, LANE + 3.0), tgt: V(x, 1.15, LANE), fov: 48 };
+        return { pos: V(x + 2.2, 1.3, LANE - 3.2), tgt: V(x, 1.15, LANE), fov: 48 }; // from the -z side: the station table bloomed white in the corner
       },
       act: (t, f) => {
         park(f, t);
@@ -361,8 +361,8 @@ function shots(): Shot[] {
         const rush = smoothstep(W.water5 - 0.1, W.rushes + 1.3, t);
         const swell = smoothstep(W.rushes + 0.2, W.balloons + 0.5, t);
         f.world.cells({ thin, rush, swell, t });
-        f.world.label({ text: 'LESS SALT', pos: CELLS.clone().add(V(0, 2.75, 1.0)), k: LBL(t, W.salt0) * (1 - smoothstep(W.now + 0.4, W.now + 0.7, t)), size: 0.24 });
-        f.world.label({ text: 'CELLS SWELL', pos: CELLS.clone().add(V(-0.4, 2.55, 1.0)), k: LBL(t, W.swell1) * (1 - smoothstep(W.most - 0.5, W.most - 0.2, t)), size: 0.22 });
+        f.world.label({ text: 'LESS SALT', pos: CELLS.clone().add(V(0, 2.3, 1.4)), k: LBL(t, W.salt0) * (1 - smoothstep(W.now + 0.4, W.now + 0.7, t)), size: 0.24, dim: 0.75 });
+        f.world.label({ text: 'CELLS SWELL', pos: CELLS.clone().add(V(-0.4, 1.5, 1.6)), k: LBL(t, W.swell1) * (1 - smoothstep(W.most - 0.5, W.most - 0.2, t)), size: 0.3, dim: 0.75 });
       },
     },
     // ------------------------------------------------ most of his body has room to stretch (Otto runs on, puffy)
@@ -398,7 +398,7 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: HEAD.clone().add(move(t, W.doesnt0, W.by, V(-2.8, 1.2, 10.4), V(-2.0, 0.8, 9.2), easeInOutSine)), tgt: HEAD.clone().add(V(0, -0.2, 0)), fov: 46 }),
       act: (t, f) => {
         f.world.brain({ swell: lerp(0.75, 1, smoothstep(W.locked, W.skull + 0.3, t)), t });
-        f.world.label({ text: 'HARD SKULL', pos: HEAD.clone().add(V(0, 2.95, 0.6)), k: LBL(t, W.skull), size: 0.22 });
+        f.world.label({ text: 'HARD SKULL', pos: HEAD.clone().add(V(0, 2.75, 1.4)), k: LBL(t, W.skull), size: 0.28, dim: 0.75 });
       },
     },
     // ------------------------------------------------ mile twenty: a pounding headache
@@ -478,7 +478,7 @@ function shots(): Shot[] {
       id: 'the drip',
       a: W.medics - 0.06, b: W.slowly - 0.06, look: PARK_L,
       hand: 0.4,
-      cam: (t) => ({ pos: TENT.clone().add(move(t, W.medics, W.slowly, V(1.4, 1.65, 0.3), V(1.0, 1.3, 0.6), easeInOutSine)), tgt: TENT.clone().add(V(0.9, 1.5, -1.46)).lerp(TENT.clone().add(V(-0.7, 0.95, -1.2)), smoothstep(W.drip - 0.2, W.slowly, t)), fov: 40 }),
+      cam: (t) => ({ pos: TENT.clone().add(move(t, W.medics, W.slowly, V(1.4, 1.65, 0.3), V(-1.0, 1.55, 1.2), easeInOutSine)), tgt: TENT.clone().add(V(0.9, 1.5, -1.46)).lerp(TENT.clone().add(V(-1.9, 1.0, -1.2)), smoothstep(W.drip - 0.2, W.slowly, t)), fov: 40 }),
       act: (t, f) => {
         park(f, t);
         lying(f, { face: 'sleepy', arms: 'belly', look: 0.3 });
@@ -487,17 +487,24 @@ function shots(): Shot[] {
     },
     // ------------------------------------------------ the kidneys catch up; the cells shrink back (a flight from one to the other)
     {
-      id: 'kidneys catch up; cells shrink',
-      a: W.slowly - 0.06, b: W.in0 - 0.06, look: BODY_L,
+      id: 'kidneys catch up',
+      a: W.slowly - 0.06, b: W.and6 - 0.06, look: BODY_L,
       hand: 0.5,
       cam: keyPath([
         K(W.slowly - 0.06, KIDNEY.clone().add(V(1.2, 1.0, 11.2)), KIDNEY.clone().add(V(1.2, 0.3, 0)), 48),
-        K(W.and6 - 0.2, KIDNEY.clone().add(V(1.6, 0.8, 10.4)), KIDNEY.clone().add(V(1.4, 0.2, 0)), 48),
-        K(W.and6 + 0.2, CELLS.clone().add(V(-0.8, 0.4, 8.6)), CELLS.clone().add(V(-0.4, 0, 0)), 46),
-        K(W.in0 - 0.06, CELLS.clone().add(V(-0.2, 0.3, 9.4)), CELLS.clone().add(V(0, 0, 0)), 46),
+        K(W.and6 - 0.06, KIDNEY.clone().add(V(1.6, 0.8, 10.4)), KIDNEY.clone().add(V(1.4, 0.2, 0)), 48),
       ]),
       act: (t, f) => {
         f.world.kidney({ flow: 1, extra: lerp(0.8, 0.1, smoothstep(W.slowly, W.and6, t)), t });
+      },
+    },
+    // round 1: the flight from the kidney to the cells counted as two cuts; a plain cut now
+    {
+      id: 'cells shrink back',
+      a: W.and6 - 0.06, b: W.in0 - 0.06, look: BODY_L,
+      hand: 0.5,
+      cam: (t) => ({ pos: CELLS.clone().add(move(t, W.and6, W.in0, V(-0.8, 0.4, 8.6), V(-0.2, 0.3, 9.4), easeInOutSine)), tgt: CELLS.clone().add(V(-0.3, 0, 0)), fov: 46 }),
+      act: (t, f) => {
         f.world.cells({ thin: 0.3, rush: 0, swell: 1 - smoothstep(W.shrink - 0.3, W.normal + 0.3, t), t });
       },
     },
@@ -514,7 +521,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         park(f, t);
         f.world.pins({ k: smoothstep(W.about1 - 0.3, W.about1 + 0.6, t), blue: smoothstep(W.eight, W.eight + 0.6, t), t });
-        f.world.label({ text: '1 IN 8 RUNNERS', pos: PINS.clone().add(V(0, 2.3, -0.45)), k: LBL(t, W.eight), size: 0.2 });
+        f.world.label({ text: '1 IN 8 RUNNERS', pos: PINS.clone().add(V(0, 2.2, -0.45)), k: LBL(t, W.eight), size: 0.22, dim: 0.8 });
       },
     },
     // ------------------------------------------------ so: he's fine now, on the cot
