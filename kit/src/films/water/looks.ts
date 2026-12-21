@@ -28,7 +28,7 @@ export const PARK_L: Look = {
   fog: '#f0e4dc', fogDensity: 0.006, clear: '#f0e4dc',
   tint: [1, 0.98, 0.95],
   ink: 0.9, bloom: 0.25, bloomThreshold: 1.0,
-  grade: { exposure: 0.46, lift: 0.2, gain: 1.06, sat: 0.94, contrast: 1.05, liftTint: [1.0, 0.95, 1.05] },
+  grade: { exposure: 0.46, lift: 0.2, gain: 1.4, gamma: 1.22, sat: 0.91, contrast: 1.05, liftTint: [1.0, 0.95, 1.05] },
   shadow: [0, 0, 30, 0],
   sky: { ...SKY, top: '#6f9be6', bottom: '#fbe2bc' },
   snow: 0.0, snowSpeed: 0.0, snowColor: '#ffffff', snowSize: 0.8,
