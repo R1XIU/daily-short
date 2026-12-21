@@ -138,3 +138,4 @@
 - `video.mp4` crf 20, 38.1 MB(45 MB 아래). 제목 "What happens if you drink too much water?".
 - 05:18 업로드 브랜치 강제 푸시 (e6cd3fb), raw.githubusercontent에서 date 2026-12-21, version v5 확인. 04:09에 v4 백업을 먼저 올려 두었다가 v5로 바꿈.
 - 15:00 KST 예약 작업이 유튜브에 올림.
+- 06:06 유튜브 업로드: https://youtube.com/shorts/1Q_cuZHXE-I (공개). post.json에 youtube 기록.
