@@ -190,6 +190,9 @@ const U = (x: number, y: number, z: number) => UNDER.clone().add(V(x, y, z));
 const M = (x: number, y: number, z: number) => MOUTH.clone().add(V(x, y, z));
 const boatY = (x: number, z: number, t: number) => waveY(x, z, t) * 0.8;
 
+/** how far he has walked from the lamp-lit tongue (0) to the throat (1) */
+const toThroat = (t: number) => smoothstep(W.but1 - 0.25, W.fit + 0.15, t);
+
 // ---------------------------------------------------------------- the shot list
 function shots(): Shot[] {
   const cutLunge = W.you - 0.17;
@@ -323,7 +326,8 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.mouth({ t, gulp: 0 });
         const nose = smoothstep(W.smells - 0.15, W.smells + 0.2, t);
-        f.put('otto', M(-0.1, 0, 0), { face: t < W.wet ? 'worried' : t < W.smells ? 'shock' : 'worried', arms: nose > 0.02 ? 'cough' : 'lantern', armsFrom: 'lantern', armsK: nose, lanternLit: true, phase: nose > 0.02 ? 0 : 0.3 + 0.15 * Math.sin(t * 2), turn: 0.35 * Math.sin((t - W.its) * 1.9), look: 0.8 * Math.sin((t - W.its) * 1.9), emanata: 0.7, tilt: -0.1 * nose }, false);
+        const wk = toThroat(t);
+        f.put('otto', M(-0.1 - 0.02 * wk, 0, -2.75 * wk), { walk: wk > 0.01 ? t * 2.2 : undefined, face: t < W.wet ? 'worried' : t < W.smells ? 'shock' : 'worried', arms: nose > 0.02 ? 'cough' : 'lantern', armsFrom: 'lantern', armsK: nose, lanternLit: true, phase: nose > 0.02 ? 0 : 0.3 + 0.15 * Math.sin(t * 2), turn: 0.35 * Math.sin((t - W.its) * 1.9), look: 0.8 * Math.sin((t - W.its) * 1.9), emanata: 0.7, tilt: -0.1 * nose }, false);
       },
     },
     {
@@ -332,7 +336,8 @@ function shots(): Shot[] {
       act: (t, f) => {
         const push = 0.5 + 0.5 * Math.sin((t - W.but1) * 13);
         f.world.mouth({ t, gulp: push });
-        f.put('otto', M(-0.12 + 0.03 * push, 0, -2.75), { face: t < W.throat1 ? 'determined' : 'worried', arms: 'lever', phase: 0.06 * push, turn: 0.4, look: 0.8, lean: 0.05 + 0.05 * push, emanata: 0.6 }, false);
+        const wk = toThroat(t);
+        f.put('otto', M(-0.1 - 0.02 * wk + 0.03 * push * wk, 0, -2.75 * wk), { walk: wk < 0.98 ? t * 2.2 : undefined, face: t < W.throat1 ? 'determined' : 'worried', arms: 'lever', armsFrom: 'cough', armsK: smoothstep(0.35, 0.8, wk), phase: 0.06 * push, turn: 0.4, look: 0.8, lean: 0.05 + 0.05 * push, emanata: 0.6 }, false);
         f.world.label({ text: 'TOO SMALL!', pos: M(0.12, 2.32, -2.4), k: LBL(t, W.fit), size: 0.17, glow: 0.4 });
       },
     },
@@ -391,8 +396,8 @@ function shots(): Shot[] {
         if (dv < 0.98) {
           const up = 7.5 * smoothstep(W.it - 0.2, W.kilometer - 0.3, t) ** 1.2;
           const see = t > W.then + 0.35;
-          const p = U(lerp(0, 1.5, smoothstep(W.then, W.meets, t)), 0.1 + 0.13 * Math.sin(t * 3.4) + up, 0);
-          f.put('otto', p, { face: see ? 'shock' : 'smug', lean: 0.12 * Math.sin(t * 2.6), tilt: see ? 0 : 0.12 * Math.sin(t * 5.2), arms: see ? 'up' : 'shrug', armsFrom: 'shrug', armsK: smoothstep(W.then + 0.3, W.then + 0.55, t), turn: see ? -0.5 : 0, look: see ? -0.8 : 0.2, emanata: see ? 1 : 0 }, false, { blob: false });
+          const p = U(lerp(0, 1.5, smoothstep(W.then, W.meets, t)) + 0.1 * Math.sin(t * 2.1), 0.1 + 0.13 * Math.sin(t * 3.4) + up, 0);
+          f.put('otto', p, { face: see ? 'shock' : 'smug', arms: see ? 'up' : 'shrug', armsFrom: 'shrug', armsK: smoothstep(W.then + 0.3, W.then + 0.55, t), turn: see ? -0.5 : 0, look: see ? -0.8 : 0.2, emanata: see ? 1 : 0 }, false, { blob: false });
           f.world.snorkel(p.clone().add(V(0, 1.6, 0.02)));
         }
         f.world.label({ text: '1 KM DOWN', pos: U(0.2, 5.1, 0), k: LBL(t, W.kilometer + 0.1), size: 0.72, glow: 0.45 });
@@ -449,7 +454,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.belly2({ t });
         f.put('otto', BELLY2.clone().add(V(0, 0.2 + 0.05 * Math.sin(t * 2.1), 0.05)), { face: 'worried', arms: 'shrug', look: 0.7 * Math.sin(t * 3), lean: 0.1 * Math.sin(t * 2.1), emanata: 0.8 }, false, { blob: false });
-        f.world.label({ text: 'ACID', pos: BELLY2.clone().add(V(0.05, 2.75, 0)), k: LBL(t, W.acid) * (1 - smoothstep(W.and3 - 0.3, W.and3 + 0.05, t)), size: 0.34, glow: 0.4 });
+        f.world.label({ text: 'ACID', pos: BELLY2.clone().add(V(0.05, 2.75, 0)), k: LBL(t, W.acid - 0.2) * (1 - smoothstep(W.and3 - 0.05, W.and3 + 0.25, t)), size: 0.34, glow: 0.4 });
       },
     },
     {
@@ -469,6 +474,9 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.pier({ t, board: 'zero', boardAt: V(0.5, DECK, -0.35) });
         const no = t > W.nobody;
+        // Otto, behind the board all along (his legs show), hops up to look over it
+        const hop = easeOutCubic(remap(t, W.swallowed - 0.1, W.swallowed + 0.3));
+        f.put('otto', DP(0.62, 0.92 * hop + 0.04 * hop * Math.sin(t * 7), -0.75), { face: 'smirk', arms: 'down', look: -0.7, turn: -0.3, tilt: 0.08 * Math.sin(t * 5) }, false, { blob: hop < 0.1 });
         f.put('mabel', DP(-0.82, 0, 0.1), { face: no ? 'smirk' : 'laugh', talk: no ? chat(t) : 0, arms: no ? 'point' : 'shrug', armsFrom: 'shrug', armsK: smoothstep(W.nobody - 0.2, W.nobody + 0.15, t), turn: no ? 0.3 : 0, look: no ? 0.5 : 0, tilt: 0.1 * Math.sin(t * (no ? 6.5 : 5)), bob: 4 * Math.sin(t * 6.5) }, false);
       },
     },
