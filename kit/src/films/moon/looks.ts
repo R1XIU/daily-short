@@ -42,10 +42,10 @@ export const MOONLESS: Look = {
   key: 0.45, keyColor: '#a8b4ff',
   fog: '#1c2350', clear: '#1c2350',
   tint: [0.42, 0.46, 0.72],
-  sky: { ...SKY, top: '#1a1f50', bottom: '#343c7c', stars: 1.4, neb: 0.5, milky: 0.16 },
+  sky: { ...SKY, top: '#1a1f50', bottom: '#343c7c', stars: 1.4, neb: 0.5, milky: 0.16, cells: 0.5 },
 };
 /** the same, once the eyes are used to it (and the Milky Way is the subject) */
-export const STARRY: Look = { ...MOONLESS, hemi: 1.1, key: 0.8, tint: [0.62, 0.66, 0.95], sky: { ...MOONLESS.sky, stars: 1.8, neb: 0.8, milky: 0.42, top: '#1a1f58', bottom: '#4a4a9c' } };
+export const STARRY: Look = { ...MOONLESS, hemi: 1.1, key: 0.8, tint: [0.62, 0.66, 0.95], sky: { ...MOONLESS.sky, stars: 1.8, neb: 0.8, milky: 0.42, cells: 0.5, top: '#1a1f58', bottom: '#4a4a9c' } };
 export const SPACE_L: Look = {
   ...MOONLIT,
   hemiSky: '#ffffff', hemiGround: '#9a8ad0', hemi: 1.0, env: 0.6,
@@ -53,7 +53,7 @@ export const SPACE_L: Look = {
   fog: '#2a2460', fogDensity: 0, clear: '#2a2460', tint: [1, 1, 1],
   shadow: [2000, 0, 10, 0],
   grade: { ...G, exposure: 0.72 },
-  sky: { ...SKY, top: '#2a2a78', bottom: '#5a3a8a', stars: 1.1, neb: 1.0 },
+  sky: { ...SKY, top: '#2a2a78', bottom: '#5a3a8a', stars: 1.5, neb: 1.0, cells: 0.5 },
 };
 export const BEACH_L: Look = {
   ...MOONLIT,

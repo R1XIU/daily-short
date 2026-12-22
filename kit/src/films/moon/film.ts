@@ -224,10 +224,10 @@ function shots(): Shot[] {
       id: 'the planet tips',
       a: W.but0 - 0.06, b: W.see - 0.25, look: SPACE_L,
       hand: 0.4,
-      cam: (t) => ({ pos: SPACE.clone().add(move(t, W.but0, W.see, V(1.5, 0.5, 20.5), V(0, 0.2, 19), easeInOutSine)), tgt: SPACE.clone().add(V(0, -0.6, 0)), fov: 46 }),
+      cam: (t) => ({ pos: SPACE.clone().add(move(t, W.but0, W.see, V(1.0, 0.5, 21.5), V(0, 0.2, 20.5), easeInOutSine)), tgt: SPACE.clone().add(V(0, -0.6, 0)), fov: 46 }),
       act: (t, f) => {
         const k = smoothstep(W.start - 0.5, W.see - 0.2, t);
-        f.world.space({ t, tilt: 23 * DEG + 50 * DEG * k + 0.05 * Math.sin(t * 7) * (1 - k) });
+        f.world.space({ t, tilt: 23 * DEG + 40 * DEG * k + 0.05 * Math.sin(t * 7) * (1 - k) });
       },
     },
     {
@@ -238,7 +238,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         const k = smoothstep(W.see - 0.2, W.see + 0.5, t);
         const p = smoothstep(W.tugs - 0.3, W.tugs + 0.2, t);
-        f.world.space({ t, tilt: lerp(73, 23, k) * DEG, axis: false, moon: k, bulgeDir: 0.5, pull: p, bulge: p * (0.85 + 0.15 * Math.sin(t * 6)) + 0.001 });
+        f.world.space({ t, tilt: lerp(63, 23, k) * DEG, axis: false, moon: k, bulgeDir: 0.5, pull: p, bulge: p * (0.85 + 0.15 * Math.sin(t * 6)) + 0.001 });
       },
     },
     // ------------------------------------------------ the beach: the tide comes up the pole and goes down again
@@ -249,7 +249,7 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: BEACH.clone().add(move(t, W.and0, W.otto0, V(-0.9, 1.75, 1.2), V(0.0, 1.6, 0.4), easeInOutSine)), tgt: BEACH.clone().add(V(0.05, 0.05, POLE_Z)), fov: 50 }),
       act: (t, f) => {
         const u = (t - W.and0) / (W.otto0 - W.and0);
-        f.world.beach({ t, level: 0.12 - 0.62 * Math.cos(u * Math.PI * 3), high: 0.87, low: -0.57 });
+        f.world.beach({ t, level: 0.12 - 0.62 * Math.cos(u * Math.PI * 3), high: 0.87, low: -0.57, deep: true });
       },
     },
     // ------------------------------------------------ Otto fishes off the pier; a cord hangs from the sky
@@ -332,7 +332,7 @@ function shots(): Shot[] {
       cam: (t) => {
         const c: Cam = shake({ pos: V(0.1, 1.35, 6.0), tgt: V(-0.1, 1.45, 1.2), fov: 48 }, t, W.post + 0.05, 0.09, 6);
         const k = easeInOutCubic(remap(t, W.but1 - 0.3, W.stars + 0.5));
-        return { pos: c.pos.lerp(V(0.3, 0.75, 5.4), k), tgt: c.tgt.lerp(V(-0.15, 3.3, -0.5), k), fov: lerp(48, 58, k) };
+        return { pos: c.pos.lerp(V(0.3, 0.75, 5.4), k), tgt: c.tgt.lerp(V(-0.15, 2.5, -0.5), k), fov: lerp(48, 58, k) };
       },
       act: (t, f) => {
         f.world.pier({ t, moon: 0 });
@@ -405,7 +405,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         const k = smoothstep(W.shrink - 0.1, W.more + 0.3, t);
         const a = lerp(0.72, 0.31, k);
-        f.world.beach({ t, level: 0.12 + a * 0.82 * Math.sin((t - W.instead) * 4.2), high: 0.15 + a, low: 0.15 - a, old: true });
+        f.world.beach({ t, level: 0.12 + a * 0.82 * Math.sin((t - W.instead) * 4.2), high: 0.15 + a, low: 0.15 - a, old: true, deep: true });
         f.world.label('LESS THAN HALF', BEACH.clone().add(V(0.3, 1.6, POLE_Z + 0.5)), LBL(t, W.more) * (1 - smoothstep(W.whats - 0.1, W.whats + 0.15, t)), 0.17);
         f.world.label("THE SUN'S SHARE", BEACH.clone().add(V(0.35, 1.25, POLE_Z + 0.5)), LBL(t, W.left), 0.17);
       },
@@ -429,9 +429,9 @@ function shots(): Shot[] {
       lookFn: (t) => mixLook(REEF_LIT, REEF_DARK, smoothstep(W.miss - 0.15, W.miss + 0.1, t)),
       hand: 0.5,
       cam: keyPath([
-        K(W.corals - 0.06, REEF.clone().add(V(-0.8, 1.9, 6.6)), REEF.clone().add(V(0.1, 1.35, -0.6)), 50),
-        K(W.eggs, REEF.clone().add(V(0.1, 1.5, 5.2)), REEF.clone().add(V(0.15, 1.05, -0.3)), 50),
-        K(W.but2 - 0.06, REEF.clone().add(V(0.4, 1.2, 4.1)), REEF.clone().add(V(0.25, 0.75, 0)), 50),
+        K(W.corals - 0.06, REEF.clone().add(V(-0.8, 1.9, 6.6)), REEF.clone().add(V(0.1, 1.05, -0.6)), 50),
+        K(W.eggs, REEF.clone().add(V(0.1, 1.5, 5.2)), REEF.clone().add(V(0.15, 0.75, -0.3)), 50),
+        K(W.but2 - 0.06, REEF.clone().add(V(0.4, 1.2, 4.1)), REEF.clone().add(V(0.25, 0.45, 0)), 50),
       ]),
       act: (t, f) => {
         const off = smoothstep(W.miss - 0.15, W.miss, t);
@@ -444,7 +444,7 @@ function shots(): Shot[] {
       id: 'Mabel: the slowest change',
       a: W.but2 - 0.06, b: W.the1 - 0.06, look: STUDY_L,
       hand: 0.6,
-      cam: (t) => ({ pos: STUDY.clone().add(move(t, W.but2, W.the1, V(0.45, 1.65, 5.1), V(0.25, 1.55, 4.6), easeInOutSine)), tgt: STUDY.clone().add(V(0.1, 1.35, 0)), fov: 48 }),
+      cam: (t) => ({ pos: STUDY.clone().add(move(t, W.but2, W.the1, V(0.5, 1.65, 6.1), V(0.35, 1.55, 5.6), easeInOutSine)), tgt: STUDY.clone().add(V(0.22, 1.4, 0)), fov: 48 }),
       act: (t, f) => {
         f.world.study({ t });
         const slow = t > W.slowest - 0.15;
@@ -486,7 +486,7 @@ function shots(): Shot[] {
       id: 'summer (short)',
       a: W.seasons - 0.05, b: W.so1 - 0.06, look: SUMMER_L,
       hand: 0.8,
-      cam: (t) => ({ pos: YARD.clone().add(V(0.5, 1.25, lerp(5.0, 4.7, remap(t, W.seasons, W.so1)))), tgt: YARD.clone().add(V(0.15, 1.5, 0)), fov: 50 }),
+      cam: (t) => ({ pos: YARD.clone().add(V(0.6, 1.25, lerp(5.6, 5.3, remap(t, W.seasons, W.so1)))), tgt: YARD.clone().add(V(0.25, 1.5, 0)), fov: 50 }),
       act: (t, f) => {
         f.world.yard({ t, cold: false });
         f.put('otto', YARD.clone().add(V(-0.25, 0.05, 0.1)), { face: 'blow', arms: 'fan', phase: t * 0.6, look: -0.4, lean: 0.06 * Math.sin(t * 3), emanata: 0.5 }, false);
@@ -501,9 +501,9 @@ function shots(): Shot[] {
       cam: keyPath([
         K(W.so1 - 0.06, V(0.25, 1.35, 5.5), V(0.05, 1.45, 0), 48),
         K(W.pulls1 + 0.3, V(0.2, 1.3, 5.2), V(0.03, 1.5, 0), 48),
-        K(W.on, V(0.45, 0.95, 5.4), V(-0.05, 2.1, 0), 54),
-        K(W.dark, V(0.5, 0.95, 5.7), V(-0.05, 2.1, 0), 54),
-        K(W.and2 - 0.05, V(0.6, 1.0, 6.2), V(-0.05, 2.1, 0), 54),
+        K(W.on, V(0.45, 0.95, 5.4), V(-0.05, 1.8, 0), 54),
+        K(W.dark, V(0.5, 0.95, 5.7), V(-0.05, 1.8, 0), 54),
+        K(W.and2 - 0.05, V(0.6, 1.0, 6.2), V(-0.05, 1.8, 0), 54),
       ]),
       act: (t, f) => {
         const p = smoothstep(W.pulls1 + 0.05, W.pulls1 + 0.4, t);

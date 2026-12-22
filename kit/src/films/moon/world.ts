@@ -169,7 +169,7 @@ export class SpaceSky {
           float n = fbm(d * 2.2 + vec3(4.0, 1.0, 2.0));
           float m = fbm(d * 3.1 + vec3(-2.0, 5.0, 1.0));
           c += uNeb * (uNebA * 0.22 * smoothstep(0.45, 0.85, n) + uNebB * 0.16 * smoothstep(0.5, 0.9, m));
-          float s = stars(d, 260.0, 0.93, 0.32) * 0.75 + stars(d, 90.0, 0.95, 0.22) * 1.3 + stars(d, 34.0, 0.965, 0.13) * 2.0;
+          float s = stars(d, 230.0, 0.86, 0.34) * 0.95 + stars(d, 90.0, 0.93, 0.22) * 1.4 + stars(d, 34.0, 0.965, 0.13) * 2.0;
           vec3 sc = mix(vec3(1.0, 0.92, 0.85), vec3(0.85, 0.9, 1.0), h31(floor(d * 90.0)));
           c += uStars * s * sc;
           // the Milky Way: a ragged diagonal river of light with dust lanes, over the pier's end
@@ -184,7 +184,7 @@ export class SpaceSky {
           // inked gas swirls (round 6, detail): inside the planet the sky is streams of gas, drawn as the reference
           // draws its skies, with outlines: contour lines of a stretched noise; they slide up past him as he falls
           if (uCells > 0.0) {
-            vec3 q = d * vec3(2.6, 7.5, 2.6) + vec3(0.0, -uScroll, 0.0);
+            vec3 q = d * vec3(3.4, 5.0, 3.4) + vec3(0.0, -uScroll, 0.0);
             q.x += 0.6 * sin(q.y * 0.9 + q.z);
             float g = fbm(q);
             float e = 0.0;
@@ -294,11 +294,12 @@ function globeTex() {
   return canvasTexture(2048, 1024, (c) => {
     const r = rng(17);
     hexBg(c, '#6fbce6', 2048, 1024);
-    c.strokeStyle = 'rgba(255,255,255,0.35)';
-    c.lineWidth = 4;
-    for (let i = 0; i < 260; i++) {
-      const x = r() * 2048, y = 90 + r() * 850;
-      c.beginPath(); c.moveTo(x - 24, y); c.quadraticCurveTo(x, y - 12, x + 24, y); c.stroke();
+    c.lineWidth = 5;
+    c.lineCap = 'round';
+    for (let i = 0; i < 620; i++) { // drawn wavelets, light and dark
+      const x = r() * 2048, y = 90 + r() * 850, w = 14 + r() * 18;
+      c.strokeStyle = i % 3 === 0 ? 'rgba(38,92,150,0.75)' : 'rgba(255,255,255,0.7)';
+      c.beginPath(); c.moveTo(x - w, y); c.quadraticCurveTo(x, y - 12, x + w, y); c.stroke();
     }
     for (let k = 0; k < 11; k++) {
       const cx = (k / 11) * 2048 + r() * 90, cy = 250 + r() * 520;
@@ -322,6 +323,13 @@ function globeTex() {
       for (let j = 0; j < 14; j++) {
         c.fillStyle = 'rgba(80,130,84,0.55)';
         c.beginPath(); c.arc(cx + (r() - 0.5) * R, cy + (r() - 0.5) * R, 5 + r() * 9, 0, 7); c.fill();
+      }
+      // a few drawn hills
+      c.strokeStyle = 'rgba(42,34,48,0.8)';
+      c.lineWidth = 4;
+      for (let j = 0; j < 7; j++) {
+        const hx = cx + (r() - 0.5) * R * 0.95, hy = cy + (r() - 0.5) * R * 1.05;
+        c.beginPath(); c.moveTo(hx - 15, hy + 9); c.lineTo(hx, hy - 11); c.lineTo(hx + 15, hy + 9); c.stroke();
       }
     }
     c.fillStyle = '#fbf6f0';
@@ -444,7 +452,7 @@ export interface SpaceState { t: number; tilt: number; axis?: boolean; bulge?: n
 export interface World {
   pier: (o: PierState) => void;
   space: (o: SpaceState) => void;
-  beach: (o: { t: number; level: number; high: number; low: number; crabs?: number; tags?: boolean; old?: boolean }) => void;
+  beach: (o: { t: number; level: number; high: number; low: number; crabs?: number; tags?: boolean; old?: boolean; deep?: boolean }) => void;
   reef: (o: { t: number; moon: number; eggs: number }) => void;
   gallery: () => void;
   block: (o: { t: number; lift: number; ring: THREE.Vector3 }) => void;
@@ -633,7 +641,7 @@ export function buildWorld(scene: THREE.Scene): World {
     mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.5, 12), flat(PAL.coral, 0.4), axis, 0, s * (ER + 0.7), 0);
     mesh(new THREE.SphereGeometry(0.2, 16, 12), flat(PAL.butter, 0.4), axis, 0, s * (ER + 1.5), 0);
   }
-  const bulge = mesh(new THREE.SphereGeometry(1, 64, 40), new THREE.MeshStandardMaterial({ color: '#7fd0ff', transparent: true, opacity: 0.42, roughness: 0.25, depthWrite: false, emissive: '#5ab4f0', emissiveIntensity: 0.25 }), space, 0, 0, 0, false);
+  const bulge = mesh(new THREE.SphereGeometry(1, 64, 40), new THREE.MeshStandardMaterial({ color: '#7fd0ff', transparent: true, opacity: 0.3, roughness: 0.6, depthWrite: false, emissive: '#5ab4f0', emissiveIntensity: 0.25 }), space, 0, 0, 0, false);
   const sMoon = mesh(new THREE.SphereGeometry(1.0, 40, 28), new THREE.MeshStandardMaterial({ map: mt, roughness: 0.9, emissive: '#ffffff', emissiveMap: mt, emissiveIntensity: 0.25 }), space);
   const sHalo = glow('#dfe0ff', 4.6, space, V(0, 0, 0), 0.4);
   const arrows = [0, 1, 2].map(() => {
@@ -655,6 +663,7 @@ export function buildWorld(scene: THREE.Scene): World {
   const foamM = new THREE.MeshBasicMaterial({ color: '#ffffff' });
   const foam = mesh(new THREE.PlaneGeometry(60, 0.16, 120, 1).rotateX(-Math.PI / 2), foamM, beach, 0, 0, 0, false);
   const st = sandTex(21);
+  const shore: THREE.Object3D[] = []; // the sand and its shells: hidden in the deep-water shots of the pole
   const highTag = new THREE.Group(), lowTag = new THREE.Group();
   const rangeNow = new THREE.Group(), rangeOld = new THREE.Group();
   const wet = mesh(new THREE.PlaneGeometry(60, 1).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: sandTex(33, '#c79c78'), roughness: 0.6 }), beach, 0, 0, 0, false);
@@ -667,7 +676,7 @@ export function buildWorld(scene: THREE.Scene): World {
     const p = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) { p.setY(i, sandY(p.getZ(i))); uv.setXY(i, p.getX(i) * 0.2, p.getZ(i) * 0.2); }
     g.computeVertexNormals();
-    mesh(g, new THREE.MeshStandardMaterial({ map: st, roughness: 0.95 }), beach, 0, 0, 0);
+    shore.push(mesh(g, new THREE.MeshStandardMaterial({ map: st, roughness: 0.95 }), beach, 0, 0, 0));
     // the tide pole: stripes every quarter metre
     for (let k = 0; k < 14; k++) mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.25, 14), flat(k % 2 ? PAL.cream : PAL.coral, 0.6), beach, 0, -1.2 + k * 0.25, POLE_Z);
     mesh(new THREE.SphereGeometry(0.17, 14, 12), flat(PAL.butter, 0.4), beach, 0, 2.3, POLE_Z);
@@ -698,6 +707,7 @@ export function buildWorld(scene: THREE.Scene): World {
     for (let i = 0; i < 46; i++) {
       const x = -7 + r() * 14, z = -1 + r() * 9;
       const m = mesh(i % 3 ? new THREE.SphereGeometry(0.06 + r() * 0.07, 10, 8) : new THREE.ConeGeometry(0.09, 0.16, 7), flat([PAL.rose, PAL.cream, PAL.lilac, '#b8a8b8'][i % 4], 0.7), beach, x, sandY(z) + 0.03, z);
+      shore.push(m);
       m.scale.y = i % 3 ? 0.6 : 1;
       m.rotation.set(i % 3 ? 0 : 1.4, r() * 6, 0);
     }
@@ -772,9 +782,9 @@ export function buildWorld(scene: THREE.Scene): World {
       mesh(new THREE.SphereGeometry(0.02, 8, 6), new THREE.MeshBasicMaterial({ color: PAL.ink }), g2, 0.13, 0.03, 0.095, false);
       fishes.push({ g: g2, z: -0.6 - r() * 2.4, y: 1.5 + r() * 1.7, v: (i % 2 ? 1 : -1) * (0.35 + r() * 0.3), o: r() * 6 });
     }
-    reefMoon = mesh(new THREE.CircleGeometry(0.62, 40), new THREE.MeshBasicMaterial({ color: '#8f8f8f', map: canvasTexture(256, 256, (c) => { hexBg(c, '#fff3d6', 256, 256); c.fillStyle = '#e6d2bc'; for (const [x, y, R] of [[90, 100, 26], [160, 80, 16], [150, 160, 32], [80, 175, 14], [190, 130, 10]]) { c.beginPath(); c.arc(x, y, R, 0, 7); c.fill(); } }), fog: false, transparent: true }), reef, 0.75, 4.35, -4, false);
+    reefMoon = mesh(new THREE.CircleGeometry(0.62, 40), new THREE.MeshBasicMaterial({ color: '#8f8f8f', map: canvasTexture(256, 256, (c) => { hexBg(c, '#fff3d6', 256, 256); c.fillStyle = '#e6d2bc'; for (const [x, y, R] of [[90, 100, 26], [160, 80, 16], [150, 160, 32], [80, 175, 14], [190, 130, 10]]) { c.beginPath(); c.arc(x, y, R, 0, 7); c.fill(); } }), fog: false, transparent: true }), reef, 0.75, 3.85, -4, false);
     reefMoon.layers.set(1);
-    reefHalo = glow('#dff2ff', 5.5, reef, V(0.75, 4.35, -4.1), 0.6);
+    reefHalo = glow('#dff2ff', 5.5, reef, V(0.75, 3.85, -4.1), 0.6);
     for (let k = 0; k < 4; k++) {
       const gt = canvasTexture(64, 256, (c) => { const gr = c.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,250,220,0.55)'); gr.addColorStop(1, 'rgba(255,250,220,0)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 256); c.globalCompositeOperation = 'destination-in'; const gx = c.createLinearGradient(0, 0, 64, 0); gx.addColorStop(0, 'rgba(0,0,0,0)'); gx.addColorStop(0.5, 'rgba(0,0,0,1)'); gx.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gx; c.fillRect(0, 0, 64, 256); });
       const s = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 5.5), new THREE.MeshBasicMaterial({ map: gt, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
@@ -794,7 +804,7 @@ export function buildWorld(scene: THREE.Scene): World {
       mesh(new THREE.BoxGeometry(3.5, 2.16, 0.14), flat('#e2b45e', 0.45, 0.2), gallery, 0, y, 0);
       mesh(new THREE.BoxGeometry(3.3, 1.96, 0.17), flat('#fbf3e4', 0.6), gallery, 0, y, 0);
       const t = canvasTexture(1280, 740, (c) => bayPicture(full)(c, 1280, 740));
-      mesh(new THREE.PlaneGeometry(3.14, 1.8), new THREE.MeshStandardMaterial({ map: t, roughness: 0.7, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: full ? 0.06 : 0 }), gallery, 0, y, 0.09, false);
+      mesh(new THREE.PlaneGeometry(3.14, 1.8), new THREE.MeshStandardMaterial({ map: t, roughness: 0.7, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: full ? 0.06 : 0.55 }), gallery, 0, y, 0.09, false);
       // a brass picture lamp
       mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.8, 12).rotateZ(Math.PI / 2), flat(PAL.butter, 0.35, 0.4), gallery, 0, y + 1.18, 0.3);
     }
@@ -983,7 +993,8 @@ export function buildWorld(scene: THREE.Scene): World {
     },
     beach: (o) => {
       beach.visible = true;
-      beachSea.o.position.set(0, o.level, -40 + o.level / 0.14);
+      beachSea.o.position.set(0, o.level, o.deep ? -34 : -40 + o.level / 0.14);
+      for (const m of [...shore, foam, wet]) m.visible = !o.deep;
       beachSea.update(o.t, 0.05);
       const wz = o.level / 0.14;
       foam.position.set(0, o.level + 0.035, wz + 0.02);
@@ -995,7 +1006,9 @@ export function buildWorld(scene: THREE.Scene): World {
       highTag.position.set(0, o.high, POLE_Z); lowTag.position.set(0, o.low, POLE_Z);
       const bar = (g3: THREE.Group, hi: number, lo: number, x: number, head: number) => { g3.position.set(x, (hi + lo) / 2, POLE_Z + 0.2); g3.children[0].scale.y = Math.max(0.01, hi - lo - head * 2); g3.children[1].position.y = (hi - lo) / 2 - head * 1.0; g3.children[2].position.y = -(hi - lo) / 2 + head * 1.0; };
       rangeNow.visible = tags; rangeOld.visible = tags && !!o.old;
-      bar(rangeNow, o.high, o.low, -0.5, 0.2);
+      const hs = Math.min(1, (o.high - o.low) / 1.1);
+      rangeNow.children[1].scale.setScalar(hs); rangeNow.children[2].scale.setScalar(hs);
+      bar(rangeNow, o.high, o.low, -0.5, 0.2 * hs);
       bar(rangeOld, 0.87, -0.57, -0.95, 0);
       const z1 = o.high / 0.14, z0 = o.low / 0.14;
       const zm = (z0 + z1) / 2, len = z1 - z0;
@@ -1019,10 +1032,10 @@ export function buildWorld(scene: THREE.Scene): World {
       const k = clamp01(o.moon);
       (reefMoon.material as THREE.MeshBasicMaterial).opacity = k;
       reefMoon.visible = k > 0.01;
-      (reefMoon.material as THREE.MeshBasicMaterial).color.setScalar(1.15);
+      (reefMoon.material as THREE.MeshBasicMaterial).color.setScalar(0.72);
       reefMoon.position.x = 0.75 + 0.04 * Math.sin(o.t * 1.8);
       reefMoon.scale.set(1 + 0.04 * Math.sin(o.t * 2.6), 1 + 0.04 * Math.cos(o.t * 2.2), 1);
-      setGlow(reefHalo, '#dff2ff', 0.25 * k);
+      setGlow(reefHalo, '#dff2ff', 0.1 * k);
       shafts.forEach((s, i) => (s.material as THREE.MeshBasicMaterial).color.setScalar(k * (0.32 + 0.14 * Math.sin(o.t * 1.4 + i * 2))));
       reefEyes.forEach((e, i) => e.look(0.35 * k + (1 - k) * 0.8 * Math.sin(o.t * 2.4 + i), k > 0.5 ? 0.85 : -0.35, k > 0.5 ? 0 : 0.45));
       reef.traverse((m) => { if (m.userData.mouth) m.rotation.z = k > 0.5 ? Math.PI : 0; });
