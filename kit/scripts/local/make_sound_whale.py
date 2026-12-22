@@ -688,13 +688,10 @@ events = [
     E('whale_song', 'blue+0.1', -14, 0.5),        # the blue whale glides past
     E('twinkle', 'krill+0.0', -17, 0.3),          # KRILL: 6 CM
     E('bloop', 'grapefruit+0.0', -13),            # the grapefruit just fits
-    E('squeak', 'believe+0.0', -17),              # Otto shakes his head
-    E('splash', 'rows+0.1', -18),                 # the oars
     E('dive', 'hungry+0.3', -16),                 # something big is coming up
     E('big_splash', 'scoops+0.1', -13),           # scooped
     E('snap', 'up+0.35', -14),                    # the mouth shuts
     E('drip', "It's+0.4", -15, 0.3),              # dark and wet
-    E('foam', 'fit+0.0', -17),                    # he pushes at the throat
     E('pop', 'goes+0.0', -13),                    # and out
     E('squelch', 'wasn\'t+0.0', -16),             # a fish on his head
     E('groan', 'meets+0.1', -16),                 # the sperm whale is behind him
@@ -704,7 +701,6 @@ events = [
     E('gulp', 'chewing+0.1', -12),                # gulp
     E('squelch', 'crushes+0.1', -14),             # the muscles squeeze
     E('bubbles', 'acid+0.0', -14),                # ACID
-    E('inhale', 'last+0.0', -17),                 # no air
     E('bell', 'Nobody+0.1', -17),                 # zero
     E('whale_song', 'far+0.3', -15, 0.5),         # far too deep
     E('pop', 'spat+0.0', -13),                    # spat out
