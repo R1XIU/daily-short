@@ -87,7 +87,7 @@ void MOON_DIR;
 // white point up (gain 1.19 -> 1.4), blacks up (lift 0.6 -> 1.3), mids down (gamma 2.15 -> 2.6) to hold the mean
 // lifted the blacks for its dark space shots; this film is daylight. Exposure down, lift down, contrast and mids down,
 // white point up, saturation down (tried on 19 stills: 0.415 / 0.120 / 0.806 / 0.562 before the last gain and sat step)
-export const TRIM: Partial<Grade> = { exposure: 0.8, gamma: 2.3, lift: 0.17, contrast: 1.15, sat: 0.735, gain: 1.52 };
+export const TRIM: Partial<Grade> = { exposure: 0.8, gamma: 2.3, lift: 0.17, contrast: 1.15, sat: 0.715, gain: 1.52 };
 
 /** The image-based light, one map per kind (soft fill and gloss). */
 export function skyLight(renderer: THREE.WebGLRenderer): Record<EnvKind, THREE.Texture> {
