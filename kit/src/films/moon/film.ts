@@ -358,9 +358,11 @@ function shots(): Shot[] {
         K(W.no - 0.05, V(-0.2, 1.3, 3.8), V(0, 1.2, 0), 48),
       ]),
       act: (t, f) => {
-        const g = smoothstep(W.grabs - 0.1, W.grabs + 0.55, t);
+        const g = smoothstep(W.grabs + 0.05, W.grabs + 0.55, t);
         const p = OP.clone();
-        const ringAt = V(p.x, lerp(2.7, 0.83, g), p.z);
+        // off its hook on the post, over his head, then down round his waist
+        const fly = easeOutCubic(remap(t, W.grabs - 0.1, W.grabs + 0.12));
+        const ringAt = V(lerp(POST.x, p.x, fly), lerp(lerp(1.3, 2.55, fly), 0.83, g), lerp(POST.z + 0.2, p.z, fly));
         const tk = LBL(t, W.giant - 0.2) * (1 - smoothstep(W.otto2 - 0.1, W.otto2 + 0.15, t));
         f.world.pier({ t, moon: 0, cord: V(0, -90, 0), ring: t < W.grabs - 0.1 ? 'post' : ringAt, thought: { pos: V(0.4, 2.78, 0.2), k: tk } });
         const w = t > W.waits - 0.1;
@@ -430,8 +432,8 @@ function shots(): Shot[] {
       hand: 0.5,
       cam: keyPath([
         K(W.corals - 0.06, REEF.clone().add(V(-0.8, 1.9, 6.6)), REEF.clone().add(V(0.1, 1.05, -0.6)), 50),
-        K(W.eggs, REEF.clone().add(V(0.1, 1.5, 5.2)), REEF.clone().add(V(0.15, 0.75, -0.3)), 50),
-        K(W.but2 - 0.06, REEF.clone().add(V(0.4, 1.2, 4.1)), REEF.clone().add(V(0.25, 0.45, 0)), 50),
+        K(W.eggs, REEF.clone().add(V(0.1, 1.5, 6.0)), REEF.clone().add(V(0.15, 0.75, -0.3)), 50),
+        K(W.but2 - 0.06, REEF.clone().add(V(0.4, 1.2, 4.9)), REEF.clone().add(V(0.25, 0.45, 0)), 50),
       ]),
       act: (t, f) => {
         const off = smoothstep(W.miss - 0.15, W.miss, t);
