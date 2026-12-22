@@ -1044,7 +1044,7 @@ export function buildWorld(scene: THREE.Scene): World {
     mLamp = new THREE.PointLight('#ffdf9a', 1.5, 12, 1.0);
     mouth.add(mLamp);
   }
-  const drips = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 8, 6), flat('#d8f4ff', 0.2), 40);
+  const drips = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: '#a8dcf4' }), 40);
   drips.frustumCulled = false;
   root.add(drips);
 
@@ -1136,8 +1136,8 @@ export function buildWorld(scene: THREE.Scene): World {
       }
     });
     t.anisotropy = 16;
-    mesh(new THREE.PlaneGeometry(10, DEPTH_H), new THREE.MeshStandardMaterial({ map: t, roughness: 1, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.2 }), depth, 0, -DEPTH_H / 2, -3, false);
-    mesh(new THREE.PlaneGeometry(120, 60), flat('#cdeef6', 1), depth, 0, 30, -3.2, false);
+    mesh(new THREE.PlaneGeometry(10, DEPTH_H), new THREE.MeshStandardMaterial({ map: t, roughness: 1, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.1 }), depth, 0, -DEPTH_H / 2, -3, false);
+    mesh(new THREE.PlaneGeometry(120, 60), new THREE.MeshBasicMaterial({ color: '#8fc6f2', fog: false }), depth, 0, 30, -3.2, false);
     for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) mesh(new THREE.SphereGeometry(0.5 + r() * 0.3, 12, 10), flat('#ffffff', 1), depth, -4 + i * 2.7 + k * 0.5, 3.6 + (i % 2) * 1.3 + r() * 0.2, -2.8, false);
     // the surface: a front edge of waves
     const s = new THREE.Shape();
@@ -1286,7 +1286,9 @@ export function buildWorld(scene: THREE.Scene): World {
       under.visible = true;
       const l = 1 - clamp01(o.dark);
       shafts.forEach((s, i) => { (s.material as THREE.MeshBasicMaterial).opacity = l * (0.13 + 0.07 * Math.sin(o.t * 0.9 + i * 1.7)); s.visible = l > 0.01; });
-      bed.visible = o.dark < 0.5;
+      bed.visible = o.dark < 0.9;
+      bed.position.y = -11 - 70 * o.dark ** 1.5;
+      ceil.position.y = 13 + 90 * o.dark ** 1.5;
       ceil.visible = l > 0.02 && o.surface !== false;
       ((ceil.material as THREE.MeshBasicMaterial).map as THREE.Texture).offset.set(o.t * 0.05, Math.sin(o.t * 0.7) * 0.05);
       bio.forEach((b, i) => { b.visible = o.dark > 0.1; (b.material as THREE.MeshBasicMaterial).opacity = o.dark * (0.5 + 0.5 * Math.sin(o.t * 2 + i * 2.1)); });

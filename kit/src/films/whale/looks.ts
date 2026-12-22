@@ -6,10 +6,10 @@ import { SUN_DIR } from './world';
 export type { EnvKind, Look } from '../tunnel/looks';
 export { skyLight };
 // a softer curve than the tunnel's (its darks were heavy for a film at sea): less gamma and contrast
-export const TRIM: typeof TRIM0 = { ...TRIM0, gamma: 2.75, contrast: 1.22, exposure: 0.72 };
+export const TRIM: typeof TRIM0 = { ...TRIM0, gamma: 2.8, contrast: 1.27, exposure: 0.73, lift: 0.08 };
 const SKY = BASE.sky;
 export const SEA_L: Look = {
-  ...BASE, keyDir: SUN_DIR, key: 1.9, hemiSky: '#eef8ff', hemiGround: '#9fdce0',
+  ...BASE, ink: 1, keyDir: SUN_DIR, key: 1.9, hemiSky: '#eef8ff', hemiGround: '#9fdce0',
   fog: '#d4f0f4', fogDensity: 0.007, clear: '#d4f0f4', shadow: [0, 0, 16, 0],
   sky: { ...SKY, top: '#5fa8e8', bottom: '#e4f4ee' },
 };
@@ -46,4 +46,4 @@ export const CHART_L: Look = {
   fog: '#fbe0cc', fogDensity: 0, clear: '#fbe0cc', shadow: [3000, 0, 10, 0], shadows: false, grade: { ...BASE.grade, exposure: 0.46 },
 };
 export const CHART2_L: Look = { ...CHART_L, shadow: [3100, 0, 10, 0] };
-export const DEPTH_L: Look = { ...CHART_L, hemi: 1.1, key: 1.2, fog: '#cdeef6', clear: '#cdeef6', shadow: [3400, -16, 26, -16], shadows: false, grade: { ...BASE.grade, exposure: 0.46 } };
+export const DEPTH_L: Look = { ...CHART_L, hemi: 0.7, key: 0.6, fog: '#cdeef6', clear: '#cdeef6', shadow: [3400, -16, 26, -16], shadows: false, grade: { ...BASE.grade, exposure: 0.72 } };

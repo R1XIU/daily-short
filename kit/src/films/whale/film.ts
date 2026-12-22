@@ -184,7 +184,7 @@ const MABEL_H = 1.55;
 const LBL = (t: number, w: number, a = 0.3, b = 0.4) => smoothstep(w - a, w + b, t);
 const S2 = easeInOutSine;
 /** a mouth moving while he speaks */
-const chat = (t: number) => [0, 2, 3, 2, 4, 1][Math.floor(t * 9) % 6];
+const chat = (t: number) => [0, 2, 1, 2, 4, 1][Math.floor(t * 9) % 6];
 const DP = (x: number, y: number, z: number) => PIER.clone().add(V(x, DECK + y, z));
 const U = (x: number, y: number, z: number) => UNDER.clone().add(V(x, y, z));
 const M = (x: number, y: number, z: number) => MOUTH.clone().add(V(x, y, z));
@@ -237,7 +237,7 @@ function shots(): Shot[] {
         f.world.blue(U(-6.4 + 0.75 * u, 2.4, -13 + 0.6 * u), -0.85, 0.05, t);
         f.put('otto', U(2.3 - 0.2 * u, -2.6 + 0.12 * Math.sin(t * 2), 5), { face: 'shock', arms: 'swim', phase: t * 0.8, look: -0.5, tilt: -0.15 }, false, { blob: false });
         f.world.shoal(U(-5, -6, -2), t, 1);
-        f.world.label({ text: '30 METERS LONG', pos: U(0, 7.4, 1), k: LBL(t, W.biggest), size: 0.68, glow: 0.5 });
+        f.world.label({ text: '30 METERS LONG', pos: U(-0.3, 5.7, 1), k: LBL(t, W.biggest) * (1 - smoothstep(W.but0 - 0.15, W.but0 + 0.15, t)), size: 0.66, glow: 0.5 });
       },
     },
     {
@@ -291,10 +291,10 @@ function shots(): Shot[] {
     },
     // ------------------------------------------------ something big is coming up
     {
-      id: 'from below', a: W.and0 - 0.06, b: W.scoops - 0.14, look: UNDER_L, hand: 0.7,
+      id: 'from below', a: W.and0 - 0.06, b: W.scoops - 0.18, look: UNDER_L, hand: 0.7,
       cam: (t) => ({ pos: U(4.5, -3.5, 13).add(V(0, 0.8 * (t - W.and0), 0)), tgt: U(0.2, 6.0, -1), fov: 58 }),
       act: (t, f) => {
-        const u = remap(t, W.and0 - 0.06, W.scoops - 0.14);
+        const u = remap(t, W.and0 - 0.06, W.scoops - 0.18);
         f.world.under({ t, dark: 0 });
         f.world.hump(U(-2.6 + 1.6 * u, -1.5 + 5.2 * u * (0.6 + 0.4 * u), -2.5), -0.35, 1.05, t);
         f.world.shoal(U(0.8, 9.3, -1), t * 2, 0.9);
@@ -303,7 +303,7 @@ function shots(): Shot[] {
     },
     // ------------------------------------------------ scooped up
     {
-      id: 'scooped up', a: W.scoops - 0.14, b: W.its - 0.1, look: SEA_L, hand: 1,
+      id: 'scooped up', a: W.scoops - 0.18, b: W.its - 0.1, look: SEA_L, hand: 1,
       cam: (t) => shake({ pos: move(t, W.scoops, W.its, V(-4.6, 1.2, 12.5), V(-3.6, 2.6, 14.5), S2), tgt: move(t, W.scoops, W.mistake, V(0, 1.6, 0), V(0, 2.6, 0), S2), fov: 50 }, t, W.scoops, 0.14, 1.6, 16),
       act: (t, f) => {
         const u = remap(t, W.scoops - 0.12, W.up + 0.1);
@@ -353,8 +353,8 @@ function shots(): Shot[] {
       cam: keyPath([
         K(W.that - 0.12, DP(-0.45, 1.1, 3.3), DP(-0.6, 0.86, 0), 44),
         K(W.kayaker + 0.2, DP(-0.5, 1.05, 2.95), DP(-0.6, 0.86, 0), 44),
-        K(W.and1 + 0.35, DP(0.2, 1.4, 5.9), DP(0.12, 1.15, 0), 46),
-        K(W.surely - 0.06, DP(0.2, 1.4, 5.7), DP(0.14, 1.15, 0), 46),
+        K(W.and1 + 0.35, DP(0.12, 1.4, 6.0), DP(0.08, 1.15, 0), 46),
+        K(W.surely - 0.06, DP(0.1, 1.4, 5.9), DP(0.06, 1.15, 0), 46),
       ]),
       act: (t, f) => {
         const peek = smoothstep(W.and1 - 0.1, W.and1 + 0.4, t);
@@ -368,7 +368,7 @@ function shots(): Shot[] {
     {
       id: 'Otto meets the sperm whale', a: W.surely - 0.06, b: W.one - 0.12, look: UNDER_L, hand: 0.6, blur: 3,
       lookFn: (t) => {
-        const k = smoothstep(W.it - 0.25, W.kilometer - 0.1, t);
+        const k = smoothstep(W.it - 0.5, W.kilometer + 0.45, t);
         return k <= 0 ? UNDER_L : k >= 1 ? DEEP_L : mixLook(UNDER_L, k < 0.5 ? DIVE_L : { ...DEEP_L, snowSpeed: -9 * (2 - 2 * k) + 0.2 }, k);
       },
       cam: keyPath([
@@ -380,7 +380,7 @@ function shots(): Shot[] {
         K(W.one - 0.12, U(-0.4, -0.2, 13.5), U(0.4, -0.2, -2), 54),
       ]),
       act: (t, f) => {
-        const dk = smoothstep(W.it - 0.25, W.kilometer - 0.1, t);
+        const dk = smoothstep(W.it - 0.5, W.kilometer + 0.45, t);
         f.world.under({ t, dark: dk });
         // he glides in behind Otto, stops nose to nose, then dives after a squid
         const g = easeInOutSine(remap(t, W.surely - 0.4, W.meets + 0.1));
@@ -391,11 +391,11 @@ function shots(): Shot[] {
         if (dv < 0.98) {
           const up = 7.5 * smoothstep(W.it - 0.2, W.kilometer - 0.3, t) ** 1.2;
           const see = t > W.then + 0.35;
-          const p = U(lerp(0, 1.5, smoothstep(W.then, W.meets, t)), 0.1 + 0.08 * Math.sin(t * 2.2) + up, 0);
-          f.put('otto', p, { face: see ? 'shock' : 'smug', talk: see ? 0 : chat(t), arms: see ? 'up' : 'shrug', armsFrom: 'shrug', armsK: smoothstep(W.then + 0.3, W.then + 0.55, t), turn: see ? -0.5 : 0, look: see ? -0.8 : 0.2, emanata: see ? 1 : 0 }, false, { blob: false });
+          const p = U(lerp(0, 1.5, smoothstep(W.then, W.meets, t)), 0.1 + 0.13 * Math.sin(t * 3.4) + up, 0);
+          f.put('otto', p, { face: see ? 'shock' : 'smug', lean: 0.12 * Math.sin(t * 2.6), tilt: see ? 0 : 0.12 * Math.sin(t * 5.2), arms: see ? 'up' : 'shrug', armsFrom: 'shrug', armsK: smoothstep(W.then + 0.3, W.then + 0.55, t), turn: see ? -0.5 : 0, look: see ? -0.8 : 0.2, emanata: see ? 1 : 0 }, false, { blob: false });
           f.world.snorkel(p.clone().add(V(0, 1.6, 0.02)));
         }
-        f.world.label({ text: '1 KM DOWN', pos: U(0.2, 5.1, 0), k: LBL(t, W.kilometer), size: 0.72, glow: 0.45 });
+        f.world.label({ text: '1 KM DOWN', pos: U(0.2, 5.1, 0), k: LBL(t, W.kilometer + 0.1), size: 0.72, glow: 0.45 });
       },
     },
     // ------------------------------------------------ the second poster: a ten-metre squid, whole; and room for Otto
@@ -413,7 +413,9 @@ function shots(): Shot[] {
         f.world.label({ text: '10 METERS', pos: chartPos(CHART2, 590, 560, 0.4), k: LBL(t, W.ten) * (1 - smoothstep(W.a1 - 0.2, W.a1 + 0.2, t)), size: 0.32 });
         const u = smoothstep(W.a1 + 0.1, W.too + 0.2, t);
         if (t > W.a1 - 0.3) {
-          const px = lerp(lerp(930, 730, u), lerp(730, 592, u), u), py = lerp(lerp(1640, 1560, u), lerp(1560, 1350, u), u);
+          const way = [[775, 2060], [748, 1760], [722, 1560], [640, 1470], [592, 1340]];
+          const q = u * 4, qi = Math.min(3, Math.floor(q)), qk = q - qi;
+          const px = lerp(way[qi][0], way[qi + 1][0], qk), py = lerp(way[qi][1], way[qi + 1][1], qk);
           f.put('otto', chartPos(CHART2, px, py + 48, 0.3), { face: u > 0.75 ? 'worried' : 'shock', arms: 'up', look: -0.3, emanata: 0.6 }, false, { sx: 0.26, sy: 0.26, blob: false });
         }
       },
@@ -447,7 +449,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.belly2({ t });
         f.put('otto', BELLY2.clone().add(V(0, 0.2 + 0.05 * Math.sin(t * 2.1), 0.05)), { face: 'worried', arms: 'shrug', look: 0.7 * Math.sin(t * 3), lean: 0.1 * Math.sin(t * 2.1), emanata: 0.8 }, false, { blob: false });
-        f.world.label({ text: 'ACID', pos: BELLY2.clone().add(V(0.05, 2.75, 0)), k: LBL(t, W.acid), size: 0.34, glow: 0.4 });
+        f.world.label({ text: 'ACID', pos: BELLY2.clone().add(V(0.05, 2.75, 0)), k: LBL(t, W.acid) * (1 - smoothstep(W.and3 - 0.3, W.and3 + 0.05, t)), size: 0.34, glow: 0.4 });
       },
     },
     {
@@ -456,7 +458,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.belly2({ t, sink: 0.06 * (t - W.and3) });
         const late = t > W.minutes - 0.1;
-        f.put('otto', BELLY2.clone().add(V(0, 0.2 + 0.05 * Math.sin(t * 2.1), 0.05)), { face: late ? 'shock' : 'blow', arms: 'cough', turn: 0.1, look: 0.4 * Math.sin(t * 5), shake: late ? 3 * Math.sin(t * 60) : 0, emanata: late ? 1 : 0 }, false, { blob: false });
+        f.put('otto', BELLY2.clone().add(V(0, 0.2 + 0.05 * Math.sin(t * 2.1), 0.05)), { face: late ? 'shock' : 'blow', arms: 'cough', turn: 0.1, look: 0.4 * Math.sin(t * 5), shake: late ? 3 * Math.sin(t * 60) : 0, emanata: 0 }, false, { blob: false });
         f.world.label({ text: 'NO AIR', pos: BELLY2.clone().add(V(0, 2.28, 0)), k: LBL(t, W.air), size: 0.17, glow: 0.4 });
       },
     },
@@ -465,9 +467,9 @@ function shots(): Shot[] {
       id: 'zero proven cases', a: W.but2 - 0.08, b: W.and4 - 0.06, look: PIER_L, hand: 0.6,
       cam: (t) => ({ pos: DP(0, 0, 0).add(move(t, W.but2, W.and4, V(-0.5, 1.5, 6.4), V(0.0, 1.5, 5.7), S2)), tgt: DP(0.05, 1.3, 0), fov: 46 }),
       act: (t, f) => {
-        f.world.pier({ t, board: 'zero', boardAt: V(0.56, DECK, -0.35) });
+        f.world.pier({ t, board: 'zero', boardAt: V(0.5, DECK, -0.35) });
         const no = t > W.nobody;
-        f.put('mabel', DP(-0.82, 0, 0.1), { face: no ? 'smirk' : 'laugh', talk: no ? chat(t) : 0, arms: no ? 'point' : 'shrug', armsFrom: 'shrug', armsK: smoothstep(W.nobody - 0.2, W.nobody + 0.15, t), turn: no ? 0.3 : 0, look: no ? 0.5 : 0, tilt: 0.06 * Math.sin(t * 5) }, false);
+        f.put('mabel', DP(-0.82, 0, 0.1), { face: no ? 'smirk' : 'laugh', talk: no ? chat(t) : 0, arms: no ? 'point' : 'shrug', armsFrom: 'shrug', armsK: smoothstep(W.nobody - 0.2, W.nobody + 0.15, t), turn: no ? 0.3 : 0, look: no ? 0.5 : 0, tilt: 0.1 * Math.sin(t * (no ? 6.5 : 5)), bob: 4 * Math.sin(t * 6.5) }, false);
       },
     },
     // ------------------------------------------------ down, down to where they hunt
@@ -488,28 +490,28 @@ function shots(): Shot[] {
     },
     // ------------------------------------------------ so: evening on the pier
     {
-      id: 'so what happens', a: W.so2 - 0.08, b: W.almost - 0.08, look: DUSK_L, hand: 0.6,
-      cam: (t) => ({ pos: DP(0, 0, 0).add(move(t, W.so2, W.almost, V(-1.1, 1.2, 6.6), V(-0.5, 1.35, 5.4), S2)), tgt: DP(0, 1.25, 0), fov: 46 }),
+      id: 'so what happens', a: W.so2 - 0.08, b: W.spat - 0.02, look: DUSK_L, hand: 0.6,
+      cam: (t) => ({ pos: DP(0, 0, 0).add(move(t, W.so2, W.spat, V(-0.9, 1.2, 7.0), V(-0.1, 1.35, 5.5), S2)), tgt: DP(0.05, 1.25, 0), fov: 46 }),
       act: (t, f) => {
         f.world.pier({ t, board: null });
-        f.put('mabel', DP(-0.75, 0, 0.3), { face: 'neutral', talk: chat(t), arms: 'raise', turn: 0.2, look: 0.4, tilt: 0.08 * Math.sin(t * 4) }, false);
-        f.put('otto', DP(0.78, 0, 0.2), { face: 'neutral', arms: 'shrug', armsFrom: 'hips', armsK: smoothstep(W.almost - 1.0, W.almost - 0.6, t), turn: -0.3, look: -0.6, tilt: -0.1 }, false);
+        f.put('mabel', DP(-0.75, 0, 0.3), { face: t > W.almost ? 'smirk' : 'neutral', talk: chat(t), arms: t > W.almost ? 'point' : 'raise', armsFrom: 'raise', armsK: smoothstep(W.almost - 0.2, W.almost + 0.15, t), turn: 0.2, look: 0.4, tilt: 0.08 * Math.sin(t * 4) }, false);
+        f.put('otto', DP(0.78, 0, 0.2), { face: t > W.almost + 0.3 ? 'worried' : 'neutral', arms: 'shrug', armsFrom: 'hips', armsK: smoothstep(W.almost - 1.3, W.almost - 0.9, t), turn: -0.3, look: -0.6, tilt: -0.1 + 0.08 * Math.sin(t * 3.3) }, false);
       },
     },
     // ------------------------------------------------ you get spat out
     {
-      id: 'almost always spat out', a: W.almost - 0.08, b: W.just - 0.08, look: SEA_L, hand: 0.8,
-      cam: (t) => ({ pos: move(t, W.almost, W.just, V(3.6, 1.1, 10.5), V(2.6, 1.6, 9.2), S2), tgt: move(t, W.spat - 0.1, W.just, V(0.4, 3.0, 0), V(0.9, 1.9, 1.5), S2), fov: 52 }),
+      id: 'almost always spat out', a: W.spat - 0.02, b: W.just - 0.08, look: SEA_L, hand: 0.8,
+      cam: (t) => ({ pos: move(t, W.spat, W.just, V(3.6, 1.1, 10.5), V(2.6, 1.6, 9.2), S2), tgt: move(t, W.spat - 0.1, W.just, V(0.4, 3.0, 0), V(0.9, 1.9, 1.5), S2), fov: 52 }),
       act: (t, f) => {
-        const t0 = W.spat - 0.12, t1 = W.just - 0.35;
+        const t0 = W.spat - 0.1, t1 = W.just - 0.3;
         const o = smoothstep(t0 - 0.12, t0 + 0.05, t);
         const wob = t < t0 ? 0.1 * Math.sin(t * 26) * smoothstep(W.almost, t0, t) : 0;
         f.world.sea({ t, lunge: { pos: V(-0.8, -1.5, -3), open: Math.max(0.05 + wob, o), tilt: -0.12 } });
         if (t > t0 && t < t1 + 0.05) {
           const u = remap(t, t0, t1);
-          f.put('otto', V(lerp(-0.5, 2.0, u), lerp(3.6, -0.6, u) + 3.0 * Math.sin(Math.PI * u), lerp(-2.6, 3.0, u)), { face: 'laugh', arms: 'up', emanata: 0.6 }, false, { roll: -5.8 * u, pivot: 0.95, blob: false });
+          f.put('otto', V(lerp(-0.5, 2.0, u), lerp(3.6, -1.4, u) + 3.2 * Math.sin(Math.PI * u), lerp(-2.6, 3.0, u)), { face: 'laugh', arms: 'up', emanata: 0.6 }, false, { roll: -5.8 * u, pivot: 0.95, blob: false });
         }
-        if (t < t1) f.world.splash(V(-0.8, 0, -3), 0.9 + (t - W.almost) * 0.7, 1.1);
+        if (t < t1) f.world.splash(V(-0.8, 0, -3), 0.35 + (t - W.spat) * 0.9, 1.1);
         else f.world.splash(V(2.0, 0, 3.0), t - t1, 0.55);
       },
     },
@@ -530,8 +532,8 @@ function shots(): Shot[] {
   ];
   // the same camera carries on: no cut
   joinAt(S, 'the blue whale', W.but0 + 0.35, 1.1);
-  joinAt(S, 'inside the mouth', W.but1 + 0.1, 0.9);
-  joinAt(S, 'the second stomach', W.and3 + 0.05, 0.9);
+  joinAt(S, 'inside the mouth', W.but1 + 0.15, 1.6);
+  joinAt(S, 'the second stomach', W.and3 + 0.15, 1.5);
   // every shot must start where the one before ends and run forwards
   S.forEach((x, i) => {
     if (!(x.b > x.a) || (i > 0 && Math.abs(x.a - S[i - 1].b) > 1e-6)) throw new Error(`whale: shot "${x.id}" runs ${x.a.toFixed(2)}-${x.b.toFixed(2)}, after one ending at ${i > 0 ? S[i - 1].b.toFixed(2) : '-'}`);
