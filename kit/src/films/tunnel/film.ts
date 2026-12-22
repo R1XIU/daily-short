@@ -379,7 +379,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.tunnel({ scroll: 0, heat: 0, t });
         const cy = lerp(5.0, 2.6, easeInOutSine(remap(t, W.but, W.jumps)));
-        f.world.label({ text: 'NO AIR, NO HEAT', pos: TO.clone().add(V(0.1, cy - 3.2, 0)), k: LBL(t, W.no0), size: 0.2, dim: 0.9 });
+        f.world.label({ text: 'NO AIR, NO HEAT', pos: TO.clone().add(V(0.1, cy - 3.2, 0)), k: LBL(t, W.no0), size: 0.13, dim: 0.9 });
       },
     },
     // ------------------------------------------------ Otto jumps in
