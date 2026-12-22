@@ -447,7 +447,7 @@ function stripeTex(a: string, b: string, n: number) {
 }
 
 // ---------------------------------------------------------------- the world
-export interface PierState { t: number; moon: number; cord?: THREE.Vector3; ring?: THREE.Vector3 | 'post' | null; rod?: { hand: THREE.Vector3; dir: number } | null; farCord?: boolean; thought?: { pos: THREE.Vector3; k: number } | null; calm?: number; click?: number }
+export interface PierState { t: number; moon: number; cord?: THREE.Vector3; ring?: THREE.Vector3 | 'post' | null; rod?: { hand: THREE.Vector3; dir: number } | null; farCord?: boolean; thought?: { pos: THREE.Vector3; k: number } | null; calm?: number; click?: number; ringY?: number }
 export interface SpaceState { t: number; tilt: number; axis?: boolean; bulge?: number; bulgeDir?: number; moon?: number; moonPos?: THREE.Vector3; pull?: number; arc?: number; ghost?: number; spin?: number }
 export interface World {
   pier: (o: PierState) => void;
@@ -946,7 +946,7 @@ export function buildWorld(scene: THREE.Scene): World {
       farCord.visible = !!o.farCord;
       const rg = o.ring === undefined ? 'post' : o.ring;
       ring.visible = rg !== null;
-      if (rg === 'post') { ring.position.set(POST.x, 1.32, POST.z - 0.22); ring.rotation.set(-0.08, 0, 0); } else if (rg) { ring.position.copy(rg); ring.rotation.set(Math.PI / 2 + 0.12, 0, 0.3); }
+      if (rg === 'post') { ring.position.set(POST.x, o.ringY ?? 1.32, POST.z - 0.22); ring.rotation.set(-0.08, 0, 0); } else if (rg) { ring.position.copy(rg); ring.rotation.set(Math.PI / 2 + 0.12, 0, 0.3); }
       rod.visible = !!o.rod;
       if (o.rod) {
         const d = V(o.rod.dir * 0.85, 0.2, -0.32).normalize();

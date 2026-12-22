@@ -335,15 +335,18 @@ function shots(): Shot[] {
         return { pos: c.pos.lerp(V(0.3, 0.75, 5.4), k), tgt: c.tgt.lerp(V(-0.15, 2.5, -0.5), k), fov: lerp(48, 58, k) };
       },
       act: (t, f) => {
-        f.world.pier({ t, moon: 0 });
+        f.world.pier({ t, moon: 0, ringY: 0.62 }); // the ring hangs low: his face meets the bare post
         const hit = W.post + 0.05;
         const u = remap(t, W.so0, hit);
-        const x = t < hit ? lerp(1.25, POST.x + 0.42, u) : lerp(POST.x + 0.42, POST.x + 0.95, easeOutCubic(remap(t, hit, hit + 0.5)));
+        const HOLD = 0.13; // his face stays on the post for four frames, then he bounces back
+        const X0 = POST.x + 0.43;
+        const x = t < hit ? lerp(1.25, X0, u) : lerp(X0, POST.x + 0.72, easeOutCubic(remap(t, hit + HOLD, hit + HOLD + 0.45)));
+        const flat = t >= hit && t < hit + HOLD ? 1 : 0;
         const up = smoothstep(W.but1 - 0.1, W.but1 + 0.4, t);
         const face: Face = t < hit ? 'worried' : up < 0.5 ? 'shock' : 'laugh';
-        const arms: Arms = t < hit ? 'grope' : up < 0.5 ? 'ears' : 'up';
-        const hurt = t >= hit ? Math.exp(-(t - hit) * 5) : 0;
-        f.put('otto', V(x, 0, POST.z), { face, arms, armsFrom: t < hit ? undefined : up < 0.5 ? 'grope' : 'ears', armsK: up < 0.5 ? remap(t, hit, hit + 0.12) : smoothstep(W.but1 + 0.15, W.but1 + 0.5, t), phase: t * 0.8, walk: t < hit ? t * 1.7 : undefined, turn: t < hit ? 0.8 : 0.5 * (1 - up), look: t < hit ? 0.9 : 0, tilt: -0.22 * up, lean: -0.3 * hurt, emanata: t >= hit && up < 0.5 ? 1 : 0 }, true);
+        const arms: Arms = t < hit + HOLD ? 'hang' : up < 0.5 ? 'ears' : 'up';
+        const hurt = t >= hit ? Math.exp(-Math.max(0, t - hit - HOLD) * 5) * (1 - flat) : 0;
+        f.put('otto', V(x, 0, POST.z), { face, arms, armsFrom: t < hit + HOLD ? undefined : up < 0.5 ? 'hang' : 'ears', armsK: up < 0.5 ? remap(t, hit + HOLD, hit + HOLD + 0.15) : smoothstep(W.but1 + 0.15, W.but1 + 0.5, t), phase: t * 0.8, walk: t < hit ? t * 1.7 : undefined, turn: t < hit ? 0.8 : 0.5 * (1 - up), look: t < hit ? 0.9 : 0, tilt: -0.22 * up, lean: -0.12 * hurt, emanata: t >= hit && up < 0.5 ? 1 : 0 }, true);
       },
     },
     // ------------------------------------------------ surely a giant wave? he puts on the rubber ring and waits
@@ -362,9 +365,9 @@ function shots(): Shot[] {
         const p = OP.clone();
         // off its hook on the post, over his head, then down round his waist
         const fly = easeOutCubic(remap(t, W.grabs - 0.1, W.grabs + 0.12));
-        const ringAt = V(lerp(POST.x, p.x, fly), lerp(lerp(1.3, 2.55, fly), 0.83, g), lerp(POST.z + 0.2, p.z, fly));
+        const ringAt = V(lerp(POST.x, p.x, fly), lerp(lerp(0.62, 2.55, fly), 0.83, g), lerp(POST.z + 0.2, p.z, fly));
         const tk = LBL(t, W.giant - 0.2) * (1 - smoothstep(W.otto2 - 0.1, W.otto2 + 0.15, t));
-        f.world.pier({ t, moon: 0, cord: V(0, -90, 0), ring: t < W.grabs - 0.1 ? 'post' : ringAt, thought: { pos: V(0.4, 2.78, 0.2), k: tk } });
+        f.world.pier({ t, moon: 0, cord: V(0, -90, 0), ringY: 0.62, ring: t < W.grabs - 0.1 ? 'post' : ringAt, thought: { pos: V(0.4, 2.78, 0.2), k: tk } });
         const w = t > W.waits - 0.1;
         f.put('otto', p, { face: t < W.otto2 ? 'worried' : w ? 'smirk' : 'determined', arms: t < W.grabs - 0.1 ? 'shrug' : g < 0.98 ? 'up' : 'hips', armsFrom: t < W.grabs - 0.1 ? undefined : g < 0.98 ? 'shrug' : 'up', armsK: g < 0.98 ? smoothstep(W.grabs - 0.1, W.grabs + 0.1, t) : smoothstep(W.grabs + 0.5, W.grabs + 0.75, t), look: t < W.otto2 ? 0.7 : Math.sin(t * 3.5) * 0.9, turn: t < W.otto2 ? 0.4 : 0.3 * Math.sin(t * 2.6), talk: t < W.coming + 0.3 ? yap(t) : undefined, squash: 1 + 0.03 * Math.sin(t * 9) }, false);
       },
@@ -408,7 +411,7 @@ function shots(): Shot[] {
         const k = smoothstep(W.shrink - 0.1, W.more + 0.3, t);
         const a = lerp(0.72, 0.31, k);
         f.world.beach({ t, level: 0.14 + (a - 0.2) * Math.sin((t - W.instead) * 4.2), high: 0.15 + a, low: 0.15 - a, old: true, deep: true });
-        f.world.label('LESS THAN HALF', BEACH.clone().add(V(0.3, 1.6, POLE_Z + 0.5)), LBL(t, W.more) * (1 - smoothstep(W.whats - 0.1, W.whats + 0.15, t)), 0.17);
+        f.world.label('LESS THAN HALF', BEACH.clone().add(V(0.02, 1.6, POLE_Z + 0.5)), LBL(t, W.more) * (1 - smoothstep(W.whats - 0.1, W.whats + 0.15, t)), 0.155);
         f.world.label("THE SUN'S SHARE", BEACH.clone().add(V(0.35, 1.25, POLE_Z + 0.5)), LBL(t, W.left), 0.17);
       },
     },
