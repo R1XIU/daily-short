@@ -63,7 +63,7 @@ export const STUDIO_L: Look = {
   key: 1.6, keyColor: '#fff4ec', keyDir: new THREE.Vector3(-0.4, 0.6, 0.7).normalize(),
   fog: '#fbe0cc', fogDensity: 0.0, clear: '#fbe0cc',
   shadow: [3040, -4, 14, 0],
-  grade: { ...DAY_L.grade, exposure: 0.55, sat: 0.82 },
+  grade: { ...DAY_L.grade, exposure: 0.45, sat: 0.82 },
   sky: { ...SKY, top: '#fbd8c4', bottom: '#fbe8dc' },
   snow: 0.0,
 };

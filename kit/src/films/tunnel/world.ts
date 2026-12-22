@@ -367,7 +367,7 @@ function layersTex() {
       c.arc(R + Math.cos(a) * d, R + Math.sin(a) * d, 1.5 + r() * 2.5, 0, Math.PI * 2);
       c.fill();
     }
-    ring(0.546, '#f7c86a');
+    ring(0.546, '#efb85e');
     c.strokeStyle = 'rgba(214,140,50,0.6)';
     c.lineWidth = 5;
     for (let k = 0; k < 18; k++) {
@@ -376,7 +376,7 @@ function layersTex() {
       c.arc(R, R, R * (0.3 + 0.18 * ((k * 5) % 4) / 3), a, a + 0.45);
       c.stroke();
     }
-    ring(0.19, '#fff3b8');
+    ring(0.19, '#f6dc8c');
   });
 }
 /** strata for the cut slab of ground: grass roots, soil, then stone bands getting darker and warmer with depth */
@@ -616,7 +616,7 @@ export function buildWorld(scene: THREE.Scene): World {
     const lt = layersTex();
     mesh(new THREE.CircleGeometry(ER, 96), new THREE.MeshStandardMaterial({ map: lt, roughness: 0.8, emissive: '#ffffff', emissiveMap: lt, emissiveIntensity: 0.45 }), earth, 0, 0, 0.0, false);
     // the inner core lit from within
-    coreGlow = mesh(new THREE.CircleGeometry(ER * 0.19, 48), new THREE.MeshBasicMaterial({ color: '#fff3b8', transparent: true, opacity: 0, fog: false }), earth, 0, 0, 0.01, false);
+    coreGlow = mesh(new THREE.CircleGeometry(ER * 0.19, 48), new THREE.MeshBasicMaterial({ color: '#f6dc8c', transparent: true, opacity: 0, fog: false }), earth, 0, 0, 0.01, false);
     coreHalo = halo('#ffd27a', ER * 0.75, earth, V(0, 0, 0.3), 0);
     // the tunnel: a dark slot from pole to pole (it grows down from the top)
     tunnelLine = mesh(new THREE.PlaneGeometry(0.22, 2 * ER), new THREE.MeshBasicMaterial({ color: '#2a1e28' }), earth, 0, 0, 0.03, false);
@@ -707,7 +707,7 @@ export function buildWorld(scene: THREE.Scene): World {
   root.add(tun);
   const rt = rockTex();
   const lt2 = lampTex();
-  const wallM = new THREE.MeshStandardMaterial({ map: rt, emissiveMap: lt2, emissive: '#ffe6b0', emissiveIntensity: 1.2, roughness: 0.85, side: THREE.BackSide });
+  const wallM = new THREE.MeshStandardMaterial({ map: rt, emissiveMap: lt2, emissive: '#ffd890', emissiveIntensity: 0.4, roughness: 0.85, side: THREE.BackSide });
   mesh(new THREE.CylinderGeometry(TR, TR, 120, 48, 1, true), wallM, tun, 0, 0, 0, false).receiveShadow = false;
   const heatHalo = halo('#ff9a4a', 6, tun, V(0, -12, 0), 0);
 
