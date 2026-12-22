@@ -273,6 +273,23 @@ function rockTex() {
         c.stroke();
       }
     }
+    // round 2 (detail): grit and cracks, so the walls read as stone close up (v2 detail 1.71%, tunnel shots 0.4-0.7%)
+    for (let k = 0; k < 1400; k++) {
+      const x = r() * 512, yy = 40 + r() * 984, rad = 1.2 + r() * 3.2;
+      c.fillStyle = ['#7a5444', '#f4e2c8', '#5e4038', '#e2c4a0'][k % 4];
+      c.beginPath();
+      c.arc(x, yy, rad, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.strokeStyle = 'rgba(42,34,48,0.7)';
+    c.lineWidth = 2.5;
+    for (let k = 0; k < 70; k++) {
+      let x = r() * 512, yy = 50 + r() * 960;
+      c.beginPath();
+      c.moveTo(x, yy);
+      for (let j = 0; j < 4; j++) { x += (r() - 0.5) * 40; yy += 8 + r() * 22; c.lineTo(x, yy); }
+      c.stroke();
+    }
     // the ring of lamps: a pale band at the top of the tile (the emissive map lights only this)
     c.fillStyle = '#fff4d8';
     c.fillRect(0, 0, 512, 36);
@@ -341,7 +358,24 @@ function layersTex() {
       c.arc(R, R, R * (0.66 + 0.2 * ((k * 7) % 3) / 2), a, a + 0.6);
       c.stroke();
     }
+    // round 2 (detail): rock grit in the mantle, a dashed line of the crust's base, swirls in the outer core
+    const r = rng(23);
+    for (let k = 0; k < 1500; k++) {
+      const a = r() * Math.PI * 2, d = R * (0.56 + r() * 0.39);
+      c.fillStyle = ['rgba(150,70,40,0.55)', 'rgba(255,214,170,0.6)'][k % 2];
+      c.beginPath();
+      c.arc(R + Math.cos(a) * d, R + Math.sin(a) * d, 1.5 + r() * 2.5, 0, Math.PI * 2);
+      c.fill();
+    }
     ring(0.546, '#f7c86a');
+    c.strokeStyle = 'rgba(214,140,50,0.6)';
+    c.lineWidth = 5;
+    for (let k = 0; k < 18; k++) {
+      const a = (k / 18) * Math.PI * 2;
+      c.beginPath();
+      c.arc(R, R, R * (0.3 + 0.18 * ((k * 5) % 4) / 3), a, a + 0.45);
+      c.stroke();
+    }
     ring(0.19, '#fff3b8');
   });
 }
