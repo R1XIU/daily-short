@@ -42,18 +42,16 @@ PY=/opt/rv/bin/python
 
 ## 2. The voice (free, local)
 
-The voice is **Kokoro am_michael** (Kokoro-82M, Apache 2.0, runs here for free). On 2026-12-22 the user said the Piper
-voice sounded too unnatural and asked for a natural one; Piper ryan and lessac are retired. If the user names another
-voice from the samples (am_fenrir, af_heart), use that one from then on.
+The voice is **Kokoro am_liam** (Kokoro-82M, Apache 2.0, runs here for free). The user picked it on 2026-12-22 from
+twelve samples, for every film from that day on. Don't change the voice unless the user asks.
 
 ```
 cd /home/user/daily-short/kit
-/opt/kokoro/bin/python -I scripts/local/kokoro_voice.py --film <name> --speed 1.18
+/opt/kokoro/bin/python -I scripts/local/kokoro_voice.py --film <name>
 ```
-It writes `public/<name>/voice.wav` and `words.json` (word times from the model's own durations). Whole passages are
-spoken at once and the pauses stay: don't squeeze commas or gaps, don't push the speed past 1.2 to reach a number, and
-keep `voice_eq` at a plain highpass. About 185-190 words a minute is right for it, so write about 195-205 words for
-62-67 s. Natural beats their 200-211 words a minute.
+It writes `public/<name>/voice.wav` and `words.json` (word times from the model's own durations). The defaults (speed
+0.95, short pauses) are the settings of the sample the user chose: leave them, and keep `voice_eq` at a plain highpass.
+It speaks about 200 words a minute, so write about 205-215 words for 62-65 s.
 
 ## 3. Build version 1
 

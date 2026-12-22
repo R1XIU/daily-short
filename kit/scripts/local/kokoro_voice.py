@@ -2,9 +2,9 @@
 
 The user asked for it on 2026-12-22: Piper's take sounded unnatural. What made it so was also how it was cut: every
 sentence spoken alone, commas squeezed to 0.16 s, 0.12 s between sentences. Here whole passages are spoken in one
-breath, the voice's own commas stay, and sentences get a real pause.
+breath. The user picked am_liam from twelve samples the same day; the defaults are that sample's settings.
 
-/opt/kokoro/bin/python -I scripts/local/kokoro_voice.py --film <name> [--voice am_michael] [--speed 1.1] [--out dir]
+/opt/kokoro/bin/python -I scripts/local/kokoro_voice.py --film <name> [--voice am_liam] [--speed 0.95] [--out dir]
 Writes public/<film>/voice.wav and src/films/<film>/words.json (each word's time from the model's own phoneme
 durations: setup.sh adds that output to the model, kokoro-v1.0-timed.onnx).
 A blank line in script.txt starts a new passage; without any, passages are three sentences long.
@@ -20,10 +20,11 @@ from kokoro_onnx import Kokoro
 ROOT = Path(__file__).resolve().parents[2]
 ap = argparse.ArgumentParser()
 ap.add_argument('--film', required=True)
-ap.add_argument('--voice', default='am_michael')
-ap.add_argument('--speed', type=float, default=1.1)
-ap.add_argument('--gap', type=float, default=0.32)  # silence between passages, seconds
-ap.add_argument('--pause', type=float, default=0.28)  # after a sentence inside a passage
+ap.add_argument('--voice', default='am_liam')
+ap.add_argument('--speed', type=float, default=0.95)
+ap.add_argument('--gap', type=float, default=0.2)  # silence between passages, seconds
+ap.add_argument('--pause', type=float, default=0.14)  # after a sentence inside a passage
+ap.add_argument('--clause', type=float, default=0.05)  # after a comma
 ap.add_argument('--out', default=None)
 a = ap.parse_args()
 out = Path(a.out) if a.out else ROOT / 'public' / a.film
@@ -71,7 +72,7 @@ def pair(gl, tl):
 
 def say(p):
     """The passage's sound, its rate and [word, start, end] for every word."""
-    y, sr, tm = k.create_timed(p, voice=a.voice, speed=a.speed, lang='en-us', trim=True, sentence_pause=a.pause, clause_pause=0.12)
+    y, sr, tm = k.create_timed(p, voice=a.voice, speed=a.speed, lang='en-us', trim=True, sentence_pause=a.pause, clause_pause=a.clause)
     groups, cur = [], None
     for x in tm:
         if x.phoneme in MARKS:
