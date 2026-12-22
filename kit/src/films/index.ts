@@ -6,9 +6,10 @@ import { earth } from './earth';
 import { jupiter } from './jupiter';
 import { lightning } from './lightning';
 import { quicksand } from './quicksand';
+import { trex } from './trex';
 import { tunnel } from './tunnel';
 import { water } from './water';
 import { mill } from './mill';
 import { starterDay, starterNight } from './starter';
 
-export const FILMS: FilmDef[] = [ant, earth, jupiter, lightning, mill, quicksand, starterDay, starterNight, tunnel, water];
+export const FILMS: FilmDef[] = [ant, earth, jupiter, lightning, mill, quicksand, starterDay, starterNight, trex, tunnel, water];
