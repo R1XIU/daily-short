@@ -173,7 +173,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ the hook: Otto tears past the stars
     {
       id: 'hook: the rocket',
-      a: 0, b: W.the0 - 0.18, look: SPACE_L, hand: 1.2,
+      a: 0, b: W.the0 - 0.22, look: SPACE_L, hand: 1.2,
       cam: (t) => ({ pos: S0(...(move(t, 0, 1.1, V(1.9, 1.5, 6.6), V(1.3, 1.35, 4.6), easeOutCubic).toArray() as [number, number, number])), tgt: S0(-0.05, 0.75, 0), fov: 50 }),
       act: (t, f) => {
         const d = V(0.42, 0.1, 0.9);
@@ -184,7 +184,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ home, fifty years late for dinner
     {
       id: 'late for dinner',
-      a: W.the0 - 0.18, b: W.see - 0.06, look: LATER_L, hand: 0.7,
+      a: W.the0 - 0.22, b: W.see - 0.06, look: LATER_L, hand: 0.7,
       cam: (t) => ({ pos: L8(TBL.x + lerp(0.5, 0.1, easeInOutSine(remap(t, 1, W.see))), 1.75, TBL.z + lerp(5.3, 4.5, easeInOutSine(remap(t, 1, W.see)))), tgt: L8(TBL.x, 1.32, TBL.z - 0.4), fov: 50 }),
       act: (t, f) => {
         smoke(f, LATER, t, true);
@@ -264,7 +264,7 @@ function shots(): Shot[] {
     {
       id: 'waves goodbye',
       a: W.waves0 + 0.04, b: W.hits - 0.25, look: NOW_L, hand: 0.9,
-      cam: (t) => ({ pos: N(2.9, 1.1, 5.6), tgt: N(3.95, lerp(1.9, 2.5, easeInOutSine(remap(t, W.and0, W.hits))), -1.5), fov: 54 }),
+      cam: (t) => ({ pos: N(2.9, 1.1, 5.9), tgt: N(3.8, lerp(1.9, 2.5, easeInOutSine(remap(t, W.and0, W.hits))), -1.5), fov: 54 }),
       act: (t, f) => {
         f.world.now({ t });
         const u = remap(t, W.waves0 - 0.12, W.hits - 0.15);
@@ -362,7 +362,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         const u = remap(t, W.so1, W.waves1);
         f.world.vega({ pos: S0(1.2, 5.0, -12), r: lerp(1.2, 2.4, easeInOutSine(u)), t, tilt: 1.18 });
-        f.world.streaks({ pos: S0(0, 1, -14), dir: V(0.3, 0.35, -0.9), k: 0.7 * (1 - u), speed: lerp(40, 14, u), t });
+        f.world.streaks({ pos: S0(0, 1, -19), dir: V(0.3, 0.35, -0.9), k: 0.7 * (1 - u), speed: lerp(40, 14, u), t });
         fly(f, S0(-0.35, 0.05, 0), { dir: V(0.55, 0.3, -0.62), scale: 0.95, flame: 1 - 0.6 * u, t }, { face: u < 0.45 ? 'determined' : 'laugh', arms: 'down', look: 0.7, turn: 0.4 });
         f.label({ text: '2.5 YEARS', k: LBL(t, W.two), ny: 0.8, w: 0.6 });
       },
@@ -414,7 +414,7 @@ function shots(): Shot[] {
         smoke(f, LATER, t, true);
         // he stands at his hatch until the camera is on Mabel, and at the table by the time it gets there
         if (t > W.gray) f.put('otto', L8(TBL.x - 0.62, 0.15, TBL.z - 0.95), { face: 'worried', arms: 'down', look: 0.6, turn: 0.35, emanata: 0.6 }, false);
-        else if (out > 0.01) f.put('otto', L8(PAD.x + 0.02, 1.12, PAD.z + 1.0 + 0.35 * out), { face: t < W.on ? 'laugh' : 'shock', arms: t < W.on ? 'up' : 'flail', armsFrom: t < W.on ? 'down' : 'up', armsK: t < W.on ? remap(t, W.opens + 0.3, W.opens + 0.6) : remap(t, W.on, W.on + 0.3), phase: 0.1 * Math.sin(t * 2), look: t < W.on ? 0 : -0.8, emanata: t < W.on ? 0.5 : 1 }, false, { sx: 0.6 + 0.4 * out });
+        else if (out > 0.01) f.put('otto', L8(PAD.x + 0.02, 1.12, PAD.z + 1.0 + 0.35 * out), { face: t < W.on ? 'laugh' : 'shock', arms: t < W.on ? 'up' : 'flail', armsFrom: t < W.on ? 'down' : 'up', armsK: t < W.on ? remap(t, W.opens + 0.3, W.opens + 0.6) : remap(t, W.on, W.on + 0.3), phase: 0.1 * Math.sin(t * 2), look: t < W.on ? 0 : -0.8, emanata: t < W.on ? 0.5 : 1 }, false, { sx: 0.88 + 0.12 * out });
         const up = smoothstep(W.little - 0.2, W.little + 0.2, t);
         if (t > W.on) f.put('old', L8(-1.0, 0, 0.4), { face: t < W.gray ? 'neutral' : 'smirk', arms: t < W.little - 0.2 ? 'raise' : 'point', armsFrom: t < W.little - 0.2 ? 'hips' : 'raise', armsK: t < W.little - 0.2 ? smoothstep(W.mabels + 0.1, W.gray, t) : up, look: 0.3, tilt: 0.08 * Math.sin(t * 3) }, false);
         f.label({ text: '50 YEARS LATER', k: LBL(t, W.fifty1) * (1 - smoothstep(W.by + 0.05, W.by + 0.3, t)), ny: 0.8, w: 0.76 });
@@ -423,11 +423,11 @@ function shots(): Shot[] {
     // ------------------------------------------------ this is real: 1971, an atomic clock in an airliner's seat
     {
       id: '1971: the clock has a seat',
-      a: W.and7 - 0.06, b: W.around1 - 0.06, look: CABIN_L, hand: 0.5,
+      a: W.and7 - 0.06, b: W.around1 + 0.25, look: CABIN_L, hand: 0.5,
       cam: keyPath([
-        K(W.and7 - 0.06, CB(0.35, 1.6, 4.9), CB(0.0, 1.45, 0), 48),
-        K(W.seventyone, CB(0.15, 1.55, 4.3), CB(0.02, 1.4, 0), 48),
-        K(W.around1 - 0.06, CB(0.5, 1.5, 2.9), CB(0.4, 1.3, 0), 48),
+        K(W.and7 - 0.06, CB(0.35, 1.6, 5.2), CB(0.0, 1.45, 0), 48),
+        K(W.seventyone, CB(0.2, 1.57, 4.65), CB(0.02, 1.4, 0), 48),
+        K(W.around1 + 0.25, CB(0.1, 1.5, 4.15), CB(0.05, 1.36, 0), 48),
       ]),
       act: (t, f) => {
         f.world.cabin({ t: tock(t) });
@@ -437,24 +437,24 @@ function shots(): Shot[] {
     },
     {
       id: 'round the world',
-      a: W.around1 - 0.06, b: W.they - 0.06, look: SPACE_L, hand: 0.5,
-      cam: (t) => ({ pos: S0(lerp(-1.4, 0.6, easeInOutSine(remap(t, W.around1, W.they))), 1.4, 11.8), tgt: S0(0, 0.35, 0), fov: 46 }),
+      a: W.around1 + 0.25, b: W.around1 + 1.21, look: SPACE_L, hand: 0.5,
+      cam: (t) => ({ pos: S0(lerp(-1.4, 0.6, easeInOutSine(remap(t, W.around1 + 0.2, W.around1 + 1.3))), 1.4, 11.8), tgt: S0(0, 0.35, 0), fov: 46 }),
       act: (t, f) => {
-        const u = remap(t, W.around1 - 0.1, W.they);
+        const u = remap(t, W.around1 + 0.2, W.around1 + 1.25);
         f.world.earth({ pos: S0(0, 0.2, 0), r: 2.05, spin: 4.0 + 0.15 * t });
-        f.world.orbit({ centre: S0(0, 0.2, 0), r: 2.45, a: 3.2 + 9.2 * u, trail: 0.3 + 2.4 * u, plane: true, k: 1.2 });
+        f.world.orbit({ centre: S0(0, 0.2, 0), r: 2.45, a: 3.7 + 3.6 * u, trail: 0.3 + 2.0 * u, plane: true, k: 1.2 });
       },
     },
     {
       id: 'two clocks',
-      a: W.they - 0.06, b: W.so2 - 0.06, look: LAB_L, hand: 0.5,
+      a: W.around1 + 1.21, b: W.so2 - 0.06, look: LAB_L, hand: 0.5,
       cam: (t) => ({ pos: LB(lerp(0.5, -0.2, easeInOutSine(remap(t, W.they, W.so2))), 2.2, lerp(5.9, 5.4, easeInOutSine(remap(t, W.they, W.so2)))), tgt: LB(0, 1.95, -0.4), fov: 48 }),
       act: (t, f) => {
         f.world.lab({ t: tock(t), k: smoothstep(W.billionths - 0.4, W.billionths + 0.5, t) });
         f.put('sci', LB(0, 1.12, -1.15), { face: t < W.billionths ? 'neutral' : 'shock', arms: t < W.billionths ? 'down' : 'up', armsFrom: 'down', armsK: smoothstep(W.billionths - 0.1, W.billionths + 0.25, t), look: Math.sin(t * 4), emanata: t > W.billionths ? 0.8 : 0 }, false, { blob: false });
         f.label({ text: '59 BILLIONTHS OF A SECOND', k: LBL(t, W.billionths), ny: 0.82, w: 0.9 });
-        f.label({ text: 'FLEW', k: LBL(t, W.they + 0.3), ny: -0.17, nx: -0.5, w: 0.3 }, 1);
-        f.label({ text: 'STAYED HOME', k: LBL(t, W.they + 0.5), ny: -0.17, nx: 0.5, w: 0.44 }, 2);
+        f.label({ text: 'FLEW', k: LBL(t, W.they - 0.1), ny: -0.17, nx: -0.5, w: 0.3 }, 1);
+        f.label({ text: 'STAYED HOME', k: LBL(t, W.they + 0.2), ny: -0.17, nx: 0.5, w: 0.44 }, 2);
       },
     },
     // ------------------------------------------------ so what happens?

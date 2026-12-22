@@ -474,9 +474,9 @@ function ship(parent: THREE.Object3D): Ship {
   glass.layers.set(1);
   g.add(glass);
   // the hatch: a dark doorway and a door hinged at its left edge
-  mesh(new THREE.BoxGeometry(0.86, 1.42, 0.1), new THREE.MeshBasicMaterial({ color: '#8f7fb4' }), g, 0, 1.12, 0.87, false);
+  mesh(new THREE.BoxGeometry(0.86, 1.42, 0.1), new THREE.MeshBasicMaterial({ color: '#8f7fb4' }), g, 0, 1.12, 0.95, false);
   const hinge = new THREE.Group();
-  hinge.position.set(-0.45, 1.12, 0.94);
+  hinge.position.set(-0.45, 1.12, 1.03);
   g.add(hinge);
   mesh(new THREE.BoxGeometry(0.9, 1.46, 0.08), flat(PAL.mint, 0.5), hinge, 0.45, 0, 0);
   mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.06, 24).rotateX(Math.PI / 2), flat(PAL.sky, 0.2), hinge, 0.45, 0.3, 0.05);
