@@ -413,7 +413,7 @@ export interface World {
   /** the yard: the dig (0 no hole .. 1 a hole), the shovel's swing phase (undefined: lying on the pile), dirt flying 0..1 */
   yard: (o: { hole: number; dig?: number; dirt: number; t: number; sign?: THREE.Vector3 | null; shovel?: { pos: THREE.Vector3; rz: number; ry?: number } }) => void;
   /** Mabel's side: the lamp's flicker, the palms */
-  night: (t: number, signAt?: THREE.Vector3 | null) => void;
+  night: (t: number, signAt?: THREE.Vector3 | null, signGlow?: number) => void;
   /** the diagram: tunnel 0..1 drawn down from the top, dot -1..1 (Otto's height in radii, null off), arrows 0..1 of gravity,
    *  core 0..1 (the core glows hot), swing 0..1 (the dot's trail fades in) */
   earth: (o: { tunnel: number; dot: number | null; arrows: number; core: number; t: number }) => void;
@@ -794,7 +794,11 @@ export function buildWorld(scene: THREE.Scene): World {
       });
       dirt.instanceMatrix.needsUpdate = true;
     },
-    night: (t, signAt) => {
+    night: (t, signAt, signGlow = 0.15) => {
+      nSign.traverse((o) => {
+        const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+        if (m?.emissiveMap) m.emissiveIntensity = signGlow;
+      });
       nSign.visible = !!signAt;
       if (signAt) nSign.position.copy(signAt);
       (lampHalo.material as THREE.MeshBasicMaterial).opacity = 0.85 + 0.15 * Math.sin(t * 7);

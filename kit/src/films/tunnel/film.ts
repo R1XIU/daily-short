@@ -284,7 +284,7 @@ function shots(): Shot[] {
       id: 'diagram: gravity pulls to the centre',
       a: W.see - 0.06, b: W.otto0 - 0.06, look: SPACE_L,
       hand: 0.4,
-      cam: (t) => ({ pos: EARTH.clone().add(move(t, W.see, W.otto0, V(3.2, -2.2, 19.5), V(2.2, -1.4, 17.5), easeInOutSine)), tgt: EARTH.clone().add(V(0.2, -0.2, 0)), fov: 44 }),
+      cam: (t) => ({ pos: EARTH.clone().add(move(t, W.see, W.otto0, V(3.0, -2.0, 24.5), V(2.0, -1.3, 22.5), easeInOutSine)), tgt: EARTH.clone().add(V(0.2, -0.2, 0)), fov: 44 }),
       act: (t, f) => {
         f.world.earth({ tunnel: 0, dot: 1.0, arrows: LBL(t, W.pulls0, 0.3, 0.6), core: 0.3, t });
       },
@@ -310,7 +310,7 @@ function shots(): Shot[] {
         K(W.so0 - 0.06, MABEL_P.clone().add(V(-0.6, 2.2, 8.0)), MABEL_P.clone().add(V(1.6, 1.9, -4)), 50),
       ]),
       act: (t, f) => {
-        f.world.night(t, NHOLE.clone().add(V(2.85, 0, -0.15)));
+        f.world.night(t, NHOLE.clone().add(V(2.85, 0, -0.15)), 0.6);
         f.put('mabel', MABEL_P, { face: 'laugh', arms: 'wave', phase: t, look: 0.3 }, false);
       },
     },
@@ -380,7 +380,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.tunnel({ scroll: 0, heat: 0, t });
         const cy = lerp(5.0, 2.6, easeInOutSine(remap(t, W.but, W.jumps)));
-        f.world.label({ text: 'NO AIR, NO HEAT', pos: TO.clone().add(V(0.1, cy - 3.2, 0)), k: LBL(t, W.no0), size: 0.13, dim: 0.9 });
+        f.world.label({ text: 'NO AIR, NO HEAT', pos: TO.clone().add(V(-0.03, cy - 3.2, 0)), k: LBL(t, W.no0), size: 0.115, dim: 0.9 });
       },
     },
     // ------------------------------------------------ Otto jumps in
