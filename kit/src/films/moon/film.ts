@@ -361,11 +361,12 @@ function shots(): Shot[] {
         K(W.no - 0.05, V(-0.2, 1.3, 3.8), V(0, 1.2, 0), 48),
       ]),
       act: (t, f) => {
-        const g = smoothstep(W.grabs + 0.05, W.grabs + 0.55, t);
+        const g = smoothstep(W.grabs + 0.12, W.grabs + 0.58, t);
         const p = OP.clone();
         // off its hook on the post, over his head, then down round his waist
-        const fly = easeOutCubic(remap(t, W.grabs - 0.1, W.grabs + 0.12));
-        const ringAt = V(lerp(POST.x, p.x, fly), lerp(lerp(0.62, 2.55, fly), 0.83, g), lerp(POST.z + 0.2, p.z, fly));
+        // straight up beside him first, then across: it never passes in front of his face
+        const up = easeOutCubic(remap(t, W.grabs - 0.1, W.grabs + 0.06)), over = easeInOutSine(remap(t, W.grabs - 0.02, W.grabs + 0.14));
+        const ringAt = V(lerp(POST.x, p.x, over), lerp(lerp(0.62, 2.6, up), 0.83, g), lerp(POST.z + 0.2, p.z, over));
         const tk = LBL(t, W.giant - 0.2) * (1 - smoothstep(W.otto2 - 0.1, W.otto2 + 0.15, t));
         f.world.pier({ t, moon: 0, cord: V(0, -90, 0), ringY: 0.62, ring: t < W.grabs - 0.1 ? 'post' : ringAt, thought: { pos: V(0.4, 2.78, 0.2), k: tk } });
         const w = t > W.waits - 0.1;
