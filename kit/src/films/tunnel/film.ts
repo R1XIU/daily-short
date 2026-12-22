@@ -472,22 +472,22 @@ function shots(): Shot[] {
       hand: 0.6,
       cam: keyPath([
         K(W.just0 - 0.06, NHOLE.clone().add(V(2.4, 2.6, 8.5)), NHOLE.clone().add(V(0.7, 1.4, -1.0)), 48),
-        K(W.stops, NHOLE.clone().add(V(1.3, 1.5, 5.0)), NHOLE.clone().add(V(0.7, 0.9, 0)), 52),
-        K(W.grab - 0.3, NHOLE.clone().add(V(1.1, 1.3, 4.6)), NHOLE.clone().add(V(0.7, 0.9, 0)), 54),
+        K(W.stops, NHOLE.clone().add(V(1.0, 1.5, 5.0)), NHOLE.clone().add(V(0.6, 0.9, 0)), 58),
+        K(W.grab - 0.3, NHOLE.clone().add(V(0.9, 1.3, 4.8)), NHOLE.clone().add(V(0.6, 0.9, 0)), 60),
       ]),
       act: (t, f) => {
         f.world.night(t);
         const rise = smoothstep(W.reaches - 0.4, W.stops, t);
         const y = lerp(-2.0, -1.05, Math.sin(rise * Math.PI / 2)) - 0.15 * smoothstep(W.if1, W.grab, t);
         f.put('otto', NHOLE.clone().add(V(0, y, 0.1)), { face: t < W.stops ? 'determined' : 'shock', arms: 'up', look: 0.6, emanata: t > W.stops ? 0.8 : 0 }, false, { blob: false });
-        f.put('mabel', MABEL_P, { face: t < W.stops ? 'neutral' : 'shock', arms: t < W.stops ? 'down' : 'shrug', look: -0.7 }, true);
+        f.put('mabel', NHOLE.clone().add(V(1.15, 0, 0.6)), { face: t < W.stops ? 'neutral' : 'shock', arms: t < W.stops ? 'down' : 'shrug', look: -0.7 }, true);
       },
     },
     {
       id: 'Mabel grabs (short)',
       a: W.grab - 0.3, b: W.falls1 - 0.27, look: NIGHT_L,
       hand: 1.0,
-      cam: (t) => ({ pos: NHOLE.clone().add(V(0.6, 1.1, 4.7)), tgt: NHOLE.clone().add(V(0.6, 0.6, 0)), fov: 52 }),
+      cam: (t) => ({ pos: NHOLE.clone().add(V(0.5, 1.1, 5.0)), tgt: NHOLE.clone().add(V(0.5, 0.6, 0)), fov: 60 }),
       act: (t, f) => {
         f.world.night(t);
         f.put('otto', NHOLE.clone().add(V(0, -1.25 - 0.2 * remap(t, W.grab - 0.3, W.falls1), 0.1)), { face: 'shock', arms: 'up', look: 0.6, emanata: 0.8 }, false, { blob: false });
@@ -511,11 +511,11 @@ function shots(): Shot[] {
       id: 'ending: hold on',
       a: W.so1 - 0.06, b: W.end, look: NIGHT_L,
       hand: 0.6,
-      cam: (t) => ({ pos: NHOLE.clone().add(move(t, W.so1, W.end, V(1.0, 1.55, 6.2), V(0.8, 1.45, 5.4), easeInOutSine)), tgt: NHOLE.clone().add(V(0.25, 1.1, 0)), fov: 48 }),
+      cam: (t) => ({ pos: NHOLE.clone().add(move(t, W.so1, W.end, V(1.0, 1.55, 6.2), V(0.8, 1.45, 5.4), easeInOutSine)), tgt: NHOLE.clone().add(V(0.25, 1.1, 0)), fov: 55 }),
       act: (t, f) => {
         f.world.night(t);
         const hug = smoothstep(W.just1 - 0.2, W.just1 + 0.3, t);
-        f.put('otto', NHOLE.clone().add(V(-0.35 + 0.15 * hug, 0, 0.9)), { face: 'laugh', arms: hug > 0.5 ? 'raise' : 'wave', phase: t, look: 0.5 }, false);
+        f.put('otto', NHOLE.clone().add(V(-0.25 + 0.12 * hug, 0, 0.9)), { face: 'laugh', arms: hug > 0.5 ? 'raise' : 'wave', phase: t, look: 0.5 }, false);
         f.put('mabel', NHOLE.clone().add(V(0.75, 0, 0.9)), { face: hug > 0.5 ? 'smug' : 'laugh', arms: hug > 0.5 ? 'cross' : 'point', look: -0.5 }, true);
         f.world.label({ text: '38 MINUTES', pos: NHOLE.clone().add(V(0.2, 2.55, 0.6)), k: LBL(t, W.thirty2) * (1 - smoothstep(W.just1 - 0.3, W.just1, t)), size: 0.22, dim: 0.85 });
       },
