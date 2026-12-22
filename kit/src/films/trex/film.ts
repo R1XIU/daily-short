@@ -175,7 +175,7 @@ export const W = {
   other: at('Other'), closer: at('closer'), forty: at('forty'), so3: at('so', 1), cocky: at('cocky'), but1: at('But', 1), sprint: at('sprint'), t25: at('twenty-five'), least: at('least'), few: at('few'),
   and3: at('And'), even: at('even'), turn: at('turn'), second: at('second'), two: at('two'), otto2: at('Otto', 2), zig: at('zigzags'), and4: at('and', 2), dives: at('dives'), finish: at('finish'), first: at('first'),
   then: at('Then'), shake: at('shake'), its: at("It's"), teen: at('teenager'), young: at('Young'), light: at('light'), long: at('long', 1), legs: at('legs', 1), and5: at('and', 3), lot: at('lot'), faster: at('faster'),
-  so4: at('So', 3), happens: at('happens'), you: at('You'), beat: at('beat'), mother: at('mother'), just: at('Just'), kids: at('kids'),
+  so4: at('So', 3), happens: at('happens'), you: at('You'), beat: at('beat'), mother: at('mother'), just: at('Just'), kids: at('kids'), kids0: at('kids') - 0.08,
   end: WORDS[WORDS.length - 1].e + 0.45,
 };
 export const DURATION = W.end;
@@ -219,7 +219,7 @@ function shots(): Shot[] {
         f.world.rex({ pos: from(BEACH, 1.0, 0, -4.7), ry: FRONT, t, neck: -0.72, crouch: 0.5, brow: 1, lid: 0.45, look: [0.8, -0.2], yaw: -0.12, pitch: -0.05, jaw: 0.02 });
         const j = 0.22 * Math.abs(Math.sin((t - W.might) * 6.5));
         f.put('otto', from(BEACH, -0.95, 0.9 + j, 2.05), { face: 'laugh', arms: 'up', look: 0.2 }, false);
-        f.put('mabel', from(BEACH, -1.95, 0, 2.7), { face: 'laugh', arms: 'wave', phase: t, look: 0.3 }, false);
+        f.put('mabel', from(BEACH, -1.78, 0, 2.8), { face: 'laugh', arms: 'wave', phase: t, look: 0.3 }, false);
       },
     },
     // ------------------------------------------------ eight tonnes: six small cars
@@ -270,7 +270,7 @@ function shots(): Shot[] {
     {
       id: 'the roar (short)',
       a: W.dino - L, b: W.and0 - L, look: TRACK_L, hand: 1.0,
-      cam: (t) => shake({ pos: from(TRACK, 1.0, 3.3, move1(t, W.dino, W.and0, 5.4, 4.5)), tgt: from(TRACK, 1.75, 4.35, -1.5), fov: 56 }, t, W.roars - 0.05, 0.16, 1.5, 30),
+      cam: (t) => shake({ pos: from(TRACK, 1.0, 3.3, move1(t, W.dino, W.and0, 5.4, 4.5)), tgt: from(TRACK, 1.75, 4.35, -1.5), fov: 56 }, t, W.roars - 0.05, 0.07, 1.5, 16),
       act: (t, f) => {
         const k = smoothstep(W.dino + 0.1, W.roars + 0.08, t);
         f.world.rex({ pos: from(TRACK, 1.9, 0, -5.2), ry: FRONT, t, neck: lerp(-0.1, -0.32, k), jaw: 0.1 + 0.72 * k + 0.05 * Math.sin(t * 60) * k, pitch: 0.18 * k, brow: 1, lid: 0.3 * k, roll: 0.08 * Math.sin(t * 24) * k, yaw: -0.18, sway: 0.7 });
@@ -359,8 +359,8 @@ function shots(): Shot[] {
       id: 'the treadmill',
       a: W.heres - L, b: W.at8 - L, look: LAB_L, hand: 0.6,
       cam: keyPath([
-        K(W.heres - L, from(LAB, -1.1, 1.45, 4.4), from(LAB, -1.0, 1.55, 0), 50),
-        K(W.when - 0.1, from(LAB, -0.7, 1.4, 5.0), from(LAB, -0.6, 1.5, 0), 50),
+        K(W.heres - L, from(LAB, -0.8, 1.45, 5.5), from(LAB, -0.5, 1.6, 0), 50),
+        K(W.when - 0.1, from(LAB, -0.6, 1.4, 5.4), from(LAB, -0.4, 1.6, 0), 50),
         K(W.leave, from(LAB, 0.4, 1.0, 5.2), from(LAB, 0.25, 1.65, 0), 50),
         K(W.hits - 0.1, from(LAB, 0.9, 0.95, 4.9), from(LAB, 0.3, 1.5, 0), 50),
         K(W.at8 - L, from(LAB, 0.7, 0.9, 4.4), from(LAB, 0.3, 1.45, 0), 50),
@@ -407,7 +407,7 @@ function shots(): Shot[] {
         const d = 4.2 * easeOutCubic(remap(t, W.so2 - 0.4, W.scientists + 0.5));
         const st = t > W.scientists + 0.5;
         const nod = smoothstep(W.never - 0.2, W.never + 0.3, t);
-        f.world.rex({ pos: from(ROAD, 0.35, 0, -9.6 + d), ry: FRONT, t, gait: st ? 'stand' : 'walk', dist: d + 1.4, neck: lerp(-0.35, -0.82, nod), crouch: 0.35 * nod, yaw: -0.22 * nod, look: [0.8 * nod, -0.6 * nod], brow: lerp(0.4, -0.9, nod), lid: 0.15, jaw: 0.02, sway: 0.3 });
+        f.world.rex({ pos: from(ROAD, 0.35, 0, -9.6 + d), ry: FRONT, t, band: true, gait: st ? 'stand' : 'walk', dist: d + 1.4, neck: lerp(-0.35, -0.82, nod), crouch: 0.35 * nod, yaw: -0.22 * nod, look: [0.8 * nod, -0.6 * nod], brow: lerp(0.4, -0.9, nod), lid: 0.15, jaw: 0.02, sway: 0.3 });
         f.put('mabel', from(ROAD, 1.3, 0, 1.4), { face: t > W.all ? 'smug' : 'determined', arms: t > W.never ? 'wiggle' : 'hips', phase: t * 0.5, look: -0.5, talk: t < W.all ? talk(t) : undefined }, true);
       },
     },
@@ -415,16 +415,18 @@ function shots(): Shot[] {
     {
       id: 'power walking',
       a: W.it2 - L, b: W.at2 - L, look: ROAD_L, hand: 0.6,
-      cam: (t) => { const z = -34 + REXV * (t - W.it2); return { pos: from(ROAD, move1(t, W.it2, W.at2, 4.4, 2.4), move1(t, W.it2, W.at2, 1.1, 0.85), z + 13.6), tgt: from(ROAD, 0.1, 3.5, z + 1.5), fov: 54 }; },
+      cam: (t) => { const z = -5.4 + REXV * Math.max(0, t - W.it2); return { pos: from(ROAD, move1(t, W.it2, W.at2, 4.3, 3.2), move1(t, W.it2, W.at2, 1.1, 0.85), z + 13.6), tgt: from(ROAD, 0.95, 3.5, z + 1.5), fov: 54 }; },
       act: (t, f) => {
-        const d = REXV * (t - W.it2), z = -34 + d;
-        const r = f.world.rex({ pos: from(ROAD, 0, 0, z), ry: FRONT, t, gait: 'walk', dist: d, band: true, pump: 1.6, neck: -0.02 + 0.04 * Math.sin(t * 8), brow: 0.55, look: [0, 0], lid: 0.2, roll: 0.06 * Math.sin(t * 8.5), sway: 0.6, jaw: 0.05 });
+        const d = REXV * Math.max(0, t - W.it2), z = -5.4 + d, k = smoothstep(W.it2, W.it2 + 0.35, t);
+        f.world.noRunning(true);
+        f.put('mabel', from(ROAD, 1.3 + 2.1 * smoothstep(W.it2 + 0.05, W.it2 + 0.6, t), 0.5 * Math.sin(Math.PI * remap(t, W.it2 + 0.05, W.it2 + 0.6)), 1.4), { face: 'shock', arms: 'up', look: -0.5 }, true);
+        const r = f.world.rex({ pos: from(ROAD, lerp(0.35, 0.95, k), 0, z), crouch: 0.35 * (1 - k), ry: FRONT, t, gait: 'walk', dist: d + 5.6, band: true, pump: 1.6, neck: lerp(-0.82, -0.12, k) + 0.04 * Math.sin(t * 8), yaw: lerp(-0.22, 0.25, k), brow: lerp(-0.9, 0.55, k), look: [0, 0], lid: 0.2, roll: 0.06 * Math.sin(t * 8.5), sway: 0.6, jaw: 0.05 });
         if (r) {
           const i = r.down[0] && (!r.down[1] || r.feetW[0].z > r.feetW[1].z) ? 0 : 1;
           const p = r.feetW[i];
           f.world.ring({ pos: V(p.x, 0.1, p.z + 0.25), k: LBL(t, W.one, 0.2, 0.2), size: 0.95 });
         }
-        f.world.label({ text: 'ONE FOOT DOWN', pos: from(ROAD, 0.25, 7.6, z + 3.5), k: LBL(t, W.one), size: 0.44, dim: 0.95 });
+        f.world.label({ text: 'ONE FOOT DOWN', pos: from(ROAD, 1.1, 7.6, z + 3.5), k: LBL(t, W.one), size: 0.44, dim: 0.95 });
       },
     },
     // ------------------------------------------------ the speed sign: 20; other studies: 40, so don't get cocky
@@ -478,7 +480,7 @@ function shots(): Shot[] {
         const tw = Math.sin(Math.PI * k);
         f.world.arc(LBL(t, W.even, 0.3, 0.6) * 1.01);
         f.world.rex({ pos: from(MEADOW, 0, 0, 0), ry: FRONT + (Math.PI / 4) * k, t, gait: k > 0.01 && k < 0.99 ? 'walk' : 'stand', dist: 2.0 * k + 0.4, bend: 0.28 * tw + 0.1 * Math.sin(t * 2), sway: 0.6, neck: -0.3, brow: 0.5, look: [0, -0.2] });
-        f.world.label({ text: '1 TO 2 SECONDS', pos: from(MEADOW, 0.2, 6.5, -3.5), k: LBL(t, W.second), size: 0.62, dim: 0.95 });
+        f.world.label({ text: '1 TO 2 SECONDS', pos: from(MEADOW, 0.2, 6.5, -3.5), k: LBL(t, W.second), size: 0.62, dim: 0.72 });
       },
     },
     // ------------------------------------------------ so Otto zigzags
@@ -529,13 +531,17 @@ function shots(): Shot[] {
         K(W.and5 - L, BUSH.clone().add(V(2.9, 0.75, 8.1)), BUSH.clone().add(V(0.1, 2.05, 2)), 54),
       ]),
       act: (t, f) => {
-        f.world.arch(false);
+        f.world.tape(1);
         const u = remap(t, W.its - L, W.teen + 0.15);
         const e = easeOutCubic(u);
         f.world.bushes(smoothstep(W.then + 0.1, W.shake, t) * (1 - smoothstep(W.teen, W.teen + 0.6, t)), t < W.its ? smoothstep(W.shake, W.shake + 0.2, t) : 0, t);
         const s = t > W.shake, sh = t > W.its + 0.1;
-        f.put('otto', BUSH.clone().add(V(-1.6, 0, 2.6)), { face: sh ? 'shock' : s ? 'worried' : 'laugh', arms: s ? 'shrug' : 'up', armsFrom: 'up', armsK: smoothstep(W.shake - 0.1, W.shake + 0.2, t), look: 0.7, emanata: s ? 0.7 : 0, lean: sh ? -0.1 : 0, shake: sh ? 2 * Math.sin(t * 60) : 0 }, false);
-        const jump = 1.9 * Math.sin(Math.PI * Math.min(1, u * 1.05)) * (u < 1 ? 1 : 0);
+        // her mother has stopped behind the finish, and watches; Otto runs a victory lap to the bushes, and later sneaks off
+        f.world.rex({ pos: from(BEACH, 0.9, 0, -11.5), ry: FRONT + 0.35 * smoothstep(W.its - 0.2, W.teen, t), t, gait: 'stand', dist: 7.5, neck: -0.45, jaw: 0.1, brow: -1, look: [0.6, -0.2] });
+        if (t < W.shake) f.put('mabel', from(BEACH, 1.75, 0.12 * Math.abs(Math.sin(t * 8)), 1.2), { face: 'laugh', arms: 'up', phase: t, look: -0.5 }, true);
+        const lap = easeInOutCubic(remap(t, W.then - 0.1, W.shake + 0.05)), off = smoothstep(W.teen + 0.35, W.young + 0.25, t), rr = running(t, 3.4), mv = (lap > 0.02 && lap < 0.98) || (off > 0.02 && off < 0.98);
+        if (off < 0.99) f.put('otto', from(BEACH, lerp(-0.35, 3.0, lap) - 3.4 * off, mv ? rr.hop : 0, lerp(2.4, -0.9, lap) + 1.2 * off), { ...(mv ? rr.pose : {}), face: sh ? 'shock' : s ? 'worried' : 'laugh', arms: s ? 'shrug' : 'up', armsFrom: 'up', armsK: smoothstep(W.shake - 0.1, W.shake + 0.2, t), look: 0.7, emanata: s ? 0.7 : 0, lean: sh ? -0.1 : 0, shake: sh ? 2 * Math.sin(t * 60) : 0 }, false);
+        const jump = 1.25 * Math.sin(Math.PI * Math.min(1, u * 1.05)) * (u < 1 ? 1 : 0);
         const paw = t > W.long;
         const d = paw ? 0.55 * Math.sin((t - W.long) * 5) : 0;
         if (t > W.its - 0.1) f.world.teen({ pos: BUSH.clone().add(V(-0.1, Math.max(0, jump), lerp(-3.8, 1.9, e))), ry: FRONT + 0.25 * smoothstep(W.young, W.long, t), t, gait: paw ? 'walk' : u < 1 ? 'run' : 'stand', dist: paw ? 0.3 + d : 4 * e, jaw: 0.35 + 0.2 * Math.sin(t * 6), neck: 0.12 + 0.08 * Math.sin(t * 5), roll: 0.12 * Math.sin(t * 3.2), brow: -0.4, look: [0, -0.2], sway: 1.0, pump: 1.2, lid: 0.02 });
@@ -562,24 +568,24 @@ function shots(): Shot[] {
     // ------------------------------------------------ so: you might beat the mother
     {
       id: 'beat the mother',
-      a: W.so4 - L, b: W.just - L, look: BEACH_L, hand: 0.6,
+      a: W.so4 - L, b: W.kids0, look: BEACH_L, hand: 0.6,
       cam: keyPath([
         K(W.so4 - L, from(BEACH, -1.0, 1.7, 12.0), from(BEACH, -0.3, 2.45, 1), 50),
         K(W.you - 0.2, from(BEACH, -0.4, 1.8, 11.0), from(BEACH, -0.1, 2.45, 1), 50),
-        K(W.just - L, from(BEACH, 0.2, 1.8, 8.6), from(BEACH, 0.15, 2.5, 1), 50),
+        K(W.kids0, from(BEACH, -0.1, 1.8, 10.0), from(BEACH, -0.2, 2.45, 1), 50),
       ]),
       act: (t, f) => {
         f.world.podium(true); f.world.arch(false);
         const h = smoothstep(W.beat - 0.1, W.mother + 0.1, t);
         f.world.rex({ pos: from(BEACH, 1.0, 0, -4.6), ry: FRONT, t, neck: -0.74, crouch: 0.55, brow: lerp(-0.2, 1, h), lid: 0.3 + 0.15 * h, look: [0.9, 0], yaw: -0.25 * h, jaw: 0.03 + 0.12 * h * Math.max(0, Math.sin(t * 9)), pitch: -0.06 });
-        f.put('otto', from(BEACH, -0.95, 0.9, 2.05), { face: t > W.you ? 'smug' : 'laugh', arms: t > W.you ? 'point' : 'up', armsFrom: 'up', armsK: smoothstep(W.you - 0.1, W.you + 0.3, t), look: 0.6, talk: t < W.you ? undefined : talk(t), lean: 0.05 * Math.sin(t * 4) }, false);
-        f.put('mabel', from(BEACH, -1.95, 0, 2.7), { face: 'laugh', arms: t > W.happens ? 'up' : 'wave', phase: t, look: 0.3 }, false);
+        f.put('otto', from(BEACH, -0.95, 0.9, 2.05), { face: t > W.just ? 'worried' : t > W.you ? 'smug' : 'laugh', arms: t > W.you ? 'point' : 'up', armsFrom: 'up', armsK: smoothstep(W.you - 0.1, W.you + 0.3, t), look: 0.6, talk: t < W.you ? undefined : talk(t), lean: 0.05 * Math.sin(t * 4) }, false);
+        f.put('mabel', from(BEACH, -1.78, 0, 2.8), { face: 'laugh', arms: t > W.happens ? 'up' : 'wave', phase: t, look: 0.3 }, false);
       },
     },
     // ------------------------------------------------ just don't race the kids (and we are back at the race)
     {
       id: 'the kids',
-      a: W.just - L, b: W.end, look: TRACK_L, hand: 1.1,
+      a: W.kids0, b: W.end, look: TRACK_L, hand: 1.1,
       cam: (t) => { const z = -30 + 8 * (t - W.just); return { pos: from(TRACK, 0.35, 0.8, z + move1(t, W.just, W.end, 5.0, 4.0)), tgt: from(TRACK, 0.1, 1.95, z), fov: 58 }; },
       act: (t, f) => {
         const d = 8 * (t - W.just), z = -30 + d, r = running(t, 3.8);
@@ -589,6 +595,9 @@ function shots(): Shot[] {
       },
     },
   ];
+  // two pairs in the same place run on without a cut: the camera travels instead
+  joinAt(S, 'no running', W.it2, 0.9);
+  joinAt(S, 'the finish', W.then + 0.15, 0.8);
   // every shot must start where the one before ends and run forwards
   S.forEach((x, i) => {
     if (!(x.b > x.a) || (i > 0 && Math.abs(x.a - S[i - 1].b) > 1e-6)) throw new Error(`trex: shot "${x.id}" runs ${x.a.toFixed(2)}-${x.b.toFixed(2)}, after one ending at ${i > 0 ? S[i - 1].b.toFixed(2) : '-'}`);

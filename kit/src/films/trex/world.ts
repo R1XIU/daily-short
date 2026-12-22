@@ -637,7 +637,7 @@ export function buildWorld(scene: THREE.Scene): World {
   scatter(fernA, '#5fae8c', spots(65, 170, 20, -80, 12, 4.0, 0.7, 1.6), forest);
   scatter(fernB, '#a4d48a', spots(66, 110, 16, -70, 12, 3.8, 0.4, 0.9), forest);
   for (let i = 0; i < 5; i++) {
-    const m = new THREE.MeshBasicMaterial({ color: '#fff2c0', transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+    const m = new THREE.MeshBasicMaterial({ color: '#fff2c0', transparent: true, opacity: 0.055, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
     const o = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 30), m);
     o.position.set(-6 + i * 3.4, 12, -14 - i * 6);
     o.rotation.z = -0.42;
@@ -831,7 +831,7 @@ export function buildWorld(scene: THREE.Scene): World {
         s.scale.setScalar((o.size ?? 1) * Math.max(0.01, easeOutBack(on)));
         const m = s.material as THREE.MeshStandardMaterial;
         m.color.setScalar(o.dim ?? 1);
-        m.emissiveIntensity = o.glow ?? 0.08 * (o.dim ?? 1) ** 3;
+        m.emissiveIntensity = o.glow ?? 0.15 * (o.dim ?? 1) ** 3;
       }
     }
   };
@@ -917,13 +917,13 @@ export function buildWorld(scene: THREE.Scene): World {
         b.position.copy(o.a[i]);
         b.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize());
         b.scale.set(1, d.length() * 1.1, 1);
-        (b.material as THREE.MeshBasicMaterial).opacity = 0.11 * o.k;
+        (b.material as THREE.MeshBasicMaterial).opacity = 0.05 * o.k;
       });
     },
     speed: (s, flash) => {
       for (const [k, o] of speeds) {
         o.visible = k === s;
-        (o.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.35 + 0.5 * flash;
+        (o.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.35 + 0.2 * flash;
       }
     },
     noRunning: (on) => { noRun.visible = on; spd.visible = !on; },
