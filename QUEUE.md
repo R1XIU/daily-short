@@ -4,7 +4,7 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 
 | Day (KST) | Film | Branch | State |
 |---|---|---|---|
-| 2026-12-23 | 13 moon | film-moon | making (furthest along) |
+| 2026-12-23 | 13 moon | film-moon | ready, v7 staged on `upload` |
 | 2026-12-24 | 15 lightspeed | film-lightspeed | making |
 | 2026-12-25 | 11 whale | film-whale | making |
 | 2026-12-26 | 12 nosleep | film-nosleep | making |
