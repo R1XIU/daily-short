@@ -407,8 +407,18 @@ export function buildWorld(scene: THREE.Scene): World {
   mesh(new THREE.CircleGeometry(HR, 80), basic('#5a5cb0', 0.8), xr, 0, 0, -0.5, false);
   mesh(new THREE.TorusGeometry(HR, 0.11, 12, 96), basic('#fbf3e4', 0.92), xr, 0, 0, -0.45, false);
   for (const s of [-1, 1]) mesh(new THREE.TorusGeometry(0.34, 0.09, 10, 30, Math.PI * 1.2), basic('#fbf3e4', 0.92), xr, s * (HR + 0.12), -0.5, -0.5, false).rotation.z = s > 0 ? -Math.PI * 0.6 : Math.PI * 0.4;
-  mesh(box(3.7, 3.4, 0.9, 0.7), flat(PAL.mint), xr, 0, -4.45, -0.9);
-  mesh(box(0.9, 3.2, 0.95, 0.2), flat(PAL.cream), xr, 0, -4.45, -0.86);
+  // his waistcoat below the head, drawn as Otto's own: the shirt's V, stitches, buttons and the watch chain
+  pic(4.6, 3.6, 768, (c, w, h) => {
+    const x0 = w * 0.13, x1 = w * 0.87, m = w / 2;
+    c.strokeStyle = PAL.ink; c.lineCap = 'round'; c.lineWidth = 34;
+    for (const k of [-1, 1]) { c.beginPath(); c.moveTo(m + k * w * 0.33, h * 0.17); c.quadraticCurveTo(m + k * w * 0.47, h * 0.4, m + k * w * 0.44, h * 1.1); c.stroke(); }
+    c.beginPath(); c.moveTo(x0 + 60, 22); c.lineTo(x1 - 60, 22); c.quadraticCurveTo(x1, 26, x1, 90); c.lineTo(x1, h + 40); c.lineTo(x0, h + 40); c.lineTo(x0, 90); c.quadraticCurveTo(x0, 26, x0 + 60, 22); c.closePath();
+    c.fillStyle = '#9fd8c4'; c.fill(); c.lineWidth = 26; c.stroke();
+    c.beginPath(); c.moveTo(m - 92, 34); c.lineTo(m + 92, 34); c.lineTo(m + 34, h * 0.42); c.lineTo(m - 34, h * 0.42); c.closePath(); c.fillStyle = '#fbf3e4'; c.fill(); c.lineWidth = 14; c.stroke();
+    c.setLineDash([26, 20]); c.lineWidth = 8; c.strokeStyle = '#fbf3e4'; c.beginPath(); c.moveTo(x0 + 34, h); c.lineTo(x0 + 34, 100); c.moveTo(x1 - 34, h); c.lineTo(x1 - 34, 100); c.stroke(); c.setLineDash([]);
+    for (const y of [0.52, 0.7, 0.88]) { c.beginPath(); c.arc(m, h * y, 17, 0, 7); c.fillStyle = PAL.butter; c.fill(); c.lineWidth = 8; c.strokeStyle = PAL.ink; c.stroke(); }
+    c.lineWidth = 10; c.strokeStyle = PAL.butter; c.beginPath(); c.moveTo(m - 20, h * 0.72); c.quadraticCurveTo(m - 110, h * 0.88, m - 190, h * 0.66); c.stroke();
+  }, xr, 0, -4.4, -0.6, 0.25);
   const xface = bigFace((() => { const g = new THREE.Group(); g.position.set(0, -0.95, 0); xr.add(g); return g; })(), 0.1, 0.95, '#e8a45a', '#8a6248');
   const brain = new THREE.Group();
   brain.position.set(0, 0.98, 0);
@@ -550,7 +560,7 @@ export function buildWorld(scene: THREE.Scene): World {
     mesh(box(0.53, 0.06, 0.18, 0.02), flat(PAL.cream), shoe, 0.12, -0.17, 0);
     mesh(box(0.3, 0.07, 0.18, 0.03), flat(PAL.coral), shoe, 0, 0.39, 0);
     for (let i = 0; i < 3; i++) mesh(box(0.15, 0.025, 0.19, 0.01), flat(PAL.cream), shoe, 0.09, 0.09 + i * 0.08, 0, false);
-    for (let i = 0; i < 9; i++) { const p = mesh(ball(0.12, 12), new THREE.MeshStandardMaterial({ color: '#f4f0f4', transparent: true, opacity: 0.8, roughness: 1 }), t0, 0, 0.6, 0, false); p.layers.set(1); puffs.push(p); }
+    for (let i = 0; i < 9; i++) { const p = mesh(ball(0.12, 12), new THREE.MeshStandardMaterial({ color: '#d9d2de', roughness: 1 }), t0, 0, 0.6, 0, false); puffs.push(p); }
   }
 
   // ================================================================ BEACH: 1964, sunset
@@ -767,14 +777,14 @@ export function buildWorld(scene: THREE.Scene): World {
       // shoe 0: held above, 1: down in the slot; popK 0..1: it jumps out with smoke
       const pk = clamp01(o.popK);
       shoe.visible = o.shoe >= 0;
-      shoe.position.set(lerp(-0.2, 0, smoothstep(0, 1, o.shoe)), lerp(0.72, 0.6, smoothstep(0, 1, o.shoe)) + 0.42 * Math.sin(Math.PI * Math.min(1, pk * 1.05)) * (pk > 0 ? 1 : 0), 0);
+      shoe.position.set(lerp(-0.36, 0, smoothstep(0, 1, o.shoe)), lerp(0.86, 0.6, smoothstep(0, 1, o.shoe)) + 0.42 * Math.sin(Math.PI * Math.min(1, pk * 1.05)) * (pk > 0 ? 1 : 0), 0);
       shoe.rotation.z = -0.5 * (1 - clamp01(o.shoe)) + 1.4 * pk * (pk < 1 ? 1 : 1);
       slot.position.y = lerp(0.38, 0.16, clamp01(o.shoe)) + (pk > 0 ? 0.22 : 0);
       puffs.forEach((p, i) => {
         const u = o.popK > 0 ? (o.popK * 1.3 + i / 9) % 1 : 0;
         p.visible = o.popK > 0;
-        p.position.set((((i * 37) % 9) / 9 - 0.5) * 0.7 + 0.1 * Math.sin(o.t * 3 + i), 0.55 + u * 0.95, 0.12);
-        p.scale.setScalar(0.4 + 1.3 * Math.sin(Math.PI * u));
+        p.position.set((((i * 37) % 9) / 9 - 0.5) * 0.7 + 0.1 * Math.sin(o.t * 3 + i), 0.45 + u * 0.8, -0.3);
+        p.scale.setScalar(0.2 + 1.1 * Math.sin(Math.PI * u));
       });
     },
     beach: (o) => {
@@ -782,7 +792,7 @@ export function buildWorld(scene: THREE.Scene): World {
       ghost.visible = k > 0.01;
       ghost.scale.setScalar(Math.max(0.01, easeOutBack(k)));
       ghost.position.y = 1.5 * (1 - easeOutBack(k));
-      ghostArm.rotation.z = 0.62 + 0.22 * Math.sin(o.t * 8);
+      ghostArm.rotation.z = 0.98 + 0.16 * Math.sin(o.t * 8);
       dayN.forEach((d, i) => (d.visible = i + 1 === Math.round(o.day)));
       waves.forEach((w, i) => { w.position.x += 0; w.position.z = -9 - i * 2.2 + 0.5 * Math.sin(o.t * 1.1 + i * 1.7); w.scale.x = 0.8 + 0.25 * Math.sin(o.t * 0.9 + i * 2.3); });
     },
