@@ -8,7 +8,7 @@ The brief for the 15:00 Asia/Seoul wake-up ("daily upload (this session)"). Repl
    today's film wasn't ready, and stop.
 3. Check the video is there and whole: `curl -sI https://raw.githubusercontent.com/R1XIU/daily-short/upload/video.mp4`
    answers 200 with a size over 10 MB.
-4. Upload with Zapier, YouTube, "Upload Video" (inspect the action first; the default YouTube connection is the RIU
+4. Upload with Zapier, YouTube, "Upload Video" (inspect the action first; the default YouTube connection is the RIU, now Stickman_clips,
    channel):
    - video: `https://raw.githubusercontent.com/R1XIU/daily-short/upload/video.mp4`
    - title, description, tags: from `post.json`
