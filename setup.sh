@@ -27,3 +27,21 @@ if [ ! -f /opt/piper/voice/en-us-lessac-medium.onnx ]; then
 fi
 [ -d "$R/kit/node_modules/remotion" ] || (cd "$R/kit" && npm ci --no-audit --no-fund --loglevel=error)
 echo "setup done"
+
+# the natural voice (Kokoro-82M, from its GitHub release), with its phoneme durations as a second output for word times
+if [ ! -f /opt/kokoro/kokoro-v1.0-timed.onnx ]; then
+  mkdir -p /opt/kokoro
+  python3 -m venv /opt/kokoro
+  /opt/kokoro/bin/pip install -q kokoro-onnx onnx soundfile
+  for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+    curl -sSL -o /opt/kokoro/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f
+  done
+  /opt/kokoro/bin/python -I - <<'PY'
+import onnx
+from onnx import helper, TensorProto
+m = onnx.load('/opt/kokoro/kokoro-v1.0.onnx')
+m.graph.node.append(helper.make_node('Cast', ['/encoder/Clip_output_0'], ['duration'], to=TensorProto.INT64))
+m.graph.output.append(helper.make_tensor_value_info('duration', TensorProto.INT64, None))
+onnx.save(m, '/opt/kokoro/kokoro-v1.0-timed.onnx')
+PY
+fi

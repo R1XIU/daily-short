@@ -262,7 +262,7 @@ function shots(): Shot[] {
       hand: 0.8,
       cam: (t) => ({ pos: HOLE.clone().add(move(t, 0, 1.0, V(2.4, 0.45, 3.4), V(2.1, 0.4, 3.0), easeOutCubic)), tgt: HOLE.clone().add(V(-0.3, 1.25, 0)), fov: 50 }),
       act: (t, f) => {
-        f.world.yard({ hole: 1, dirt: 0, t });
+        f.world.yard({ hole: 1, dirt: 0, t, sign: HOLE.clone().add(V(-0.58, 0, -1.55)) });
         const u = clamp01(t / 0.95);
         const x = lerp(-1.3, -0.1, u);
         const y = 1.1 * Math.sin(Math.PI * Math.min(u * 0.75, 1)) * 1.0;
@@ -310,7 +310,7 @@ function shots(): Shot[] {
         K(W.so0 - 0.06, MABEL_P.clone().add(V(-0.6, 2.2, 8.0)), MABEL_P.clone().add(V(1.6, 1.9, -4)), 50),
       ]),
       act: (t, f) => {
-        f.world.night(t);
+        f.world.night(t, NHOLE.clone().add(V(2.85, 0, -0.15)));
         f.put('mabel', MABEL_P, { face: 'laugh', arms: 'wave', phase: t, look: 0.3 }, false);
       },
     },
@@ -321,8 +321,8 @@ function shots(): Shot[] {
       hand: 0.8,
       cam: (t) => ({ pos: OTTO_P.clone().add(move(t, W.so0, W.starts, V(3.2, 1.4, 3.6), V(2.8, 1.3, 3.1), easeInOutSine)), tgt: OTTO_P.clone().add(V(0.9, 1.0, -0.2)), fov: 46 }),
       act: (t, f) => {
-        const dig = t > W.grabs ? (t - W.grabs) * 0.8 : undefined;
-        f.world.yard({ hole: 0.05, dig, dirt: 0, t });
+        const up = smoothstep(W.grabs, W.grabs + 0.35, t); // stuck in the lawn; he takes the handle and pulls it out
+        f.world.yard({ hole: 0.001, dirt: 0, t, shovel: { pos: OTTO_P.clone().add(V(1.0, 0.36 + 0.16 * up, -0.2)), rz: 0.06 - 0.1 * up, ry: 0.63 } });
         f.put('otto', OTTO_P.clone().add(V(0.6, 0, 0)), { face: 'determined', arms: t > W.grabs ? 'lever' : 'down', armsFrom: 'down', armsK: smoothstep(W.grabs - 0.2, W.grabs + 0.2, t), look: 0.5, lean: 0.06 }, false);
       },
     },
@@ -330,10 +330,11 @@ function shots(): Shot[] {
       id: 'digging (short)',
       a: W.starts - 0.06, b: W.the0 - 0.06, look: DAY_L,
       hand: 1.0,
-      cam: (t) => ({ pos: HOLE.clone().add(V(1.6, 0.7, 2.0)), tgt: HOLE.clone().add(V(0.2, 0.4, 0)), fov: 46 }),
+      cam: (t) => ({ pos: HOLE.clone().add(V(0.5, 1.15, 4.4)), tgt: HOLE.clone().add(V(-0.4, 0.75, 0)), fov: 46 }),
       act: (t, f) => {
-        f.world.yard({ hole: 0.35 + 0.3 * remap(t, W.starts, W.the0), dig: t * 2.2, dirt: 1, t });
-        f.put('otto', OTTO_P.clone().add(V(0.6, 0, 0)), { face: 'determined', arms: 'lever', look: 0.5, lean: 0.1 * Math.sin(t * 14), shake: 2, emanata: 0.6 }, false);
+        const ph = 0.5 - 0.5 * Math.cos(t * 13); // his hand and the shovel go down and up together
+        f.world.yard({ hole: 0.35 + 0.3 * remap(t, W.starts, W.the0), dirt: 1, t, shovel: { pos: HOLE.clone().add(V(-0.24, 0.42 - 0.28 * ph, 0.12)), rz: 0.45, ry: 0.2 } });
+        f.put('otto', HOLE.clone().add(V(-1.0, 0, 0.2)), { face: 'determined', arms: 'lever', phase: ph, look: 0.5, lean: 0.05 * ph, emanata: 0.6 }, false);
       },
     },
     // ------------------------------------------------ the deepest hole ever dug: 12 km, and hotter than boiling water
@@ -349,7 +350,7 @@ function shots(): Shot[] {
       ]),
       act: (t, f) => {
         f.world.bore({ depth: smoothstep(W.deepest - 0.2, W.deep + 0.3, t), heat: smoothstep(W.hotter - 0.3, W.water + 0.4, t), t });
-        f.world.label({ text: '12 KM DEEP', pos: BORE.clone().add(V(-2.4, -7.0, 1.4)), k: LBL(t, W.twelve) * (1 - smoothstep(W.hotter - 0.2, W.hotter + 0.2, t)), size: 0.42, dim: 0.85 });
+        f.world.label({ text: '12 KM DEEP', pos: BORE.clone().add(V(2.0, -4.9, 1.4)), k: LBL(t, W.twelve) * (1 - smoothstep(W.hotter - 0.2, W.hotter + 0.2, t)), size: 0.42, dim: 0.85 });
         f.world.label2({ text: '180°C', pos: BORE.clone().add(V(3.3, -3.0, 1.8)), k: LBL(t, W.boiling), size: 0.3, dim: 0.85 });
       },
     },
@@ -366,7 +367,7 @@ function shots(): Shot[] {
       ]),
       act: (t, f) => {
         f.world.earth({ tunnel: smoothstep(W.ottos, W.km1 + 0.5, t), dot: 1.0, arrows: 0, core: smoothstep(W.core - 0.3, W.core + 0.6, t), t });
-        f.world.label({ text: '13,000 KM', pos: EARTH.clone().add(V(2.9, 0.6, 1.5)), k: LBL(t, W.thirteen) * (1 - smoothstep(W.right0 - 0.2, W.right0 + 0.2, t)), size: 0.5, dim: 0.9 });
+        f.world.label({ text: '13,000 KM', pos: EARTH.clone().add(V(0, ER + 1.5, 1.5)), k: LBL(t, W.thirteen) * (1 - smoothstep(W.right0 - 0.2, W.right0 + 0.2, t)), size: 0.5, dim: 0.9 });
         f.world.label2({ text: 'AS HOT AS THE SUN', pos: EARTH.clone().add(V(0, 1.9, 1.8)), k: LBL(t, W.hot), size: 0.25, dim: 0.9 });
       },
     },
@@ -389,7 +390,7 @@ function shots(): Shot[] {
       hand: 0.9,
       cam: (t) => ({ pos: HOLE.clone().add(V(-0.4, 1.4, 4.6)), tgt: HOLE.clone().add(V(-0.6, 0.9, 0)), fov: 48 }),
       act: (t, f) => {
-        f.world.yard({ hole: 1, dirt: 0, t });
+        f.world.yard({ hole: 1, dirt: 0, t, sign: HOLE.clone().add(V(0.2, 0, -1.7)) });
         const u = remap(t, W.jumps - 0.15, W.surely - 0.12);
         const y = 0.9 * Math.sin(Math.PI * Math.min(u * 1.3, 1)) - 2.6 * smoothstep(0.6, 1, u);
         f.put('otto', HOLE.clone().add(V(lerp(-1.3, 0, u), y, 0.05)), { face: 'determined', arms: 'up', look: 0.2 }, false);
@@ -400,7 +401,7 @@ function shots(): Shot[] {
       id: 'falling: the bottom?',
       a: W.surely - 0.12, b: W.there - 0.06, look: TUNNEL_L,
       hand: 0.8,
-      cam: (t) => ({ pos: TO.clone().add(V(0.6, -1.2, 1.7)), tgt: TO.clone().add(V(0, 0.9, 0)), fov: 60 }),
+      cam: (t) => ({ pos: TO.clone().add(V(0.4, 0.45, 2.05)), tgt: TO.clone().add(V(0, 0.15, 0)), fov: 68 }),
       act: (t, f) => {
         const d = t - W.surely;
         f.world.tunnel({ scroll: 4 * d + 3 * d * d, heat: 0, t });
@@ -422,7 +423,7 @@ function shots(): Shot[] {
       id: 'faster and faster',
       a: W.bottom1 + 0.36, b: W.after - 0.06, look: FAST_L,
       hand: 1.0,
-      cam: (t) => shake({ pos: TO.clone().add(V(0.2, 0.75, 2.0)), tgt: TO.clone().add(V(0, 0.85, 0)), fov: 62 }, t, W.he0, 0.03, 0.2, 18),
+      cam: (t) => shake({ pos: TO.clone().add(V(0.2, 0.75, 2.05)), tgt: TO.clone().add(V(0, 0.2, 0)), fov: 62 }, t, W.he0, 0.03, 0.2, 18),
       act: (t, f) => {
         const d = t - W.surely;
         f.world.tunnel({ scroll: 4 * d + 3 * d * d + 25 * Math.max(0, t - W.faster0) ** 2, heat: 0.15 * smoothstep(W.faster0, W.after, t), t });
@@ -446,11 +447,11 @@ function shots(): Shot[] {
       id: 'weightless (short)',
       a: W.floating - 0.06, b: W.weightless + 0.28, look: CORE_L,
       hand: 0.6,
-      cam: (t) => ({ pos: TO.clone().add(V(0.3, 1.0, 2.05)), tgt: TO.clone().add(V(0, 0.95, 0)), fov: 74 }),
+      cam: (t) => ({ pos: TO.clone().add(V(0.3, 1.0, 2.05)), tgt: TO.clone().add(V(0, 0.6, 0)), fov: 74 }),
       act: (t, f) => {
         f.world.tunnel({ scroll: 300 + 2 * t, heat: 1, t });
         tunnelOtto(f, t, { face: 'laugh', arms: 'up', phase: t, look: 0.2 }, 0.5 + 0.5 * (t - W.floating));
-        f.world.label({ text: 'WEIGHTLESS', pos: TO.clone().add(V(0.2, 1.75, 0.6)), k: LBL(t, W.weightless, 0.35, 0.4), size: 0.09, dim: 0.9 });
+        f.world.label({ text: 'WEIGHTLESS', pos: TO.clone().add(V(0.15, 1.5, 0.6)), k: LBL(t, W.weightless, 0.35, 0.4), size: 0.09, dim: 0.9 });
       },
     },
     // ------------------------------------------------ gravity pulls him back: slower and slower the whole way up
@@ -458,7 +459,7 @@ function shots(): Shot[] {
       id: 'slowing on the way up',
       a: W.weightless + 0.28, b: W.just0 - 0.06, look: RISE_L,
       hand: 0.7,
-      cam: (t) => ({ pos: TO.clone().add(move(t, W.now, W.just0, V(-0.5, 2.6, 1.4), V(-0.4, 2.3, 1.2), easeInOutSine)), tgt: TO.clone().add(V(0, 0.9, 0)), fov: 55 }),
+      cam: (t) => ({ pos: TO.clone().add(move(t, W.now, W.just0, V(-0.35, 1.25, 2.05), V(-0.25, 1.15, 1.95), easeInOutSine)), tgt: TO.clone().add(V(0, 0.15, 0)), fov: 66 }),
       act: (t, f) => {
         const d = remap(t, W.weightless + 0.28, W.just0);
         f.world.tunnel({ scroll: 300 - 30 * (d - d * d / 2), heat: 1 - smoothstep(0, 0.4, d), t });
@@ -476,7 +477,7 @@ function shots(): Shot[] {
         K(W.grab - 0.3, NHOLE.clone().add(V(0.9, 1.3, 4.8)), NHOLE.clone().add(V(0.6, 0.9, 0)), 60),
       ]),
       act: (t, f) => {
-        f.world.night(t);
+        f.world.night(t, NHOLE.clone().add(V(-0.9, 0, -1.8)));
         const rise = smoothstep(W.reaches - 0.4, W.stops, t);
         const y = lerp(-2.0, -1.05, Math.sin(rise * Math.PI / 2)) - 0.15 * smoothstep(W.if1, W.grab, t);
         f.put('otto', NHOLE.clone().add(V(0, y, 0.1)), { face: t < W.stops ? 'determined' : 'shock', arms: 'up', look: 0.6, emanata: t > W.stops ? 0.8 : 0 }, false, { blob: false });
@@ -489,9 +490,9 @@ function shots(): Shot[] {
       hand: 1.0,
       cam: (t) => ({ pos: NHOLE.clone().add(V(0.5, 1.1, 5.0)), tgt: NHOLE.clone().add(V(0.5, 0.6, 0)), fov: 60 }),
       act: (t, f) => {
-        f.world.night(t);
+        f.world.night(t, NHOLE.clone().add(V(-0.9, 0, -1.8)));
         f.put('otto', NHOLE.clone().add(V(0, -1.25 - 0.2 * remap(t, W.grab - 0.3, W.falls1), 0.1)), { face: 'shock', arms: 'up', look: 0.6, emanata: 0.8 }, false, { blob: false });
-        f.put('mabel', NHOLE.clone().add(V(1.05, 0, 0.5)), { face: 'determined', arms: 'raise', look: -0.8, lean: -0.18 }, true);
+        f.put('mabel', NHOLE.clone().add(V(1.2, 0, 0.55)), { face: 'determined', arms: 'raise', look: -0.8, lean: 0.2 }, true);
       },
     },
     // ------------------------------------------------ if she doesn't: back and forth forever
@@ -503,7 +504,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         const ph = (t - (W.falls1 - 0.27)) * 0.55;
         f.world.earth({ tunnel: 1, dot: -Math.cos(Math.PI * 2 * ph), arrows: 0.6, core: 0.4, t });
-        f.world.label({ text: 'FOREVER', pos: EARTH.clone().add(V(-3.0, 3.2, 1.5)), k: LBL(t, W.forever), size: 0.5, dim: 0.9 });
+        f.world.label({ text: 'FOREVER', pos: EARTH.clone().add(V(0, ER + 1.5, 1.5)), k: LBL(t, W.forever), size: 0.5, dim: 0.9 });
       },
     },
     // ------------------------------------------------ so: Mabel holds on; 38 minutes; don't forget to hold on
@@ -511,13 +512,13 @@ function shots(): Shot[] {
       id: 'ending: hold on',
       a: W.so1 - 0.06, b: W.end, look: NIGHT_L,
       hand: 0.6,
-      cam: (t) => ({ pos: NHOLE.clone().add(move(t, W.so1, W.end, V(1.0, 1.55, 6.2), V(0.8, 1.45, 5.4), easeInOutSine)), tgt: NHOLE.clone().add(V(0.25, 1.1, 0)), fov: 55 }),
+      cam: (t) => ({ pos: NHOLE.clone().add(move(t, W.so1, W.end, V(1.0, 1.55, 7.1), V(0.8, 1.45, 6.3), easeInOutSine)), tgt: NHOLE.clone().add(V(0.25, 1.1, 0.9)), fov: 52 }),
       act: (t, f) => {
         f.world.night(t);
         const hug = smoothstep(W.just1 - 0.2, W.just1 + 0.3, t);
-        f.put('otto', NHOLE.clone().add(V(-0.25 + 0.12 * hug, 0, 0.9)), { face: 'laugh', arms: hug > 0.5 ? 'raise' : 'wave', phase: t, look: 0.5 }, false);
-        f.put('mabel', NHOLE.clone().add(V(0.75, 0, 0.9)), { face: hug > 0.5 ? 'smug' : 'laugh', arms: hug > 0.5 ? 'cross' : 'point', look: -0.5 }, true);
-        f.world.label({ text: '38 MINUTES', pos: NHOLE.clone().add(V(0.2, 2.55, 0.6)), k: LBL(t, W.thirty2) * (1 - smoothstep(W.just1 - 0.3, W.just1, t)), size: 0.22, dim: 0.85 });
+        f.put('otto', NHOLE.clone().add(V(-0.3 + 0.12 * hug, 0, 1.85)), { face: 'laugh', arms: hug > 0.5 ? 'raise' : 'wave', phase: t, look: 0.5 }, false);
+        f.put('mabel', NHOLE.clone().add(V(0.75, 0, 1.85)), { face: hug > 0.5 ? 'smug' : 'laugh', arms: hug > 0.5 ? 'cross' : 'point', look: -0.5 }, true);
+        f.world.label({ text: '38 MINUTES', pos: NHOLE.clone().add(V(0.2, 2.45, 1.5)), k: LBL(t, W.thirty2) * (1 - smoothstep(W.just1 - 0.3, W.just1, t)), size: 0.22, dim: 1, glow: 0.9 });
       },
     },
   ];

@@ -4,7 +4,7 @@
  "music": "music.wav",
  "bed_under": 17.5,
  "fx_voice_lufs": -24.9,
- "voice_eq": "highpass=f=80,bass=g=1.5:f=150:w=0.7,highshelf=g=2:f=6000:w=0.7",
+ "voice_eq": "highpass=f=70",
  "lufs": -14,
  "ceiling_db": -2.0,
  "events": [

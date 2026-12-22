@@ -12,7 +12,7 @@ unattended: nobody answers questions during the run. Reply to the user in Korean
 | by 14:50 | today's film is on the `upload` branch (`video.mp4` + `post.json`) |
 | 15:00 | "daily upload (this session)" wakes the same session, which posts it to YouTube through Zapier, public (`UPLOAD.md`) |
 
-If it is 14:30 and v5 isn't done, stop the loop and publish the best finished version. A late film is better than none,
+If it is 14:30 and the viewer fix (3a) isn't done, stop the loop and publish the best finished version. A late film is better than none,
 but never publish a version that hasn't been rendered and checked in full.
 
 ## 0. Set up (about 1 minute)
@@ -42,16 +42,18 @@ PY=/opt/rv/bin/python
 
 ## 2. The voice (free, local)
 
-The voice is **Piper ryan-high** (a US man), the voice of the channel's first video (the brain film, uploaded as its
-v9; the user asked on 2026-12-19 for that voice on every new film). Not lessac: that was the woman's voice of the
-films from the ocean to the ant.
+The voice is **Kokoro am_michael** (Kokoro-82M, Apache 2.0, runs here for free). On 2026-12-22 the user said the Piper
+voice sounded too unnatural and asked for a natural one; Piper ryan and lessac are retired. If the user names another
+voice from the samples (am_fenrir, af_heart), use that one from then on.
 
 ```
 cd /home/user/daily-short/kit
-/opt/piper/bin/python -I scripts/local/piper_voice.py --film <name> --model /opt/piper/voice/en-us-ryan-high.onnx --length 1.04 --gap 0.12
+/opt/kokoro/bin/python -I scripts/local/kokoro_voice.py --film <name> --speed 1.18
 ```
-Aim for 200–211 words a minute while talking, longest gap under 0.25 s (adjust `--length` within 1.0–1.1; the brain
-film used 1.02, the ant script at 1.04 ran 214 a minute). Piper differs a little each take: make three and keep the best.
+It writes `public/<name>/voice.wav` and `words.json` (word times from the model's own durations). Whole passages are
+spoken at once and the pauses stay: don't squeeze commas or gaps, don't push the speed past 1.2 to reach a number, and
+keep `voice_eq` at a plain highpass. About 185-190 words a minute is right for it, so write about 195-205 words for
+62-67 s. Natural beats their 200-211 words a minute.
 
 ## 3. Build version 1
 
@@ -66,6 +68,23 @@ film used 1.02, the ant script at 1.04 ran 214 a minute). Piper differs a little
   `FILM=<name> ID=<Id> nohup bash scripts/local/render_snap.sh v1 0 3 > out/render_v1.log 2>&1 &`
   then wait with a background until-loop (no sleep chains), then
   `$PY -I scripts/mix.py --film <name> out/<name>/v1.mp4 out/<name>/v1_mix.mp4`.
+
+## 3a. After v5: watch it as a viewer (the user's rule, 2026-12-22, every film)
+
+v5 ends the number rounds. Then, before anything is published, watch the whole film as somebody who has never seen it:
+1. `ffmpeg -i v5_mix.mp4 -vf "fps=2,scale=300:-1,tile=8x4" view_%d.png` and look at every sheet, then look at each sign,
+   label and prop at full size. Read the words of the script along with the pictures.
+2. Ask of every shot: What am I looking at? Is any writing cut off, covered or crossed by something? Does an object go
+   through a face or a body? Does a thing look like something else? Does somebody do what the narrator says (a shovel
+   never digs by itself)? Is a face squashed, cut or under the caption? Do people stand on the ground?
+3. List what a viewer would find odd in `REVISIONS.md`, fix all of it, check stills, render (v6), and look again. Only
+   a film with nothing left on the list goes to the `upload` branch. Leave 75 minutes for this: be at v5 by 03:30 UTC,
+   with fewer number rounds if needed.
+
+What went wrong on the tunnel film, all visible and none in a number: "TO MABEL" wider than its board, the post poking
+through the writing, people standing in front of the sign, a shovel across Otto's face, a hole that looked like a tyre,
+heads flattened by a steep camera (keep the pitch under about 25 degrees when a character is in the shot), labels cut
+at the edge. For signs copy `signpost()` in `kit/src/films/tunnel/world.ts`: it fits the words to the board.
 
 ## 3b. Quality first (the user asked on 2026-12-20: "다음부터 퀄리티 더 좋게 해줘")
 
@@ -88,7 +107,7 @@ clipped labels and a character out of frame. Spend the time on what a viewer see
   frames, in this order: defects, then acting (poses that don't match the line, stiff characters), then empty or
   repetitive shots (add set dressing, motion, effects, a new angle), then clarity of the facts. Don't nudge a number
   that is already inside its range.
-- **Motion blur on the last version.** If v5's render can start by 13:30 KST (04:30 UTC), render it at `quality 1`
+- **Motion blur on the last version.** (The viewer check of 3a comes first; blur only if there is still time.) If v5's render can start by 13:30 KST (04:30 UTC), render it at `quality 1`
   (each shot's motion blur: about 2.2× slower, about 53 minutes): `FILM=<name> ID=<Id> nohup bash
   scripts/local/render_snap.sh v5 1 3 > ...`. Later than that, render v5 at quality 0. If a quality 1 v5 isn't done
   by 14:30, publish v4.
@@ -102,11 +121,11 @@ Each round, as the skill's `references/loop.md` says: measure ours
 `$PY -I $RV/fetch.py <video> <new work folder>`, `$PY -I $RV/measure.py <folder>`, `$PY -I scripts/detail.py <video> --step 2`),
 look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, render the next version.
 
-- **Stop at v5.** Never render a v6.
+- **Stop the number rounds at v5.** The only render after it is the viewer fix of section 3a (v6, or v7 if v6 still shows something).
 - One gap a round. A fix that doesn't move its number is undone.
 - Log every round in `films/NN-name/REVISIONS.md`, in Korean, with true times from `date -u` (write `@@END@@`, then
   `sed -i "s/@@END@@/$(date -u +%H:%M)/"`).
-- The yours pile (Otto and Mabel, the pastel palette, Fredoka, the calm coded music, the Piper ryan voice) never moves towards
+- The yours pile (Otto and Mabel, the pastel palette, Fredoka, the calm coded music, the Kokoro voice) never moves towards
   the reference channel.
 
 ## 5. Publish (by 14:50 KST)

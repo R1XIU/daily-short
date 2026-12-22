@@ -674,7 +674,7 @@ sound = {
     'music': 'music.wav',
     'bed_under': 17.5,  # the brain film's level (its round 18)
     'fx_voice_lufs': -24.9,  # the effects' gains are set against a voice at -24.9 LUFS; mix.py moves them with the voice
-    'voice_eq': 'highpass=f=80,bass=g=1.5:f=150:w=0.7,highshelf=g=2:f=6000:w=0.7',
+    'voice_eq': 'highpass=f=70',  # Kokoro is left as it speaks (the old lift was tuned to Piper)
     'lufs': -14,
     'ceiling_db': -2.0,
     'events': events,

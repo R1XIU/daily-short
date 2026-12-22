@@ -411,9 +411,9 @@ function strataTex() {
 // ---------------------------------------------------------------- the world
 export interface World {
   /** the yard: the dig (0 no hole .. 1 a hole), the shovel's swing phase (undefined: lying on the pile), dirt flying 0..1 */
-  yard: (o: { hole: number; dig?: number; dirt: number; t: number }) => void;
+  yard: (o: { hole: number; dig?: number; dirt: number; t: number; sign?: THREE.Vector3 | null; shovel?: { pos: THREE.Vector3; rz: number; ry?: number } }) => void;
   /** Mabel's side: the lamp's flicker, the palms */
-  night: (t: number) => void;
+  night: (t: number, signAt?: THREE.Vector3 | null) => void;
   /** the diagram: tunnel 0..1 drawn down from the top, dot -1..1 (Otto's height in radii, null off), arrows 0..1 of gravity,
    *  core 0..1 (the core glows hot), swing 0..1 (the dot's trail fades in) */
   earth: (o: { tunnel: number; dot: number | null; arrows: number; core: number; t: number }) => void;
@@ -422,9 +422,9 @@ export interface World {
   /** inside the tunnel: scroll (metres he has fallen; the walls slide up), heat 0..1 (orange near the core) */
   tunnel: (o: { scroll: number; heat: number; t: number }) => void;
   /** a tag in the air at pos (one of the LABELS) */
-  label: (o: { text: string; pos: THREE.Vector3; k: number; size?: number; dim?: number } | null) => void;
+  label: (o: { text: string; pos: THREE.Vector3; k: number; size?: number; dim?: number; glow?: number } | null) => void;
   /** a second tag (two at once) */
-  label2: (o: { text: string; pos: THREE.Vector3; k: number; size?: number; dim?: number } | null) => void;
+  label2: (o: { text: string; pos: THREE.Vector3; k: number; size?: number; dim?: number; glow?: number } | null) => void;
   dome: SpaceSky;
   face: (cam: THREE.Camera) => void;
   reset: (t: number) => void;
@@ -459,10 +459,46 @@ function holeAt(parent: THREE.Object3D, p: THREE.Vector3) {
   parent.add(g);
   const pit = mesh(new THREE.CircleGeometry(0.95, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#1a1220' }), g, 0, 0.02, 0, false);
   pit.receiveShadow = false;
-  const rim = mesh(new THREE.TorusGeometry(1.0, 0.16, 10, 40).rotateX(Math.PI / 2), flat('#8a6248', 0.95), g, 0, 0.04, 0);
+  const rim = mesh(new THREE.TorusGeometry(1.04, 0.13, 6, 26).rotateX(Math.PI / 2), flat('#e2b684', 0.95), g, 0, 0.0, 0);
+  // clods of dug earth round the edge, so it reads as a hole in the ground and not a tyre
+  const cr = rng(77);
+  for (let i = 0; i < 34; i++) {
+    const a = (i / 34) * Math.PI * 2 + cr() * 0.12, d = 1.06 + cr() * 0.24, k = 0.07 + cr() * 0.1;
+    const cl = mesh(new THREE.DodecahedronGeometry(k, 0), flat(['#e8bf90', '#d6a676', '#f0cda2'][i % 3], 0.95), rim, Math.cos(a) * d, k * 0.45, Math.sin(a) * d);
+    cl.rotation.set(cr() * 3, cr() * 3, 0);
+  }
   // a short dark shaft under the opening, so a low camera sees depth
   mesh(new THREE.CylinderGeometry(0.95, 0.95, 6, 32, 1, true), new THREE.MeshBasicMaterial({ color: '#2a1e28', side: THREE.BackSide }), g, 0, -3, 0, false);
   return { g, pit, rim };
+}
+
+/** a signpost: the post stands behind a thick board; the words shrink to fit the board; the arrow is drawn (down, into the hole) */
+function signpost(parent: THREE.Object3D, label: string, bg: string, glow: number) {
+  const g = new THREE.Group();
+  parent.add(g);
+  mesh(new THREE.BoxGeometry(0.12, 1.95, 0.08), flat('#c99a70', 0.85), g, 0, 0.97, -0.12);
+  mesh(new THREE.BoxGeometry(1.3, 0.62, 0.08), flat('#c99a70', 0.85), g, 0, 1.55, -0.045);
+  sign(1.36, 0.68, 768, (c, W, H) => {
+    roundRect(c, 10, 10, W - 20, H - 20, 40);
+    c.fillStyle = bg;
+    c.fill();
+    c.lineWidth = 16;
+    c.strokeStyle = PAL.ink;
+    c.stroke();
+    let px = H * 0.36;
+    c.font = `900 ${px}px Inter`;
+    px = Math.min(px, (px * W * 0.8) / c.measureText(label).width);
+    text(c, label, W / 2, H * 0.34, px, PAL.ink);
+    c.fillStyle = PAL.ink;
+    c.fillRect(W / 2 - 16, H * 0.55, 32, H * 0.17);
+    c.beginPath();
+    c.moveTo(W / 2 - 52, H * 0.69);
+    c.lineTo(W / 2 + 52, H * 0.69);
+    c.lineTo(W / 2, H * 0.88);
+    c.fill();
+  }, g, V(0, 1.55, 0.02), 0, glow);
+  g.scale.setScalar(0.84);
+  return g;
 }
 
 export function buildWorld(scene: THREE.Scene): World {
@@ -513,7 +549,7 @@ export function buildWorld(scene: THREE.Scene): World {
   root.add(yard);
   const dirtP: THREE.Vector3[] = [];
   const NDIRT = 26;
-  const dirt = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.05, 0), flat('#b8885e', 0.95), NDIRT);
+  const dirt = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.06, 0), flat('#efc596', 0.95), NDIRT);
   dirt.frustumCulled = false;
   const shovel = new THREE.Group();
   {
@@ -531,17 +567,6 @@ export function buildWorld(scene: THREE.Scene): World {
       mesh(new THREE.SphereGeometry(0.1, 8, 6), flat([PAL.rose, PAL.butter, PAL.lilac][i % 3], 0.6), yard, x, 0.3, z, false);
       mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.3, 4), flat('#7fb870', 0.8), yard, x, 0.15, z, false);
     }
-    // a signpost: TO MABEL, pointing down
-    mesh(new THREE.BoxGeometry(0.1, 1.6, 0.1), flat('#a8846a', 0.8), yard, HOLE.x - 2.6, 0.8, HOLE.z - 2.8);
-    sign(1.5, 0.62, 512, (c, W, H) => {
-      roundRect(c, 6, 6, W - 12, H - 12, 22);
-      c.fillStyle = PAL.butter;
-      c.fill();
-      c.lineWidth = 10;
-      c.strokeStyle = PAL.ink;
-      c.stroke();
-      text(c, 'TO MABEL ↓', W / 2, H * 0.54, H * 0.42, PAL.ink);
-    }, yard, V(HOLE.x - 2.6, 1.45, HOLE.z - 2.74), 0.25);
     // the sun
     const sunP = SUN_DIR.clone().multiplyScalar(220);
     mesh(new THREE.SphereGeometry(8, 24, 16), glowMat('#fff6c8', 1.6), yard, sunP.x, sunP.y, sunP.z, false).layers.set(1);
@@ -555,16 +580,17 @@ export function buildWorld(scene: THREE.Scene): World {
       yard.add(cg);
     }
     // the shovel: a handle and a blade (the shots move it)
-    mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.3, 8), flat('#c9a27c', 0.7), shovel, 0, 0.65, 0);
-    mesh(new THREE.BoxGeometry(0.28, 0.06, 0.06), flat('#c9a27c', 0.7), shovel, 0, 1.3, 0);
-    const blade = mesh(new THREE.BoxGeometry(0.32, 0.4, 0.03), flat('#a8b4c8', 0.35, 0.6), shovel, 0, -0.18, 0);
+    mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.92, 8), flat('#eac294', 0.7), shovel, 0, 0.46, 0);
+    mesh(new THREE.BoxGeometry(0.28, 0.06, 0.06), flat('#eac294', 0.7), shovel, 0, 0.92, 0);
+    const blade = mesh(new THREE.BoxGeometry(0.32, 0.4, 0.03), flat('#dfe8f4', 0.5, 0.0), shovel, 0, -0.18, 0);
     void blade;
     yard.add(shovel);
     yard.add(dirt);
     for (let i = 0; i < NDIRT; i++) dirtP.push(V((r() - 0.5) * 0.6, r(), (r() - 0.5) * 0.6));
   }
+  const ySign = signpost(yard, 'TO MABEL', PAL.butter, 0);
   const yHole = holeAt(yard, HOLE);
-  const pile = mesh(new THREE.SphereGeometry(1, 20, 12), flat('#9a6e52', 0.95), yard, HOLE.x + 1.9, 0, HOLE.z - 0.9);
+  const pile = mesh(new THREE.SphereGeometry(1, 20, 12), flat('#e2b684', 0.95), yard, HOLE.x + 1.9, 0, HOLE.z - 0.9);
   pile.scale.set(1.1, 0.55, 0.9);
 
   // ================================================================ NIGHT: Mabel's side
@@ -590,19 +616,10 @@ export function buildWorld(scene: THREE.Scene): World {
     const mp = MOON_DIR.clone().multiplyScalar(200).add(NIGHT);
     mesh(new THREE.SphereGeometry(9, 24, 16), glowMat('#fff4dc', 1.3), night, mp.x, mp.y, mp.z, false).layers.set(1);
     halo('#c8d8ff', 70, night, mp, 0.5);
-    for (let i = 0; i < 24; i++) halo('#fff0a0', 0.25, night, V(NIGHT.x - 8 + r() * 18, 0.5 + r() * 2, -6 + r() * 8), 1.2);
-    // a sign, the same as Otto's: FROM OTTO ↑
-    mesh(new THREE.BoxGeometry(0.1, 1.6, 0.1), flat('#a8846a', 0.8), night, NHOLE.x + 1.8, 0.8, NHOLE.z - 1.1);
-    sign(1.5, 0.62, 512, (c, W, H) => {
-      roundRect(c, 6, 6, W - 12, H - 12, 22);
-      c.fillStyle = PAL.mint;
-      c.fill();
-      c.lineWidth = 10;
-      c.strokeStyle = PAL.ink;
-      c.stroke();
-      text(c, 'OTTO ↓', W / 2, H * 0.54, H * 0.42, PAL.ink);
-    }, night, V(NHOLE.x + 1.8, 1.45, NHOLE.z - 1.04), -0.25, 0.25);
+    for (let i = 0; i < 24; i++) halo('#fff0a0', 0.1, night, V(NIGHT.x - 8 + r() * 18, 0.5 + r() * 2, -6 + r() * 8), 1.2);
   }
+
+  const nSign = signpost(night, 'TO OTTO', PAL.mint, 0.15);
 
   // ================================================================ EARTH: the diagram in space
   const earth = new THREE.Group();
@@ -732,7 +749,7 @@ export function buildWorld(scene: THREE.Scene): World {
     }
     dome.mesh.position.copy(cam.position);
   };
-  const setLabel = (map: Map<string, THREE.Mesh>, o: { text: string; pos: THREE.Vector3; k: number; size?: number; dim?: number } | null) => {
+  const setLabel = (map: Map<string, THREE.Mesh>, o: { text: string; pos: THREE.Vector3; k: number; size?: number; dim?: number; glow?: number } | null) => {
     for (const [L, s] of map) {
       const on = o && o.text === L ? clamp01(o.k) : 0;
       s.visible = on > 0.01;
@@ -741,7 +758,7 @@ export function buildWorld(scene: THREE.Scene): World {
         s.scale.setScalar((o.size ?? 1) * Math.max(0.01, easeOutBack(on)));
         const m = s.material as THREE.MeshStandardMaterial;
         m.color.setScalar(o.dim ?? 1);
-        m.emissiveIntensity = 0.3 * (o.dim ?? 1) ** 3;
+        m.emissiveIntensity = o.glow ?? 0.3 * (o.dim ?? 1) ** 3;
       }
     }
   };
@@ -752,7 +769,12 @@ export function buildWorld(scene: THREE.Scene): World {
       yHole.pit.scale.setScalar(Math.max(0.001, h));
       yHole.rim.scale.setScalar(Math.max(0.001, h));
       pile.scale.set(1.1 * (0.3 + 0.7 * h), 0.55 * (0.2 + 0.8 * h), 0.9 * (0.3 + 0.7 * h));
-      if (o.dig === undefined) {
+      ySign.visible = !!o.sign;
+      if (o.sign) ySign.position.copy(o.sign);
+      if (o.shovel) {
+        shovel.position.copy(o.shovel.pos);
+        shovel.rotation.set(0, o.shovel.ry ?? 0, o.shovel.rz, 'YXZ');
+      } else if (o.dig === undefined) {
         // lying against the pile
         shovel.position.set(HOLE.x + 1.2, 0.5, HOLE.z - 0.3);
         shovel.rotation.set(0, 0.4, -1.0);
@@ -772,7 +794,9 @@ export function buildWorld(scene: THREE.Scene): World {
       });
       dirt.instanceMatrix.needsUpdate = true;
     },
-    night: (t) => {
+    night: (t, signAt) => {
+      nSign.visible = !!signAt;
+      if (signAt) nSign.position.copy(signAt);
       (lampHalo.material as THREE.MeshBasicMaterial).opacity = 0.85 + 0.15 * Math.sin(t * 7);
     },
     earth: (o) => {
