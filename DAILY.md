@@ -15,6 +15,12 @@ unattended: nobody answers questions during the run. Reply to the user in Korean
 If it is 14:30 and the viewer fix (3a) isn't done, stop the loop and publish the best finished version. A late film is better than none,
 but never publish a version that hasn't been rendered and checked in full.
 
+## The queue comes first
+
+Films made ahead (`BATCH.md`) wait on branches `film-<folder>`, with their order and days in `QUEUE.md`. If
+`QUEUE.md` has a finished film for today, don't make a new one: put its `video.mp4` and `post.json` on the `upload`
+branch with today's KST date, check both, and stop. Make a new film only when nothing in the queue is ready.
+
 ## 0. Set up (about 1 minute)
 
 1. The repository is attached to this session with push access. If `/home/user/daily-short` is missing (a fresh
@@ -34,7 +40,7 @@ PY=/opt/rv/bin/python
 ## 1. Topic and script (no approval needed: the user asked Claude to choose)
 
 - Pick a new topic: a "What happens if / Can you ... ?" science question with a surprising true answer. Not one in
-  `films/` (brain tickle, deepest ocean, black hole, Jupiter, Earth stops spinning, ant size, lightning, quicksand). Prefer a different field from the last film.
+  `films/` (brain tickle, deepest ocean, black hole, Jupiter, Earth stops spinning, ant size, lightning, quicksand, water, tunnel through the Earth), nor one in `BATCH.md`. Prefer a different field from the last film.
 - Check the facts. Write `films/NN-name/PILES.md` with a short fact check, as `films/04-jupiter/PILES.md` does.
 - Write the narration to the beat map in `kit/STYLE.md`: a strange-claim hook in the first second, "See," for the
   background, Otto tries, a turn ("Surely..." / "Then..."), the answer, a one-line ending. About 210–221 words,
@@ -55,7 +61,7 @@ It speaks about 200 words a minute, so write about 205-215 words for 62-65 s.
 
 ## 3. Build version 1
 
-- Make `kit/src/films/<name>/` from the closest earlier film (`kit/src/films/quicksand/` is the newest: its `film.ts`
+- Make `kit/src/films/<name>/` from the closest earlier film (`kit/src/films/tunnel/` is the newest: its `film.ts`
   machinery, `looks.ts`, `world.ts` helpers with labels that take `dim`, the cast). Add it to `kit/src/films/index.ts`.
 - Times always from the words (`W`, `at(word, n)`), never raw seconds.
 - Sound: copy `kit/scripts/local/make_sound_template.py` to `make_sound_<name>.py`, set its film, anchor words and
