@@ -372,7 +372,7 @@ function shots(): Shot[] {
         const air = u < 0.72 ? Math.sin((Math.PI * u) / 0.72) : 0;
         const land = u >= 0.72 ? Math.sin((Math.PI * (u - 0.72)) / 0.28) : 0;
         f.world.treadmill(-3.2 * Math.max(0, t - W.when + 0.2), land);
-        f.put('otto', from(LAB, 0.35, 0.26 + 0.42 * air * on, 0.1), { face: t < W.every ? 'determined' : 'worried', arms: air > 0.3 ? 'flail' : 'shrug', phase: t * 0.6, walk: on > 0.1 ? ((t - W.hits) / T) * 0.5 : undefined, squash: 1 - 0.16 * land * on, look: 0.1, emanata: t > W.hits ? 0.6 * land : 0 }, false);
+        f.put('otto', from(LAB, 0.35, 0.26 + 0.42 * air * on, 0.1), { face: t < W.every ? 'determined' : 'worried', arms: air > 0.3 ? 'flail' : 'shrug', phase: t * 0.6, walk: on > 0.1 ? ((t - W.hits) / T) * 0.5 : undefined, squash: 1 - 0.16 * land * on, look: 0.1, emanata: t > W.hits ? 0.6 * land : 0 }, false, { blob: air * on < 0.12 });
         f.put('mabel', from(LAB, -1.25, 0, 0.9), { face: t < W.when ? 'determined' : 'neutral', arms: 'raise', armsFrom: 'hips', armsK: smoothstep(W.problem - 0.2, W.problem + 0.15, t), look: 0.5, talk: t < W.when ? talk(t) : undefined }, true);
         f.world.label({ text: 'BOTH FEET UP', pos: from(LAB, 0.35, 2.95, 0.4), k: LBL(t, W.leave) * (1 - smoothstep(W.landing, W.landing + 0.25, t)), size: 0.24, dim: 0.95 });
         f.world.label2({ text: '2X YOUR WEIGHT', pos: from(LAB, 0.32, 2.85, 0.4), k: LBL(t, W.twice), size: 0.165, dim: 0.95 });
@@ -486,7 +486,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ so Otto zigzags
     {
       id: 'zigzag (short)',
-      a: W.otto2 - L, b: W.and4 - L, look: FOREST_L, hand: 1.1,
+      a: W.otto2 - L, b: W.and4 - L, look: { ...FOREST_L, shadow: [2000, -42, 20, 0] }, hand: 1.1,
       cam: (t) => { const z = -40 + 5.8 * (t - W.otto2); return { pos: from(FOREST, 0.2, 1.05, z + 5.6), tgt: from(FOREST, 0.05, 2.35, z - 2), fov: 60 }; },
       act: (t, f) => {
         const u = t - W.otto2, z = -40 + 5.8 * u, r = running(t, 3.6);
@@ -562,7 +562,7 @@ function shots(): Shot[] {
         const m = REXV * (t - W.and5);
         f.world.rex({ pos: from(ROAD, 1.6, 0, -27 + m), ry: FRONT, t, gait: 'walk', dist: m, band: true, neck: -0.05, brow: t > tp ? -1 : 0.4, jaw: 0.05, pump: 1.4, look: [t > tp - 0.4 ? 0.7 : 0, -0.2] });
         f.world.speed('??', t > tp - 0.35 ? 0.5 + 0.5 * Math.sin(t * 30) : 0);
-        f.world.dust(Array.from({ length: 14 }, (_, i) => ({ p: from(ROAD, -0.35, 0, 1.0 + 11.5 * (0.12 * (i - 9))), t0: tp + 0.12 * (i - 9), k: 1.3 })), t);
+        f.world.dust(Array.from({ length: 14 }, (_, i) => ({ p: from(ROAD, -0.35, 0, 1.0 + 11.5 * (0.12 * (i - 9))), t0: tp + 0.12 * (i - 9), k: i < 10 ? 1.1 : 0.5 })), t);
       },
     },
     // ------------------------------------------------ so: you might beat the mother

@@ -114,7 +114,7 @@ export const XRAY_L: Look = {
 };
 /** The film-wide trim (the Earth film's v5, measured against the references); each look sets its own exposure on top. */
 // This film's own trim: gentler than the tunnel's (its gamma turned the lilac hide navy), so the pastels stay pastel.
-export const TRIM: Partial<Grade> = { exposure: 1.4, gamma: 2.9, lift: 0.01, contrast: 1.4, sat: 0.7, gain: 0.725 };
+export const TRIM: Partial<Grade> = { exposure: 1.32, gamma: 2.9, lift: 0.035, contrast: 1.4, sat: 0.7, gain: 0.725 };
 
 /** The image-based light, one map per kind (soft fill and gloss). */
 export function skyLight(renderer: THREE.WebGLRenderer): Record<EnvKind, THREE.Texture> {
