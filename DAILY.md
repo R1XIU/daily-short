@@ -43,7 +43,7 @@ PY=/opt/rv/bin/python
 ## 2. The voice (free, local)
 
 The voice is **Kokoro am_liam** (Kokoro-82M, Apache 2.0, runs here for free). The user picked it on 2026-12-22 from
-twelve samples, for every film from that day on. Don't change the voice unless the user asks.
+thirteen samples, for every film from that day on. Don't change the voice unless the user asks.
 
 ```
 cd /home/user/daily-short/kit

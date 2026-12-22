@@ -2,7 +2,7 @@
 
 The user asked for it on 2026-12-22: Piper's take sounded unnatural. What made it so was also how it was cut: every
 sentence spoken alone, commas squeezed to 0.16 s, 0.12 s between sentences. Here whole passages are spoken in one
-breath. The user picked am_liam from twelve samples the same day; the defaults are that sample's settings.
+breath. The user picked am_liam from thirteen samples the same day; the defaults are that sample's settings.
 
 /opt/kokoro/bin/python -I scripts/local/kokoro_voice.py --film <name> [--voice am_liam] [--speed 0.95] [--out dir]
 Writes public/<film>/voice.wav and src/films/<film>/words.json (each word's time from the model's own phoneme
