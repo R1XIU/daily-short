@@ -508,6 +508,7 @@ function ship(parent: THREE.Object3D): Ship {
       Z.crossVectors(X, Y).normalize();
       g.quaternion.setFromRotationMatrix(M.makeBasis(X, Y, Z));
       g.scale.setScalar(o.scale ?? 1);
+      glass.visible = !!o.dir; // standing on its pad, seen from the hatch side, the bubble showed as a stray disc
       hinge.rotation.y = -1.95 * clamp01(o.door ?? 0);
       tip.position.y = 1.5 * (o.nose ?? 0);
       const f = clamp01(o.flame ?? 0);

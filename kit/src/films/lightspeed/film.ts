@@ -116,14 +116,14 @@ function at(w: string, n = 0) {
 export const W = {
   the0: at('the'), could0: at('could'), late: at('late'), dinner0: at('dinner'),
   see: at('See'), outrun: at('outrun'), light1: at('light', 1), it: at('It'), seven: at('seven'), second0: at('second'),
-  otto: at('Otto'), visit: at('visit'), star: at('star'), vega0: at('Vega'), twentyfive: at('twenty-five'),
+  otto: at('Otto'), visit: at('visit'), star: at('star'), vega0: at('Vega'), twentyfive: at('twenty-five'), away: at('away'),
   so0: at('So'), builds: at('builds'), almost1: at('almost', 1),
   mabel0: at('Mabel'), puts: at('puts'), oven: at('oven'), and0: at('and'), waves0: at('waves'),
   hits: at('hits'), button: at('button'), and1: at('and', 1), squeeze: at('squeeze'), together: at('together'), turn: at('turn'), blue: at('blue'),
   surely: at('Surely'), strange: at('strange'), not: at('Not'), clock: at('clock'), his0: at('His'), his1: at('his'), steams: at('steams'), heart: at('heart'), beats: at('beats'),
   but: at('But'), road: at('road'), shrinks: at('shrinks'), tenth: at('tenth'), length: at('length'),
   so1: at('So', 1), two: at('two'), waves1: at('waves', 1), turns: at('turns'), flies: at('flies'), five: at('Five'), back0: at('back'),
-  then: at('Then'), opens: at('opens'), on: at('On'), fifty1: at('fifty', 1), gone: at('gone'),
+  then: at('Then'), opens: at('opens'), on: at('On'), fifty1: at('fifty', 1), gone: at('gone'), by: at('by'), tree: at('tree'), and6: WORDS.filter((x) => x.w === 'and' && x.s < at('burnt')).pop()!.s, is4: WORDS.filter((x) => x.w === 'is' && x.s < at('burnt')).pop()!.s,
   mabels: at("Mabel's"), gray: at('gray'), little: at('little'), giant: at('giant'), dinner2: at('dinner', 2), burnt: at('burnt'),
   and7: at('And'), real: at('real'), seventyone: at('seventy-one'), flew1: at('flew', 1), around1: at('around', 1), airliners: at('airliners'), they: at('they'), billionths: at('billionths'), from: at('from'), home2: at('home', 2),
   so2: at('So', 2), travel: at('travel'), you1: at('You'), future: at('future'), no: at('no'), back2: at('back', 2),
@@ -173,7 +173,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ the hook: Otto tears past the stars
     {
       id: 'hook: the rocket',
-      a: 0, b: W.the0 - 0.06, look: SPACE_L, hand: 1.2,
+      a: 0, b: W.the0 - 0.18, look: SPACE_L, hand: 1.2,
       cam: (t) => ({ pos: S0(...(move(t, 0, 1.1, V(1.9, 1.5, 6.6), V(1.3, 1.35, 4.6), easeOutCubic).toArray() as [number, number, number])), tgt: S0(-0.05, 0.75, 0), fov: 50 }),
       act: (t, f) => {
         const d = V(0.42, 0.1, 0.9);
@@ -184,7 +184,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ home, fifty years late for dinner
     {
       id: 'late for dinner',
-      a: W.the0 - 0.06, b: W.see - 0.06, look: LATER_L, hand: 0.7,
+      a: W.the0 - 0.18, b: W.see - 0.06, look: LATER_L, hand: 0.7,
       cam: (t) => ({ pos: L8(TBL.x + lerp(0.5, 0.1, easeInOutSine(remap(t, 1, W.see))), 1.75, TBL.z + lerp(5.3, 4.5, easeInOutSine(remap(t, 1, W.see)))), tgt: L8(TBL.x, 1.32, TBL.z - 0.4), fov: 50 }),
       act: (t, f) => {
         smoke(f, LATER, t, true);
@@ -243,31 +243,31 @@ function shots(): Shot[] {
           if (t > W.so0) f.world.puffs({ pos: N(4.35, 1.35, -1.7), t: u, rise: 0.25, size: 0.055, color: '#ffd27a', alpha: 1 - u, n: 8, spread: 0.1, out: 0.45, rate: 1 });
         }
         f.label({ text: 'VEGA', k: LBL(t, W.vega0) * (1 - LBL(t, W.twentyfive, 0.1, 0.05)), ny: 0.72, w: 0.4 });
-        f.label({ text: '25 LIGHT-YEARS', k: LBL(t, W.twentyfive) * (1 - smoothstep(W.so0 - 0.15, W.so0 + 0.05, t)), ny: 0.72, w: 0.74 }, 1);
+        f.label({ text: '25 LIGHT-YEARS', k: LBL(t, W.twentyfive) * (1 - smoothstep(W.away - 0.1, W.away + 0.08, t)), ny: 0.72, w: 0.74 }, 1);
         f.label({ text: '99.5% OF LIGHT SPEED', k: LBL(t, W.almost1), ny: 0.84, w: 0.84 }, 2);
       },
     },
     // ------------------------------------------------ dinner goes into the oven
     {
       id: 'dinner in the oven',
-      a: W.mabel0 - 0.06, b: W.and0 - 0.04, look: NOW_L, hand: 0.6,
+      a: W.mabel0 - 0.06, b: W.waves0 + 0.04, look: NOW_L, hand: 0.6,
       cam: (t) => ({ pos: N(-2.0, 1.55, lerp(1.5, 0.9, easeInOutSine(remap(t, W.mabel0, W.and0)))), tgt: N(-2.62, 1.05, -3.2), fov: 48 }),
       act: (t, f) => {
         const u = smoothstep(W.puts - 0.25, W.oven - 0.25, t);
         const p = V(1.12, 0.86, 0.3).lerp(V(OVEN.x, 0.6, OVEN.z + 0.05), u);
         p.y += 0.1 * Math.sin(Math.PI * u);
-        f.world.now({ t, door: 1 - smoothstep(W.oven - 0.15, W.oven + 0.2, t), roast: p });
+        f.world.now({ t, door: 1 - easeInOutSine(remap(t, W.oven - 0.2, W.oven + 0.4)), roast: p });
         f.put('mabel', N(-3.05, 0.15, -2.62), { face: u < 1 ? 'smirk' : 'laugh', arms: 'lever', phase: 0.35 * u + 0.35 * smoothstep(W.oven - 0.2, W.oven, t), look: 0.9, turn: 0.4, lean: 0.1 * u }, false);
       },
     },
     // ------------------------------------------------ she waves; the rocket goes up behind her
     {
       id: 'waves goodbye',
-      a: W.and0 - 0.04, b: W.hits - 0.18, look: NOW_L, hand: 0.9,
+      a: W.waves0 + 0.04, b: W.hits - 0.25, look: NOW_L, hand: 0.9,
       cam: (t) => ({ pos: N(2.9, 1.1, 5.6), tgt: N(3.95, lerp(1.9, 2.5, easeInOutSine(remap(t, W.and0, W.hits))), -1.5), fov: 54 }),
       act: (t, f) => {
         f.world.now({ t });
-        const u = remap(t, W.waves0 - 0.1, W.hits - 0.1);
+        const u = remap(t, W.waves0 - 0.12, W.hits - 0.15);
         f.world.ship.set({ pos: PAD.clone().add(V(0.02 * Math.sin(t * 60), PADY + 5.5 * u * u, 0)), flame: smoothstep(0, 0.12, u), t });
         f.world.puffs2({ pos: N(PAD.x, 0.35, PAD.z), t, rise: 0.7, size: 0.8, color: '#fff0e4', alpha: 0.85 * smoothstep(0, 0.15, u), n: 26, spread: 0.3, out: 2.6, rate: 0.9 });
         f.put('mabel', N(2.6, 0, 0.7), { face: 'laugh', arms: 'wave', phase: t * 0.7, look: 0.3, turn: 0.15 }, false);
@@ -276,7 +276,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ the button
     {
       id: 'the button (short)',
-      a: W.hits - 0.18, b: W.and1 - 0.06, look: COCK_L, hand: 0.8,
+      a: W.hits - 0.25, b: W.and1 - 0.06, look: COCK_L, hand: 0.8,
       cam: (t) => ({ pos: CP(0.42, 1.55, lerp(2.85, 2.5, easeOutCubic(remap(t, W.hits - 0.18, W.button)))), tgt: CP(0.2, 1.12, 0.1), fov: 48 }),
       act: (t, f) => {
         const p = smoothstep(W.hits - 0.1, W.button + 0.02, t);
@@ -299,7 +299,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ does time feel strange in there? not at all
     {
       id: 'does it feel strange',
-      a: W.surely - 0.06, b: W.his0 - 0.06, look: COCK_L, hand: 0.6,
+      a: W.surely - 0.06, b: W.his0 - 0.04, look: COCK_L, hand: 0.6,
       cam: (t) => ({ pos: CP(lerp(0.45, 0.12, easeInOutSine(remap(t, W.surely, W.his0))), 1.95, lerp(4.0, 3.5, easeInOutSine(remap(t, W.surely, W.his0)))), tgt: CP(0.02, 1.72, 0), fov: 54 }),
       act: (t, f) => {
         f.world.cockpit({ press: 1, clock: 3 * 3600 + tock(t), t });
@@ -310,26 +310,23 @@ function shots(): Shot[] {
     },
     {
       id: 'the clock (short)',
-      a: W.his0 - 0.06, b: W.his1 - 0.06, look: COCK_L, hand: 0.5,
+      a: W.his0 - 0.04, b: W.his1 - 0.04, look: COCK_L, hand: 0.5,
       cam: (t) => ({ pos: CP(-0.62, 2.02, lerp(0.28, 0.08, remap(t, W.his0, W.his1))), tgt: CP(-0.78, 1.86, -1.08), fov: 40 }),
       act: (t, f) => f.world.cockpit({ press: 1, clock: 3 * 3600 + tock(t * 1.0 + 0.35), t }),
     },
     {
-      id: 'the tea (short)',
-      a: W.his1 - 0.06, b: W.heart - 0.16, look: COCK_L, hand: 0.5,
-      cam: (t) => ({ pos: CP(-0.72, 1.3, lerp(1.35, 1.2, remap(t, W.his1, W.heart))), tgt: CP(-0.99, 1.02, 0.1), fov: 40 }),
-      act: (t, f) => {
-        f.world.cockpit({ press: 1, clock: 3 * 3600 + tock(t), t });
-        f.world.puffs({ pos: CP(-1.0, 1.1, 0.1), t, rise: 0.34, size: 0.034, color: '#ffffff', alpha: 0.75, n: 9, spread: 0.035, rate: 0.7 });
-      },
-    },
-    {
-      id: 'his heart',
-      a: W.heart - 0.16, b: W.but - 0.06, look: COCK_L, hand: 0.6,
-      cam: (t) => ({ pos: CP(0.1, 1.3, lerp(2.9, 2.6, easeInOutSine(remap(t, W.heart, W.but)))), tgt: CP(0.02, 1.12, 0), fov: 48 }),
+      id: 'the tea, then his heart',
+      a: W.his1 - 0.04, b: W.but - 0.06, look: COCK_L, hand: 0.6,
+      cam: keyPath([
+        K(W.his1 - 0.04, CP(-0.72, 1.3, 1.35), CP(-0.99, 1.02, 0.1), 42),
+        K(W.steams + 0.18, CP(-0.7, 1.28, 1.35), CP(-0.95, 1.03, 0.1), 42),
+        K(W.heart + 0.05, CP(0.1, 1.3, 2.85), CP(0.02, 1.12, 0), 48),
+        K(W.but - 0.06, CP(0.1, 1.3, 2.6), CP(0.02, 1.12, 0), 48),
+      ]),
       act: (t, f) => {
         f.world.cockpit({ press: 1, clock: 3 * 3600 + tock(t), t });
         f.world.streaks({ pos: CP(0, 3, -16), dir: V(-1, 0, 0), k: 0.6, speed: 30, t });
+        f.world.puffs({ pos: CP(-1.0, 1.1, 0.1), t, rise: 0.34, size: 0.034, color: '#ffffff', alpha: 0.75, n: 9, spread: 0.035, rate: 0.7 });
         const ph = ((t - W.heart) / 0.75 + 4) % 1; // about 80 beats a minute: normal
         const beat = Math.exp(-ph * 7) + 0.6 * Math.exp(-(((ph + 0.75) % 1) * 9));
         f.world.heart({ pos: CP(0.02, 0.96, 0.3), k: 0.3 * easeOutCubic(remap(t, W.heart - 0.16, W.heart + 0.15)), beat });
@@ -372,7 +369,7 @@ function shots(): Shot[] {
     },
     {
       id: 'waves at the star (short)',
-      a: W.waves1 - 0.2, b: W.turns - 0.1, look: COCK_L, hand: 0.6,
+      a: W.waves1 - 0.2, b: W.turns - 0.12, look: COCK_L, hand: 0.6,
       cam: (t) => ({ pos: CP(-0.25, 1.9, 3.7), tgt: CP(0.05, 1.75, 0), fov: 54 }),
       act: (t, f) => {
         f.world.cockpit({ press: 1, clock: 9 * 3600 + tock(t), t });
@@ -383,7 +380,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ round the star and home
     {
       id: 'round Vega and home',
-      a: W.turns - 0.1, b: W.then - 0.06, look: SPACE_L, hand: 0.5,
+      a: W.turns - 0.12, b: W.then - 0.06, look: SPACE_L, hand: 0.5,
       cam: (t) => ({ pos: S0(lerp(0.8, -0.2, easeInOutSine(remap(t, W.turns, W.then))), 1.2, 9.5), tgt: S0(-0.1, 1.5, -4), fov: 52 }),
       act: (t, f) => {
         f.world.vega({ pos: S0(0.6, 4.4, -12), r: 1.8, t, tilt: 1.2 });
@@ -396,45 +393,31 @@ function shots(): Shot[] {
     },
     // ------------------------------------------------ he opens the door: fifty years have gone by
     {
-      id: 'opens the door',
-      a: W.then - 0.06, b: W.mabels - 0.06, look: LATER_L, hand: 0.6,
+      id: 'opens the door; fifty years; gray hair, a giant tree, a burnt dinner',
+      a: W.then - 0.06, b: W.and7 - 0.06, look: LATER_L, hand: 0.6,
       cam: keyPath([
         K(W.then - 0.06, L8(4.9, 2.2, 1.6), L8(5.35, 2.0, -3), 50),
         K(W.on - 0.1, L8(4.7, 2.3, 2.3), L8(5.2, 2.1, -3), 50),
-        K(W.gone, L8(3.2, 3.6, 14.0), L8(2.2, 5.2, -5), 57),
-        K(W.mabels - 0.06, L8(3.0, 3.7, 14.6), L8(2.2, 5.4, -5), 57),
+        K(W.fifty1 + 0.35, L8(3.0, 3.6, 13.6), L8(2.0, 5.0, -5), 57),
+        K(W.by, L8(2.6, 3.5, 13.2), L8(1.8, 4.6, -5), 57),
+        K(W.mabels + 0.12, L8(-0.95, 1.35, 3.3), L8(-0.98, 1.05, 0.4), 48),
+        K(W.gray + 0.25, L8(-1.05, 1.28, 2.75), L8(-0.96, 1.04, 0.4), 46),
+        K(W.tree, L8(-1.9, 1.3, 11.6), L8(-0.8, 5.6, -5.2), 62),
+        K(W.and6 - 0.1, L8(-2.0, 1.3, 12.0), L8(-0.9, 5.8, -5.2), 62),
+        K(W.is4 + 0.35, L8(TBL.x + 0.5, 1.75, TBL.z + 3.0), L8(TBL.x, 1.12, TBL.z), 49),
+        K(W.and7 - 0.06, L8(TBL.x + 0.45, 1.75, TBL.z + 2.3), L8(TBL.x, 1.12, TBL.z), 48),
       ]),
       act: (t, f) => {
         const d = easeOutCubic(remap(t, W.opens - 0.1, W.opens + 0.45));
         f.world.ship.set({ pos: LATER.clone().add(PAD).add(V(0, PADY, 0)), door: d, old: 0.4, t });
         const out = easeOutCubic(remap(t, W.opens + 0.12, W.opens + 0.6));
-        if (out > 0.01) f.put('otto', L8(PAD.x + 0.02, 1.12, PAD.z + 1.0 + 0.35 * out), { face: t < W.on ? 'laugh' : 'shock', arms: t < W.on ? 'up' : 'flail', armsFrom: t < W.on ? 'down' : 'up', armsK: t < W.on ? remap(t, W.opens + 0.3, W.opens + 0.6) : remap(t, W.on, W.on + 0.3), phase: 0.1 * Math.sin(t * 2), look: t < W.on ? 0 : -0.8, emanata: t < W.on ? 0.5 : 1 }, false, { sx: 0.6 + 0.4 * out });
-        f.label({ text: '50 YEARS LATER', k: LBL(t, W.fifty1), ny: 0.8, w: 0.76 });
-      },
-    },
-    // ------------------------------------------------ Mabel's hair, the tree, and dinner
-    {
-      id: 'gray hair, a giant tree',
-      a: W.mabels - 0.06, b: W.dinner2 - 0.1, look: LATER_L, hand: 0.6,
-      cam: keyPath([
-        K(W.mabels - 0.06, L8(-1.1, 1.3, 2.9), L8(-0.98, 1.02, 0.4), 46),
-        K(W.gray + 0.2, L8(-1.05, 1.28, 2.7), L8(-0.96, 1.04, 0.4), 46),
-        K(W.giant - 0.15, L8(-0.7, 1.3, 11.6), L8(0.6, 5.7, -5.2), 62),
-        K(W.dinner2 - 0.1, L8(-0.6, 1.3, 12.4), L8(0.6, 6.0, -5.2), 62),
-      ]),
-      act: (t, f) => {
-        const up = smoothstep(W.little - 0.2, W.little + 0.2, t);
-        f.put('old', L8(-1.0, 0, 0.4), { face: t < W.gray ? 'neutral' : 'smirk', arms: t < W.little - 0.2 ? 'raise' : 'point', armsFrom: t < W.little - 0.2 ? 'hips' : 'raise', armsK: t < W.little - 0.2 ? smoothstep(W.mabels + 0.1, W.gray, t) : up, look: 0.3, tilt: 0.08 * Math.sin(t * 3) }, false);
-        parked(f, t);
-      },
-    },
-    {
-      id: 'a burnt dinner',
-      a: W.dinner2 - 0.1, b: W.and7 - 0.06, look: LATER_L, hand: 0.6,
-      cam: (t) => ({ pos: L8(TBL.x + 0.45, 1.75, TBL.z + lerp(3.0, 2.3, easeInOutSine(remap(t, W.dinner2, W.and7)))), tgt: L8(TBL.x, 1.12, TBL.z), fov: 48 }),
-      act: (t, f) => {
         smoke(f, LATER, t, true);
-        f.put('otto', L8(TBL.x - 0.62, 0.15, TBL.z - 0.95), { face: 'worried', arms: 'down', look: 0.6, turn: 0.35, emanata: 0.6 }, false);
+        // he stands at his hatch until the camera is on Mabel, and at the table by the time it gets there
+        if (t > W.gray) f.put('otto', L8(TBL.x - 0.62, 0.15, TBL.z - 0.95), { face: 'worried', arms: 'down', look: 0.6, turn: 0.35, emanata: 0.6 }, false);
+        else if (out > 0.01) f.put('otto', L8(PAD.x + 0.02, 1.12, PAD.z + 1.0 + 0.35 * out), { face: t < W.on ? 'laugh' : 'shock', arms: t < W.on ? 'up' : 'flail', armsFrom: t < W.on ? 'down' : 'up', armsK: t < W.on ? remap(t, W.opens + 0.3, W.opens + 0.6) : remap(t, W.on, W.on + 0.3), phase: 0.1 * Math.sin(t * 2), look: t < W.on ? 0 : -0.8, emanata: t < W.on ? 0.5 : 1 }, false, { sx: 0.6 + 0.4 * out });
+        const up = smoothstep(W.little - 0.2, W.little + 0.2, t);
+        if (t > W.on) f.put('old', L8(-1.0, 0, 0.4), { face: t < W.gray ? 'neutral' : 'smirk', arms: t < W.little - 0.2 ? 'raise' : 'point', armsFrom: t < W.little - 0.2 ? 'hips' : 'raise', armsK: t < W.little - 0.2 ? smoothstep(W.mabels + 0.1, W.gray, t) : up, look: 0.3, tilt: 0.08 * Math.sin(t * 3) }, false);
+        f.label({ text: '50 YEARS LATER', k: LBL(t, W.fifty1) * (1 - smoothstep(W.by + 0.05, W.by + 0.3, t)), ny: 0.8, w: 0.76 });
       },
     },
     // ------------------------------------------------ this is real: 1971, an atomic clock in an airliner's seat
@@ -465,7 +448,7 @@ function shots(): Shot[] {
     {
       id: 'two clocks',
       a: W.they - 0.06, b: W.so2 - 0.06, look: LAB_L, hand: 0.5,
-      cam: (t) => ({ pos: LB(lerp(0.5, -0.2, easeInOutSine(remap(t, W.they, W.so2))), 2.2, lerp(5.6, 4.9, easeInOutSine(remap(t, W.they, W.so2)))), tgt: LB(0, 1.95, -0.4), fov: 48 }),
+      cam: (t) => ({ pos: LB(lerp(0.5, -0.2, easeInOutSine(remap(t, W.they, W.so2))), 2.2, lerp(5.9, 5.4, easeInOutSine(remap(t, W.they, W.so2)))), tgt: LB(0, 1.95, -0.4), fov: 48 }),
       act: (t, f) => {
         f.world.lab({ t: tock(t), k: smoothstep(W.billionths - 0.4, W.billionths + 0.5, t) });
         f.put('sci', LB(0, 1.12, -1.15), { face: t < W.billionths ? 'neutral' : 'shock', arms: t < W.billionths ? 'down' : 'up', armsFrom: 'down', armsK: smoothstep(W.billionths - 0.1, W.billionths + 0.25, t), look: Math.sin(t * 4), emanata: t > W.billionths ? 0.8 : 0 }, false, { blob: false });
@@ -596,7 +579,7 @@ export class Film {
     this.cast = {
       otto: new Actor({ body: '#9fd8c4', shirt: '#fbf3e4', hat: 'none', hatColor: '#000000', hair: '#8a6248', mustache: true, glasses: true, waistcoat: true, height: OTTO_H, belly: 0.05, seed: 11 }),
       mabel: new Actor({ body: '#ef7a6a', shirt: '#ffffff', hat: 'none', hatColor: '#000000', hair: '#b8552e', hairStyle: 'bob', apron: '#f5dc8a', blush: true, height: MABEL_H, seed: 22 }),
-      old: new Actor({ body: '#ef7a6a', shirt: '#ffffff', hat: 'none', hatColor: '#000000', hair: '#a7a2b6', hairStyle: 'bob', apron: '#f5dc8a', blush: true, glasses: true, height: MABEL_H * 0.96, seed: 22 }),
+      old: new Actor({ body: '#ef7a6a', shirt: '#ffffff', hat: 'none', hatColor: '#000000', hair: '#c9c6c4', hairStyle: 'bob', apron: '#f5dc8a', blush: true, glasses: true, height: MABEL_H * 0.96, seed: 22 }),
       sci: new Actor({ body: '#dfe6f4', shirt: '#8fb4d8', hat: 'none', hatColor: '#000000', hair: '#5a4a56', hairStyle: 'curls', height: 1.7, seed: 33 }),
     };
     for (const a of Object.values(this.cast)) {
