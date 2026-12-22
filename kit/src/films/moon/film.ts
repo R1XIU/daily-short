@@ -190,7 +190,7 @@ const OP = V(-0.05, 0, 0.1);
 const OFF = W.click + 0.04;
 const ON = W.clicks + 0.06;
 /** talking: a mouth shape that changes about seven times a second */
-const yap = (t: number) => [2, 4, 1, 2, 3, 1][Math.floor(t * 7) % 6];
+const yap = (t: number) => [2, 4, 1, 2, 4, 1][Math.floor(t * 7) % 6];
 
 // ---------------------------------------------------------------- the shot list
 function shots(): Shot[] {
@@ -249,7 +249,7 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: BEACH.clone().add(move(t, W.and0, W.otto0, V(-0.9, 1.75, 1.2), V(0.0, 1.6, 0.4), easeInOutSine)), tgt: BEACH.clone().add(V(0.05, 0.05, POLE_Z)), fov: 50 }),
       act: (t, f) => {
         const u = (t - W.and0) / (W.otto0 - W.and0);
-        f.world.beach({ t, level: 0.12 - 0.62 * Math.cos(u * Math.PI * 3), high: 0.87, low: -0.57, deep: true });
+        f.world.beach({ t, level: 0.14 - 0.52 * Math.cos(u * Math.PI * 3), high: 0.87, low: -0.57, deep: true });
       },
     },
     // ------------------------------------------------ Otto fishes off the pier; a cord hangs from the sky
@@ -390,7 +390,7 @@ function shots(): Shot[] {
         const o = BLOCK.clone().add(V(-0.55, lift - 0.78, 0.1));
         f.world.block({ t, lift, ring: V(o.x, o.y + 0.86, o.z) });
         f.put('otto', o, { face: t < W.lifts ? 'worried' : t < W.less ? 'shock' : 'laugh', arms: t < W.less ? 'flail' : 'up', armsFrom: t < W.less ? undefined : 'flail', armsK: smoothstep(W.less, W.less + 0.3, t), phase: t * 0.35, look: 0.7, turn: 0.4, tilt: 0.08 * Math.sin(t * 2.2) }, false, { blob: false });
-        f.world.label('UNDER 1 METER', BLOCK.clone().add(V(0.15, 2.35, 0.6)), LBL(t, W.less), 0.24);
+        f.world.label('UNDER 1 METER', BLOCK.clone().add(V(0.15, 2.35, 0.6)), LBL(t, W.less), 0.31);
       },
     },
     // ------------------------------------------------ the tides shrink; the Sun makes the rest
@@ -407,7 +407,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         const k = smoothstep(W.shrink - 0.1, W.more + 0.3, t);
         const a = lerp(0.72, 0.31, k);
-        f.world.beach({ t, level: 0.12 + a * 0.82 * Math.sin((t - W.instead) * 4.2), high: 0.15 + a, low: 0.15 - a, old: true, deep: true });
+        f.world.beach({ t, level: 0.14 + (a - 0.2) * Math.sin((t - W.instead) * 4.2), high: 0.15 + a, low: 0.15 - a, old: true, deep: true });
         f.world.label('LESS THAN HALF', BEACH.clone().add(V(0.3, 1.6, POLE_Z + 0.5)), LBL(t, W.more) * (1 - smoothstep(W.whats - 0.1, W.whats + 0.15, t)), 0.17);
         f.world.label("THE SUN'S SHARE", BEACH.clone().add(V(0.35, 1.25, POLE_Z + 0.5)), LBL(t, W.left), 0.17);
       },
@@ -470,7 +470,7 @@ function shots(): Shot[] {
         const tilt = 23 + w * (13 * Math.sin((t - W.wander + 0.35) * 2.6)) + 0.6 * Math.sin(t * 3) * (1 - w);
         f.world.space({ t, tilt: tilt * DEG, spin: t * 1.2, arc: 1, moon: 1 - off, moonPos: V(4.0 * Math.sin(a), 0.9 * Math.cos(a) - 0.6, 5.0 * Math.cos(a)) });
         f.world.label('23°', SPACE.clone().add(V(0.9, ER + 2.15, 0.6)), LBL(t, W.twenty) * (1 - smoothstep(W.without - 0.1, W.without + 0.15, t)), 0.55);
-        f.world.label('10° OR MORE', SPACE.clone().add(V(0.1, ER + 2.35, 0.6)), LBL(t, W.ten), 0.42);
+        f.world.label('10° OR MORE', SPACE.clone().add(V(0.1, ER + 2.35, 0.6)), LBL(t, W.ten), 0.52);
       },
     },
     // ------------------------------------------------ the seasons, scrambled: one deckchair, two extremes
@@ -481,7 +481,7 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: YARD.clone().add(V(-0.2, 1.5, lerp(5.9, 5.6, remap(t, W.scramble, W.seasons)))), tgt: YARD.clone().add(V(0.05, 1.45, 0)), fov: 50 }),
       act: (t, f) => {
         f.world.yard({ t, cold: true });
-        f.put('otto', YARD.clone().add(V(-0.25, 0.05, 0.1)), { face: 'worried', arms: 'cross', shake: 7 * Math.sin(t * 70), breath: t, look: 0.5 }, false);
+        f.put('otto', YARD.clone().add(V(-0.25, 0.05, 0.1)), { face: 'worried', arms: 'cross', shake: 7 * Math.sin(t * 70), look: 0.5 }, false);
       },
     },
     {
