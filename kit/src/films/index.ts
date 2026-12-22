@@ -8,7 +8,8 @@ import { lightning } from './lightning';
 import { quicksand } from './quicksand';
 import { tunnel } from './tunnel';
 import { water } from './water';
+import { lightspeed } from './lightspeed';
 import { mill } from './mill';
 import { starterDay, starterNight } from './starter';
 
-export const FILMS: FilmDef[] = [ant, earth, jupiter, lightning, mill, quicksand, starterDay, starterNight, tunnel, water];
+export const FILMS: FilmDef[] = [ant, earth, jupiter, lightning, lightspeed, mill, quicksand, starterDay, starterNight, tunnel, water];
