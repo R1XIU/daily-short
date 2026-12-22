@@ -4,10 +4,12 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 
 | Day (KST) | Film | Branch | State |
 |---|---|---|---|
-| 2026-12-23 | 11 whale | film-whale | making |
-| 2026-12-24 | 12 nosleep | film-nosleep | making |
-| 2026-12-25 | 13 moon | film-moon | making |
-| 2026-12-26 | 14 trex | film-trex | making |
-| 2026-12-27 | 15 lightspeed | film-lightspeed | making |
+| 2026-12-23 | 13 moon | film-moon | making (furthest along) |
+| 2026-12-24 | 15 lightspeed | film-lightspeed | making |
+| 2026-12-25 | 11 whale | film-whale | making |
+| 2026-12-26 | 12 nosleep | film-nosleep | making |
+| 2026-12-27 | 14 trex | film-trex | making |
 
 If a film isn't ready on its day, the next ready one takes its place.
+
+At 10:20 KST, while these are being made, don't start another film: check the sessions and the branches instead.
