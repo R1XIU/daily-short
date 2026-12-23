@@ -207,7 +207,7 @@ function shots(): Shot[] {
       hand: 0.9,
       cam: (t) => ({ pos: P(DEN, 0, 0, 0).add(move(t, 0, 0.9, V(1.5, 1.9, 4.6), V(1.3, 1.72, 2.75), easeOutCubic)), tgt: P(DEN, 1.12, 1.5, 0.3), fov: 46 }),
       act: (t, f) => {
-        f.world.den({ hour: 2.2 + t * 0.6, day: false, cards: 0.35, t });
+        f.world.den({ hour: 2.2 + t * 0.6, day: false, cards: 0.35, t, title: false });
         f.put('otto', P(DEN, 1.12, 0, 0.3), { face: 'shock', arms: 'cups', phase: t * 1.5, look: 0.3 * Math.sin(t * 9), emanata: 0.6, shake: 2 * Math.sin(t * 60) }, false);
       },
     },
@@ -237,7 +237,7 @@ function shots(): Shot[] {
       ]),
       act: (t, f) => {
         const fill = lerp(0.06, 1, remap(t, W.see, W.sleepier1 + 0.3));
-        f.world.jar({ fill, lid: 0.12 + 0.68 * smoothstep(W.makes - 0.2, W.sleepier1 + 0.4, t), t });
+        f.world.jar({ fill, lid: 0.12 + 0.88 * smoothstep(W.makes - 0.2, W.sleepier1 + 0.4, t), t });
         f.world.label({ text: 'ADENOSINE', pos: P(JAR, 0, 5.0, 0.9), k: LBL(t, W.adenosine) * (1 - LBL(t, W.makes - 0.75)), size: 0.31, dim: 0.95 });
       },
     },
@@ -264,7 +264,7 @@ function shots(): Shot[] {
         K(W.so0 - 0.08, P(TOWER, 0.3, 0.95, 5.3), P(TOWER, -0.4, 1.75, 0), 52),
       ]),
       act: (t, f) => {
-        f.world.den({ hour: 18.6 + 0.5 * (t - W.hes0), day: false, cards: lerp(0.55, 0.86, remap(t, W.hes0, W.world)), t });
+        f.world.den({ hour: 18.6 + 0.5 * (t - W.hes0), day: false, cards: lerp(0.55, 0.86, remap(t, W.hes0, W.world)), t, cardUp: -0.35 });
         f.put('otto', UP, { face: 'determined', arms: 'lever', phase: 0.35 + 0.3 * Math.sin(t * 7), look: 0.7, turn: 0.5, lean: 0.03 * Math.sin(t * 3.5) }, false, { blob: false });
       },
     },
@@ -296,9 +296,9 @@ function shots(): Shot[] {
       id: 'it feels easy',
       a: W.at0 - 0.1, b: W.but1 - 0.1, look: DEN_L,
       hand: 0.8,
-      cam: (t) => ({ pos: P(DEN, 0, 0, 0).add(move(t, W.at0, W.but1, V(-1.5, 2.1, 4.1), V(-0.9, 2.3, 3.7), easeInOutSine)), tgt: P(DEN, -0.32, 2.35, -0.7), fov: 47 }),
+      cam: (t) => ({ pos: P(DEN, 0, 0, 0).add(move(t, W.at0, W.but1, V(-2.0, 2.1, 4.1), V(-1.75, 2.3, 3.7), easeInOutSine)), tgt: P(DEN, -0.2, 2.35, -0.7), fov: 47 }),
       act: (t, f) => {
-        f.world.den({ hour: 20.4 + 0.5 * (t - W.at0), day: false, cards: lerp(0.86, 0.97, remap(t, W.at0, W.easy + 0.3)), t });
+        f.world.den({ hour: 20.4 + 0.5 * (t - W.at0), day: false, cards: lerp(0.86, 0.97, remap(t, W.at0, W.easy + 0.3)), t, title: false });
         f.put('otto', UP.clone().add(hop(t)), { face: t < W.feels ? 'smug' : 'laugh', arms: t < W.feels ? 'lever' : 'up', armsFrom: 'lever', armsK: smoothstep(W.feels - 0.1, W.feels + 0.3, t), phase: 0.3, look: 0.4, turn: 0.25, emanata: t > W.feels ? 0.8 : 0 }, false, { blob: false });
       },
     },
@@ -310,20 +310,20 @@ function shots(): Shot[] {
       cam: keyPath([
         K(W.but1 - 0.1, P(CLOCK, 0.7, -0.05, 3.7), P(CLOCK, 0.03, -0.12, 0), 38),
         K(W.hours0 + 0.3, P(CLOCK, 0.45, 0.0, 3.4), P(CLOCK, 0.03, -0.1, 0), 38),
-        K(W.react - 0.1, P(DEN, 0.35, 1.55, 5.3), P(DEN, 0.14, 1.35, 0.6), 44),
-        K(W.by0 - 0.1, P(DEN, 0.05, 1.5, 4.9), P(DEN, 0.14, 1.38, 0.6), 44),
+        K(W.react - 0.1, P(DEN, 0.3, 1.55, 5.7), P(DEN, 0.1, 1.35, 0.6), 46),
+        K(W.by0 - 0.1, P(DEN, 0.12, 1.5, 5.6), P(DEN, 0.1, 1.38, 0.6), 46),
       ]),
       act: (t, f) => {
         const go = W.react + 0.05; // Mabel lets go
         const d = Math.max(0, t - go);
         const y = Math.max(0.43, 1.12 - 2.6 * d * d);
-        f.world.den({ hour: lerp(21.4, 24, smoothstep(W.but1, W.seventeen + 0.35, t)), day: false, cards: 0.97, t, ruler: y });
-        f.world.label({ text: '17 HOURS AWAKE', pos: P(CLOCK, 0.06, 0.74, 0.3), k: LBL(t, W.seventeen) * (1 - LBL(t, W.people - 0.5)), size: 0.098 });
+        f.world.den({ hour: lerp(21.4, 24, smoothstep(W.but1, W.seventeen + 0.35, t)), day: false, cards: 0.97, t, ruler: y, title: t > W.seventeen });
+        f.world.label({ text: '17 HOURS AWAKE', pos: P(CLOCK, 0.06, 0.74, 0.3), k: LBL(t, W.seventeen) * (1 - LBL(t, W.people - 0.5)), size: 0.084 });
         const grab = smoothstep(W.drinking - 0.25, W.drinking - 0.05, t);
         if (t < W.seventeen + 0.1) f.put('otto', UP.clone().add(hop(t)), { face: 'laugh', arms: 'up', look: 0.4, turn: 0.25 }, false, { blob: false });
         else f.put('mabel', P(DEN, -0.36, 0, 0.6), { face: t < go ? 'neutral' : t < W.drinking ? 'worried' : 'shock', arms: 'wave', phase: 0, look: 0.6, turn: 0.3 }, false);
         if (t >= W.seventeen + 0.1) f.put('otto', P(DEN, 0.66, 0, 0.55), { face: grab < 0.5 ? 'sleepy' : 'shock', arms: 'lever', phase: lerp(0.75, 1, grab) + 0.04 * Math.sin(t * 4), look: 0.5, turn: 0.35, lean: 0.05 * Math.sin(t * 1.7) + 0.08 * grab, tilt: 0.12 * (1 - grab), emanata: grab }, true);
-        f.world.label({ text: 'TOO SLOW', pos: P(DEN, 0.14, 2.28, 0.7), k: LBL(t, W.drinking - 0.1), size: 0.17 }, 1);
+        f.world.label({ text: 'TOO SLOW', pos: P(DEN, 0.14, 2.98, 0.7), k: LBL(t, W.drinking - 0.1), size: 0.17 }, 1);
       },
     },
     // ------------------------------------------------ morning: he snaps at Mabel
@@ -370,7 +370,7 @@ function shots(): Shot[] {
       hand: 0.8,
       cam: (t) => ({ pos: P(DEN, 0, 0, 0).add(move(t, W.surely, W.then, V(1.3, 1.5, 4.6), V(0.7, 1.7, 4.2), easeInOutSine)), tgt: P(DEN, -0.45, 2.0, -0.6), fov: 48 }),
       act: (t, f) => {
-        f.world.den({ hour: 9.1, day: true, dayCard: 2, cards: lerp(0.97, 0.99, remap(t, W.surely, W.then)), t });
+        f.world.den({ hour: 9.1, day: true, dayCard: 3, title: false, cards: lerp(0.97, 0.99, remap(t, W.surely, W.then)), t });
         const nod = Math.max(0, Math.sin((t - W.surely) * 4.2)) ** 3;
         f.put('otto', UP, { face: nod > 0.4 ? 'sleepy' : 'determined', arms: 'lever', phase: 0.3 + 0.35 * nod, look: 0.6, turn: 0.4, tilt: 0.28 * nod, lean: 0.06 * nod - 0.02 }, false, { blob: false });
       },
@@ -381,7 +381,7 @@ function shots(): Shot[] {
       hand: 0.6,
       cam: (t) => ({ pos: P(UP, 0, 0, 0).add(move(t, W.then, W.his0, V(0.5, 1.55, 2.15), V(0.35, 1.52, 1.75), easeInOutSine)), tgt: P(UP, 0.02, 1.4, 0), fov: 44 }),
       act: (t, f) => {
-        f.world.den({ hour: 9.1, day: true, dayCard: 2, cards: 0.99, t });
+        f.world.den({ hour: 9.1, day: true, dayCard: 3, title: false, cards: 0.99, t });
         const k = smoothstep(W.then, W.happens0 + 0.35, t);
         f.put('otto', UP, { face: k < 0.8 ? 'sleepy' : 'neutral', arms: 'lever', phase: 0.3, look: 0.6 * (1 - k), turn: 0.4 * (1 - k), tilt: 0.16 * Math.sin(k * Math.PI) }, false, { blob: false, still: true });
       },
@@ -397,13 +397,13 @@ function shots(): Shot[] {
         K(W.tiny - 0.1, P(UP, 0.35, 1.45, 2.75), P(UP, 0.03, 1.55, 0), 46),
       ]),
       act: (t, f) => {
-        f.world.den({ hour: 9.1, day: true, dayCard: 2, cards: 0.99, t });
+        f.world.den({ hour: 9.1, day: true, dayCard: 3, title: false, cards: 0.99, t });
         f.put('otto', UP, { face: 'neutral', arms: 'lever', phase: 0.3, look: 0, turn: 0, tilt: 0.04 * Math.sin(t * 1.4), bob: 3 * Math.sin(t * 2) }, false, { blob: false, still: true });
         const c = f.core.camera.position.clone().sub(P(UP, 0, 1.72, 0)).setY(0).normalize().multiplyScalar(0.1);
         f.world.home(P(UP, 0, 1.83, 0).add(c), LBL(t, W.nobodys, 0.1, 0.35));
         f.world.zs(P(UP, 0.4, 1.6, 0.15), t, 0.12, smoothstep(W.but2, W.three + 0.2, t));
         f.world.label({ text: '3 SECONDS', pos: P(UP, 0.03, 2.27, 0.1), k: LBL(t, W.three) * (1 - LBL(t, W.nobodys - 0.55)), size: 0.14 });
-        f.world.label({ text: 'MICROSLEEP', pos: P(UP, 0.03, 2.27, 0.1), k: LBL(t, W.micro - 0.05), size: 0.145 }, 1);
+        f.world.label({ text: 'MICROSLEEP', pos: P(UP, 0.03, 2.27, 0.1), k: LBL(t, W.micro - 0.05), size: 0.118 }, 1);
       },
     },
     // ------------------------------------------------ inside: small parts switch off, one by one
@@ -430,7 +430,7 @@ function shots(): Shot[] {
       cam: (t) => shake({ pos: P(DEN, 0, 0, 0).add(move(t, W.and1, W.down, V(-0.5, 1.5, 5.0), V(0.7, 1.3, 5.9), easeInOutSine)), tgt: P(DEN, 0.02, 1.62, -0.6), fov: 51 }, t, W.until + 0.75, 0.07, 3),
       act: (t, f) => {
         const t0 = W.until - 0.05;
-        f.world.den({ hour: 9.1, day: true, dayCard: 2, cards: 0.99, t: t + (t > W.notice ? 0.4 * Math.sin(t * 22) : 0), crash: t > t0 ? t - t0 : null });
+        f.world.den({ hour: 9.1, day: true, dayCard: 2, cardUp: 0.25, title: false, cards: 0.99, t: t + (t > W.notice ? 0.4 * Math.sin(t * 22) : 0), crash: t > t0 ? t - t0 : null });
         const awake = t > W.whole1 + 0.15;
         f.put('otto', UP, awake ? { face: 'shock', arms: 'flail', phase: t * 0.8, look: 0.6, turn: 0.35, emanata: 1 } : { face: 'neutral', arms: 'lever', phase: 0.3, look: 0 }, false, { blob: false, still: !awake });
         if (!awake) f.world.zs(P(UP, 0.3, 1.8, 0.15), t, 0.2, 1);
@@ -461,10 +461,10 @@ function shots(): Shot[] {
       a: W.by1 - 0.1, b: W.when - 0.1, look: BEACH_L,
       hand: 0.6,
       cam: keyPath([
-        K(W.by1 - 0.1, P(BEACH, -0.5, 1.9, 3.6), P(BEACH, -0.8, 1.9, -0.75), 44),
-        K(W.by1 + 0.55, P(BEACH, -0.1, 1.9, 3.8), P(BEACH, -0.6, 1.9, -0.75), 44),
-        K(W.street, P(SIGNPOST, -0.5, 1.6, 5.2), P(SIGNPOST, -0.42, 1.5, 0), 46),
-        K(W.when - 0.1, P(SIGNPOST, -0.2, 1.6, 4.6), P(SIGNPOST, -0.42, 1.5, 0), 46),
+        K(W.by1 - 0.1, P(BEACH, -0.65, 1.9, 4.0), P(BEACH, -0.95, 1.9, -0.75), 44),
+        K(W.thought - 0.22, P(BEACH, -0.6, 1.9, 3.8), P(BEACH, -0.9, 1.9, -0.75), 44),
+        K(W.street + 0.3, P(SIGNPOST, -0.5, 1.6, 5.7), P(SIGNPOST, -0.32, 1.5, 0), 46),
+        K(W.when - 0.1, P(SIGNPOST, -0.2, 1.6, 5.4), P(SIGNPOST, -0.3, 1.5, 0), 46),
       ]),
       act: (t, f) => {
         const k = remap(t, W.was0 - 0.1, W.was0 + 0.4);
@@ -515,7 +515,7 @@ function shots(): Shot[] {
       hand: 0.6,
       cam: (t) => ({ pos: P(DEN, 0, 0, 0).add(move(t, W.so1, W.cant, V(0.9, 1.3, 5.3), V(0.4, 1.55, 3.6), easeInOutSine)), tgt: P(DEN, 0, 0, 0).add(move(t, W.so1, W.cant, V(0.15, 1.3, 0.4), V(0.12, 1.5, 0.4), easeInOutSine)), fov: 46 }),
       act: (t, f) => {
-        f.world.den({ hour: 22.5, day: false, dayCard: 2, crash: 20, t });
+        f.world.den({ hour: 22.5, day: false, dayCard: 2, cardUp: -0.35, crash: 20, t });
         const gone = t > W.you3 - 0.05;
         const k = remap(t, W.so1, W.sleep2 + 0.3);
         f.put('otto', P(DEN, 0.12, 0, 0.45), { face: k < 0.35 ? 'worried' : 'sleepy', blink: gone, arms: k < 0.35 ? 'shrug' : 'down', armsFrom: 'shrug', armsK: remap(k, 0.35, 0.55), tilt: (0.1 + 0.16 * k) * Math.sin(t * 1.9), lean: 0.09 * k * Math.sin(t * 1.5 + 1), look: 0.1 }, false);
@@ -650,11 +650,32 @@ export class Film {
       // Otto in his pyjamas
       sleeper: new Actor({ body: '#8fb4e6', shirt: '#fbf3e4', hat: 'beanie', hatColor: '#ef7a6a', hair: '#8a6248', mustache: true, height: OTTO_H, belly: 0.05, seed: 11 }),
     };
+    // the hook's two cups: this film draws them as coffee mugs, with steam (the shared cast has a glass of water)
+    (this.cast.otto as unknown as { cup: (x: number, y: number, tilt: number) => void }).cup = (x, y) => this.mug(x, y);
     for (const a of Object.values(this.cast)) {
       s.add(a.mesh, a.blob);
       a.hide();
     }
     this.core.collect(s);
+  }
+
+  private mug(x: number, y: number) {
+    const c = (this.cast.otto as unknown as { ctx: CanvasRenderingContext2D }).ctx;
+    const out = x < 256 ? -1 : 1;
+    c.save();
+    c.translate(x, y - 12);
+    c.lineJoin = c.lineCap = 'round';
+    c.strokeStyle = '#1c161e';
+    c.lineWidth = 20; c.beginPath(); c.arc(out * 40, 0, 20, -Math.PI / 2, Math.PI / 2, out < 0); c.stroke();
+    c.strokeStyle = '#ef7a6a'; c.lineWidth = 8; c.stroke();
+    c.strokeStyle = '#1c161e'; c.lineWidth = 7;
+    c.beginPath(); c.moveTo(-40, -44); c.lineTo(-36, 32); c.quadraticCurveTo(-34, 42, -24, 42); c.lineTo(24, 42); c.quadraticCurveTo(34, 42, 36, 32); c.lineTo(40, -44); c.closePath();
+    c.fillStyle = '#ef7a6a'; c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(0, -44, 40, 15, 0, 0, 7); c.fillStyle = '#fbf3e4'; c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(0, -42, 31, 9.5, 0, 0, 7); c.fillStyle = '#7a4526'; c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 8;
+    for (const k of [-13, 13]) { c.beginPath(); for (let i = 0; i <= 12; i++) { const h = i / 12, px = k + 8 * Math.sin(h * 6 + this.curT * 7 + k), py = -64 - h * 52; if (i) c.lineTo(px, py); else c.moveTo(px, py); } c.stroke(); }
+    c.restore();
   }
 
   /** p: the feet; with a roll (radians, the figure turned in its own plane) p is the pivot `pivot` metres up the body */

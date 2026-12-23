@@ -26,7 +26,7 @@ export const HALL = V(3000, 0, 0);
 export const BED = V(3400, 0, 0);
 /** marks inside the places */
 export const TOWER = V(0.35, 0, -0.9);
-export const CLOCK = V(-1.55, 3.0, -2.86);
+export const CLOCK = V(-1.42, 3.0, -2.86);
 export const LADDER = V(-0.78, 0, -0.5);
 export const LADDER_TOP = 1.2;
 export const TOASTER = KITCHEN.clone().add(V(0.75, 1.12, -1.25));
@@ -244,18 +244,18 @@ export const NCARDS = ROWS * (ROWS + 1) + (ROWS * (ROWS - 1)) / 2;
 
 // ---------------------------------------------------------------- the big faces (the gumball head and the X-ray head)
 function bigFace(g: P3, z: number, s: number, ringCol: string, tacheCol: string) {
-  const eyes: { pupil: THREE.Mesh; lid: THREE.Mesh; line: THREE.Mesh }[] = [];
+  const eyes: { pupil: THREE.Mesh; lid: THREE.Mesh; line: THREE.Mesh; white: THREE.Mesh; whiteM: THREE.Material }[] = [];
   for (const k of [-1, 1]) {
     const e = new THREE.Group();
     e.position.set(k * 0.52 * s, 0, z);
     g.add(e);
-    mesh(new THREE.CircleGeometry(0.4 * s, 40), basic('#fbf9f4', 0.95), e, 0, 0, 0, false);
+    const white = mesh(new THREE.CircleGeometry(0.4 * s, 40), basic('#fbf9f4', 0.95), e, 0, 0, 0, false);
     const pupil = mesh(new THREE.CircleGeometry(0.13 * s, 28), basic(PAL.ink), e, 0, 0, 0.02, false);
     // the lid: a half disc that unrolls down over the eye, with an ink edge
-    const lid = mesh(new THREE.CircleGeometry(0.41 * s, 40), basic('#f0cdb8', 0.9), e, 0, 0, 0.035, false);
-    const line = mesh(box(0.8 * s, 0.05 * s, 0.02, 0.01), basic(PAL.ink), e, 0, 0, 0.05, false);
+    const lid = mesh(new THREE.CircleGeometry(0.41 * s, 40), basic('#8fd0ba', 0.9), e, 0, 0, 0.035, false);
+    const line = mesh(box(0.8 * s, 0.1 * s, 0.02, 0.01), basic(PAL.ink), e, 0, 0, 0.05, false);
     mesh(new THREE.TorusGeometry(0.42 * s, 0.055 * s, 10, 48), flat(ringCol), e, 0, 0, 0.06, false);
-    eyes.push({ pupil, lid, line });
+    eyes.push({ pupil, lid, line, white, whiteM: white.material as THREE.Material });
   }
   mesh(new THREE.TorusGeometry(0.1 * s, 0.045 * s, 8, 20, Math.PI), flat(ringCol), g, 0, 0, z + 0.06, false);
   const m = new THREE.Shape();
@@ -271,7 +271,10 @@ function bigFace(g: P3, z: number, s: number, ringCol: string, tacheCol: string)
       const k = clamp01(lidK);
       e.lid.visible = e.line.visible = k > 0.02;
       // clip the lid to its top part: a circle segment from the top down to y
-      const y = lerp(0.4, -0.4, k);
+      const y = lerp(0.4, -0.2, k);
+      const shut = k > 0.97; // the last of it: no white left under the lash line
+      e.white.material = shut ? e.lid.material : e.whiteM;
+      e.pupil.visible = !shut;
       const half = Math.sqrt(Math.max(0.0004, 0.164 - y * y));
       const a0 = Math.asin(Math.max(-1, Math.min(1, y / 0.41)));
       const pts = e.lid.geometry.attributes.position as THREE.BufferAttribute;
@@ -286,7 +289,7 @@ function bigFace(g: P3, z: number, s: number, ringCol: string, tacheCol: string)
 
 export interface Label { text: string; pos: THREE.Vector3; k: number; size?: number; dim?: number }
 export interface World {
-  den: (o: { cards?: number; crash?: number | null; hour: number; day: boolean; dayCard?: number; t: number; tower?: boolean; ladder?: boolean; ruler?: number | null }) => void;
+  den: (o: { cards?: number; crash?: number | null; hour: number; day: boolean; dayCard?: number; cardUp?: number; title?: boolean; t: number; tower?: boolean; ladder?: boolean; ruler?: number | null }) => void;
   xray: (o: { asleep: number; lid: number; look: number; t: number }) => void;
   jar: (o: { fill: number; lid: number; t: number }) => void;
   kitchen: (o: { shoe: number; popK: number; t: number }) => void;
@@ -327,21 +330,23 @@ export function buildWorld(scene: THREE.Scene): World {
   mesh(cyl(0.05, 0.05, 2.6, 10), flat('#a8744f'), den, 1.75, 4.18, -2.66).rotation.z = Math.PI / 2;
   const denClock = clockAt(den, CLOCK.x, CLOCK.y, CLOCK.z, 0.42, PAL.coral);
   // the plan: a crayon drawing of the tower, pinned up
-  const plan = pic(0.98, 1.25, 512, (c, W, H) => {
+  // (two prints: with its title, and the drawing alone for shots where the title would be cut or covered)
+  const plans = [true, false].map((titled) => { const plan = pic(0.98, 1.25, 512, (c, W, H) => {
     c.fillStyle = '#fdf6e6'; c.fillRect(0, 0, W, H);
     c.strokeStyle = PAL.ink; c.lineWidth = 10; c.strokeRect(5, 5, W - 10, H - 10);
-    text(c, 'MY PLAN', W / 2, H * 0.11, 84, PAL.coral);
+    if (titled) text(c, 'MY PLAN', W / 2, H * 0.11, 84, PAL.coral);
     c.lineWidth = 9; c.lineJoin = 'round';
     for (let k = 0; k < 6; k++) for (let i = 0; i < 6 - k; i++) { const x = W / 2 + (i - (5 - k) / 2) * 62, y = H * 0.88 - k * 68; c.strokeStyle = [PAL.coral, '#5fa894', '#8b78c8'][(i + k) % 3]; c.beginPath(); c.moveTo(x - 27, y); c.lineTo(x, y - 62); c.lineTo(x + 27, y); c.stroke(); }
     c.fillStyle = '#e8b93a'; c.beginPath(); const sx = W / 2, sy = H * 0.24; for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 - Math.PI / 2, d = i % 2 ? 15 : 34; c.lineTo(sx + Math.cos(a) * d, sy + Math.sin(a) * d); } c.fill();
   }, den, -0.35, 2.55, -2.9);
-  plan.rotation.z = 0.04;
-  // the day card: DAY 1 / DAY 2 on a hook
-  const dayCards = [1, 2].map((n) => pic(0.7, 0.62, 400, (c, W, H) => {
+  plan.rotation.z = 0.04; return plan; });
+  // the day card: DAY 1 / DAY 2 on a hook; the third is a wordless page of squares
+  const dayCards = [1, 2, 3].map((n) => pic(0.7, 0.62, 400, (c, W, H) => {
     rr(c, 6, 6, W - 12, H - 12, 34); c.fillStyle = PAL.cream; c.fill(); c.lineWidth = 12; c.strokeStyle = PAL.ink; c.stroke();
     c.fillStyle = PAL.coral; c.fillRect(12, 12, W - 24, H * 0.26);
-    text(c, `DAY ${n}`, W / 2, H * 0.64, H * 0.42, PAL.ink, W * 0.84);
-  }, den, -1.55, 2.0, -2.9));
+    if (n < 3) text(c, `DAY ${n}`, W / 2, H * 0.64, H * 0.42, PAL.ink, W * 0.84);
+    else { c.lineWidth = 7; for (let i = 0; i < 8; i++) { c.strokeStyle = PAL.ink; c.strokeRect(W * (0.13 + (i % 4) * 0.195), H * (0.4 + Math.floor(i / 4) * 0.27), W * 0.15, H * 0.2); } }
+  }, den, CLOCK.x, 2.0, -2.9));
   // a bookcase on the left, a lamp on the right, a rug, mugs and a pile of card boxes
   {
     const wood = flat('#a8744f');
@@ -718,7 +723,9 @@ export function buildWorld(scene: THREE.Scene): World {
     den: (o) => {
       denWin(o.day);
       denClock(o.hour);
-      dayCards.forEach((d, i) => (d.visible = i + 1 === (o.dayCard ?? 1)));
+      dayCards.forEach((d, i) => { d.visible = i + 1 === (o.dayCard ?? 1); d.position.set(o.cardUp ?? CLOCK.x, o.cardUp !== undefined ? 3.62 : 2.0, -2.9); });
+      plans[0].visible = o.title !== false;
+      plans[1].visible = o.title === false;
       ladder.visible = o.ladder ?? true;
       tower.visible = o.tower ?? true;
       denLamp.intensity = o.day ? 0 : 6;
