@@ -698,28 +698,30 @@ export class Actor {
       const y0 = 54;
       const w = 64;
       const h = 28;
-      c.beginPath();
-      c.moveTo(x0 + 8, y0);
-      c.lineTo(x0 + w - 8, y0);
-      c.quadraticCurveTo(x0 + w, y0, x0 + w - 2, y0 + 10);
-      c.quadraticCurveTo(x0 + w - 8, y0 + h, x0 + w / 2, y0 + h);
-      c.quadraticCurveTo(x0 + 8, y0 + h, x0 + 2, y0 + 10);
-      c.quadraticCurveTo(x0, y0, x0 + 8, y0);
-      c.closePath();
+      const lips = () => {
+        c.beginPath();
+        c.moveTo(x0 + 8, y0);
+        c.lineTo(x0 + w - 8, y0);
+        c.quadraticCurveTo(x0 + w, y0, x0 + w - 2, y0 + 10);
+        c.quadraticCurveTo(x0 + w - 8, y0 + h, x0 + w / 2, y0 + h);
+        c.quadraticCurveTo(x0 + 8, y0 + h, x0 + 2, y0 + 10);
+        c.quadraticCurveTo(x0, y0, x0 + 8, y0);
+        c.closePath();
+      };
+      lips();
       c.fillStyle = '#ffffff';
       c.fill();
       c.save();
       c.clip();
+      // one line between the rows of teeth; the outline is drawn again after it (stroking the tooth lines instead of
+      // the outline made this mouth look stitched shut until film 16's version 3)
       c.lineWidth = 4;
       c.beginPath();
       c.moveTo(x0, y0 + h * 0.5);
       c.lineTo(x0 + w, y0 + h * 0.5);
-      for (let i = 1; i < 6; i++) {
-        c.moveTo(x0 + (w * i) / 6, y0);
-        c.lineTo(x0 + (w * i) / 6, y0 + h);
-      }
       c.stroke();
       c.restore();
+      lips();
       c.lineWidth = 7;
       c.stroke();
     } else {

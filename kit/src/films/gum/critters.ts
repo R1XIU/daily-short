@@ -125,7 +125,7 @@ const cat = (k: CatMood): Draw => (c, W) => {
   c.lineWidth = 8; c.beginPath();
   if (k === 'shock') { c.ellipse(hx, hy + 64, 13, 17, 0, 0, 7); c.fillStyle = INK; c.fill(); }
   else { c.moveTo(hx - 27, hy + 48); c.quadraticCurveTo(hx - 12, hy + 64, hx, hy + 41); c.quadraticCurveTo(hx + 12, hy + 64, hx + 27, hy + 48); c.stroke(); }
-  if (k === 'peg') { shape(PAL.butter, () => c.roundRect(hx - 17, hy - 22, 13, 66, 5), 7); shape(PAL.butter, () => c.roundRect(hx + 4, hy - 22, 13, 66, 5), 7); }
+  if (k === 'peg') { for (const s of [-1, 1]) { c.save(); c.translate(hx + s * 12, hy + 6); c.rotate(-s * 0.16); shape('#58b4e8', () => c.roundRect(-10, -58, 20, 96, 7), 8); c.restore(); } shape('#e8e4dc', () => c.roundRect(hx - 25, hy - 8, 50, 13, 6), 7); }
   if (wild) shape('#4a3024', () => c.ellipse(hx + 4, hy + 26, 26, 20, 0, 0, 7), 9);
 };
 export interface CatPose { pos: THREE.Vector3; size?: number; mood: CatMood; bubble?: number; flip?: boolean; rz?: number }

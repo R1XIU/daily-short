@@ -318,7 +318,7 @@ function shots(): Shot[] {
         f.world.stomach({ t, jets: r ? um : 0.6 * (1 - smoothstep(W.flavor, W.but1, t)), target: P(STOM, 0, r ? 2.35 : 1.15, 0.2), duckLeft: true, duck: r ? P(STOM, lerp(0.1, -0.78, smoothstep(W.but1 + 0.1, W.basically + 0.2, t)), 0.56, -1.0) : null, umbrella: um > 0.02 ? P(STOM, 0.8, lerp(4.4, 1.42, um), 0.25) : null });
         f.world.gum({ pos: P(STOM, 0, 0.9 + b, 0.2), size: 1.35, face: !r ? (t < W.sugar ? 'shock' : 'calm') : t > W.cant ? 'smug' : 'calm', arms: um > 0.5 ? 'up' : 'down', shell: t < W.flavor ? 1 - remap(t, W.strips - 0.05, W.sugar + 0.1) : 0, sugar: remap(t, W.sugar - 0.15, W.flavor + 0.5), t, squash: 1 + boing, rz: 0.06 * Math.sin(t * 2) });
         const off = 1 - smoothstep(W.but1 - 0.25, W.but1 - 0.05, t);
-        if (!r) { f.world.label({ text: 'SUGAR', pos: P(STOM, -0.42, 2.95, 0.6), k: LBL(t, W.sugar) * off, size: 0.23, strike: remap(t, W.sugar + 0.25, W.sugar + 0.45) }); f.world.label({ text: 'FLAVOR', pos: P(STOM, 0.36, 2.5, 0.6), k: LBL(t, W.flavor) * off, size: 0.23, strike: remap(t, W.flavor + 0.25, W.flavor + 0.45) }, 1); }
+        if (!r) { f.world.label({ text: 'SUGAR', pos: P(STOM, -0.35, 2.88, 0.6), k: LBL(t, W.sugar) * off, size: 0.23, strike: remap(t, W.sugar + 0.25, W.sugar + 0.45) }); f.world.label({ text: 'FLAVOR', pos: P(STOM, 0.36, 2.5, 0.6), k: LBL(t, W.flavor) * off, size: 0.23, strike: remap(t, W.flavor + 0.25, W.flavor + 0.45) }, 1); }
         else f.world.label({ text: 'BASICALLY RUBBER', pos: P(STOM, 0.0, 3.05, 0.6), k: LBL(t, W.rubber), size: 0.165 });
       },
     },
@@ -342,7 +342,7 @@ function shots(): Shot[] {
         const r = smoothstep(W.so1 - L, W.so1 + 0.4, t); // his furniture comes up through the acid under him
         const nk = 1 - smoothstep(W.sweeps - 0.15, W.sweeps + 0.35, t);
         const nest = P(STOM, nx, lv + 0.05 + 0.03 * Math.sin(t * 2) - 2.6 * (1 - r), -0.35).lerp(P(EXIT, 0, 0, 0.2), 1 - nk);
-        f.world.stomach({ t, level: lv, nest, nestK: nk, pict: r, umbrella: r < 1 ? P(STOM, 0.8, 1.42 + 3.4 * r, 0.25) : null, duckLeft: true, duck: P(STOM, -0.78 - 2.5 * r, 0.56 - 0.9 * r, -1.0), clockIn: smoothstep(W.every - 0.1, W.every + 0.4, t), clock: t > W.every - 0.1 && t < W.powerful + 0.6 ? 9 + 5 * smoothstep(W.every, W.powerful, t) * 1.2 : null, waveX: go ? x - 1.7 : null, sweep: go ? bx : null, broom: t > W.then - 0.3 ? { pos: P(STOM, x + (go ? 0.95 : 0.62) + 0.09 * Math.sin(t * 9) * (go ? 1 : 0), lv + 0.3, 0.35), rz: go ? 0.75 : -0.05 } : null });
+        f.world.stomach({ t, level: lv, nest, nestK: nk, pict: smoothstep(W.so1 + 0.35, W.so1 + 0.8, t), umbrella: r < 1 ? P(STOM, 0.8, 1.42 + 3.4 * r, 0.25) : null, duckLeft: true, duck: P(STOM, -0.78 - 2.5 * r, 0.56 - 0.9 * r, -1.0), clockIn: smoothstep(W.every - 0.1, W.every + 0.4, t), clock: t > W.every - 0.1 && t < W.powerful + 0.6 ? 9 + 5 * smoothstep(W.every, W.powerful, t) * 1.2 : null, waveX: go ? x - 1.7 : null, sweep: go ? bx : null, broom: t > W.then - 0.3 ? { pos: P(STOM, x + (go ? 0.95 : 0.62) + 0.09 * Math.sin(t * 9) * (go ? 1 : 0), lv + 0.3, 0.35), rz: go ? 0.75 : -0.05 } : null });
         const g0 = gone ? P(STOM, bx + 0.5, lv + 0.65 + 0.12 * Math.abs(Math.sin(t * 9)), 0.35) : P(STOM, 0, 0.9 + 0.05 * Math.sin(t * 2.4), 0.2).lerp(seat, r).add(V(0, 0.35 * Math.sin(Math.PI * r), 0));
         const gp = out > 0 ? g0.lerp(P(EXIT, -0.1, 0.05, 0.25), out) : g0;
         f.world.gum({ pos: gp, size: lerp(1.35, 0.95, r) * (1 - 0.6 * smoothstep(0.75, 1, out)), face: t < W.then ? (t < W.stuck ? 'smug' : 'sleep') : go ? 'shock' : t > W.housekeeper + 0.3 ? 'shock' : 'calm', arms: go ? 'wave' : 'behind', t, rz: gone ? -3 * (bx + 0.4) : 0.05 * Math.sin(t * 1.6) });
@@ -369,7 +369,7 @@ function shots(): Shot[] {
         f.put('otto', P(ZOO, 0.55, 0, 1.2), { face: t > W.six0 ? 'shock' : 'neutral', arms: t > W.six0 ? 'up' : 'hips', armsFrom: 'hips', armsK: smoothstep(W.six0 - 0.1, W.six0 + 0.25, t), look: -0.5, tilt: -0.12 }, true);
         f.put('mabel', P(ZOO, -0.35, 0, 1.0), { face: 'smug', arms: 'raise', look: -0.3 }, true);
         f.world.cat({ pos: P(ZOO, -1.35, 0, 1.7), mood: 'chew', size: 0.85, rz: 0.03 * Math.sin(t * 14) });
-        f.world.label({ text: '6 METERS', pos: P(ZOO, 0.35, 6.45, 0.2), k: LBL(t, W.six0), size: 0.4 });
+        f.world.label({ text: '6 METERS', pos: P(ZOO, 0.35, 6.2, 0.2), k: LBL(t, W.six0), size: 0.4 });
       },
     },
     // ------------------------------------------------ a few days later
@@ -385,7 +385,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ it's out. Still gum.
     {
       id: 'bathroom: it is out (short)', a: W.its1 - 0.05, b: W.still0 - 0.06, look: BATH_L, hand: 0.8,
-      cam: (t) => ({ pos: mv(BATH, t, W.its1, W.still0, [-0.5, 1.6, 4.0], [-0.8, 1.6, 3.3]), tgt: P(BATH, -1.15, 1.5, -1.4), fov: 50 }),
+      cam: (t) => ({ pos: mv(BATH, t, W.its1, W.still0, [-0.5, 1.6, 4.0], [-0.8, 1.6, 3.7]), tgt: P(BATH, -1.1, 1.58, -1.4), fov: 50 }),
       act: (t, f) => {
         f.world.bath({ t, open: smoothstep(W.its1 - 0.1, W.out1 + 0.05, t) });
         const u = smoothstep(W.its1, W.out1 + 0.15, t);
@@ -409,15 +409,16 @@ function shots(): Shot[] {
       cam: keyPath([
         K(W.and6 - L, P(LUMP, -0.6, 0.55, 5.3), P(LUMP, -0.4, 0.2, 0), 48),
         K(W.longer, P(LUMP, -0.3, 0.4, 4.3), P(LUMP, -0.3, 0.12, 0), 48),
-        K(W.denmark - 0.05, P(MAP, 0.7, -0.4, 6.3), P(MAP, 0.38, -0.4, 0), 48),
-        K(W.denmark + 0.55, P(MAP, 0.7, -0.35, 5.9), P(MAP, 0.32, -0.36, 0), 48),
+        K(W.denmark - 0.05, P(MAP, 0.55, -0.4, 6.4), P(MAP, 0.22, -0.4, 0), 48),
+        K(W.denmark + 0.55, P(MAP, 0.55, -0.35, 6.2), P(MAP, 0.18, -0.36, 0), 48),
+        K(lerp(W.denmark + 0.55, W.lump + 0.05, 0.6), P(LUMP, -0.5, 0.95, 5.6), P(LUMP, -0.55, 1.0, 0), 48),
         K(W.lump + 0.05, P(LUMP, -0.3, 0.45, 5.0), P(LUMP, -0.42, 0.25, 0), 48),
         K(W.that2 - L, P(LUMP, -0.1, 0.4, 4.4), P(LUMP, -0.38, 0.25, 0), 48),
       ]),
       act: (t, f) => {
         const d = t > W.denmark + 0.5, lift = smoothstep(W.lump - 0.5, W.lump, t);
         f.world.lab({ t, map: smoothstep(W.in1 - 0.35, W.in1 + 0.05, t) * (1 - smoothstep(W.lump - 0.45, W.lump - 0.1, t)), pin: remap(t, W.denmark - 0.05, W.denmark + 0.2) ** 2, lift: d ? 0.55 * lift : 0 });
-        f.put('doc', P(LAB, -0.42, 0, 0.0), { face: d ? 'shock' : 'smug', arms: d ? 'point' : 'hips', armsFrom: 'hips', armsK: smoothstep(W.lump - 0.4, W.lump, t), look: 0.7, talk: talk(t, t > W.denmark) }, false);
+        f.put('doc', P(LAB, -0.42 - 0.2 * smoothstep(W.in1 - 0.35, W.in1 + 0.05, t) * (1 - smoothstep(W.lump - 0.5, W.lump, t)), 0, 0.0), { face: d ? 'shock' : 'smug', arms: d ? 'point' : 'hips', armsFrom: 'hips', armsK: smoothstep(W.lump - 0.4, W.lump, t), look: 0.7, talk: talk(t, t > W.denmark) }, false);
         f.world.cat({ pos: P(LAB, 1.12, 1.16, -0.2), mood: 'chew', size: 0.5, bubble: 0.22 + 0.12 * Math.sin(t * 2), rz: 0.02 * Math.sin(t * 13) });
         f.world.label({ text: 'BIRCH TAR', pos: P(LUMP, -0.12, 1.45, 0.3), k: LBL(t, W.birch), size: 0.17 });
       },
