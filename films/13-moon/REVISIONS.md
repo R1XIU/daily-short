@@ -122,3 +122,6 @@ v3을 처음부터 끝까지 시청자로 보고 찾은 이상한 것:
 - "LESS THAN HALF"가 오른쪽 끝에 붙음 → 가운데로, 조금 작게.
 - v6 렌더 끝 23:50. 고친 두 곳과 이음매(20, 25, 30, 35, 40초) 확인: 끊김 없음. 새로 보인 것: 튜브를 낮게 걸어서, 머리 위로 날아올 때 오토 얼굴 앞을 지나감 → 먼저 위로, 그다음 옆으로 움직이게 함. v7은 그 조각(25~30초)만 렌더.
 - v7 렌더 끝 23:56. 튜브가 얼굴을 지나가지 않고, 이음매 끊김 없음. 올린 파일: 64.4초, 39.1 MB(crf 23), -14.2 LUFS, 피크 -2.2 dBTP. film-moon을 v7로 바꿈(23:58). v7이 최종.
+
+## Posted (2026-12-23 08:13 UTC)
+v7, public: https://youtube.com/shorts/AjTFTz7oRZk. Due 06:00 UTC; four tries (06:06, 06:08, 06:21, 06:57) failed with a 429 from the upload step, the fifth worked.
