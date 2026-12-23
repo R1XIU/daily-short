@@ -6,7 +6,7 @@ import { SUN_DIR } from './world';
 export type { EnvKind, Look } from '../tunnel/looks';
 export { skyLight };
 // a softer curve than the tunnel's (its darks were heavy for a film at sea): less gamma and contrast
-export const TRIM: typeof TRIM0 = { ...TRIM0, gamma: 2.8, contrast: 1.27, exposure: 0.73, lift: 0.15, sat: 0.62 };
+export const TRIM: typeof TRIM0 = { ...TRIM0, gamma: 2.8, contrast: 1.27, exposure: 0.73, lift: 0.13, sat: 0.62 };
 const SKY = BASE.sky;
 export const SEA_L: Look = {
   ...BASE, ink: 1, keyDir: SUN_DIR, key: 1.9, hemiSky: '#eef8ff', hemiGround: '#9fdce0',

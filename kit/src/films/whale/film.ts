@@ -408,7 +408,7 @@ function shots(): Shot[] {
       id: 'poster: the squid inside', a: W.one - 0.12, b: W.without - 0.06, look: CHART2_L, hand: 0.4,
       cam: keyPath([
         K(W.one - 0.12, CHART2.clone().add(V(0.6, 0.1, 15.0)), CHART2.clone().add(V(0, 0.1, 0)), 44),
-        K(W.ten, CHART2.clone().add(V(0.4, 0.8, 11.0)), CHART2.clone().add(V(0, 0.7, 0)), 44),
+        K(W.ten - 0.1, CHART2.clone().add(V(0.4, 0.6, 9.6)), CHART2.clone().add(V(0, 0.5, 0)), 44),
         K(W.whole + 0.3, CHART2.clone().add(V(0.1, 0.4, 8.6)), CHART2.clone().add(V(0, 0.3, 0)), 44),
         K(W.room, CHART2.clone().add(V(0.5, -2.1, 6.6)), CHART2.clone().add(V(0.4, -2.35, 0)), 44),
         K(W.without - 0.06, CHART2.clone().add(V(0.3, -2.0, 5.8)), CHART2.clone().add(V(0.3, -2.3, 0)), 44),
@@ -431,10 +431,10 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: U(0, 0, 0).add(move(t, W.without, W.so1, V(6.4, -1.6, 14.5), V(5.6, -1.4, 13.0), S2)), tgt: U(3.2, 0.2, 0), fov: 54 }),
       act: (t, f) => {
         f.world.under({ t, dark: 1 });
-        const u = remap(t, W.without - 0.25, W.chewing + 0.1);
+        const u = remap(t, W.without - 0.2, W.chewing + 0.2);
         f.world.sperm(U(-1.6, 0.9, -0.3), -0.42, -0.02, t, { jaw: 0.95 * smoothstep(0, 0.2, u) * (1 - smoothstep(0.86, 1, u)), amp: 0.3 });
-        const v = u * u;
-        if (u < 0.93) f.put('otto', U(lerp(7.4, 3.0, v), lerp(-1.5, -1.3, v), lerp(3.0, 1.9, v)), { face: 'shock', arms: 'flail', phase: t, emanata: 0.8 }, false, { roll: 0.5 + 2.6 * v, pivot: 0.95, sx: lerp(1, 0.6, v), sy: lerp(1, 0.6, v), blob: false });
+        const v = remap(u, 0, 0.84) ** 1.4;
+        if (u < 0.93) f.put('otto', U(lerp(6.6, 2.75, v), lerp(-2.0, -0.5, v), lerp(3.0, 0.3, v)), { face: 'shock', arms: 'flail', phase: t, emanata: 0.8 }, false, { roll: 0.5 + 2.6 * v, pivot: 0.95, sx: lerp(1, 0.6, v), sy: lerp(1, 0.6, v), blob: false });
       },
     },
     // ------------------------------------------------ the first stomach squeezes

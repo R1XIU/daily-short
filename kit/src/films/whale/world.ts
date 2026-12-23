@@ -948,6 +948,9 @@ export function buildWorld(scene: THREE.Scene): World {
     for (let i = 0; i < 8; i++) c.fillRect(640, 400 + i * 42, i === 7 ? 180 : 320, 16);
   }, root, V(0, 0, 0));
 
+  // Mabel's hands on its edges
+  for (const s of [-1, 1]) { const h = mesh(new THREE.CapsuleGeometry(0.035, 0.05, 6, 12), new THREE.MeshBasicMaterial({ color: '#17121a' }), paper, s * 0.515, -0.02, 0.02, false); h.rotation.z = s * 1.2; }
+
   // ================================================================ UNDER: the sunlit water, and the deep
   const under = place(UNDER);
   const shafts: THREE.Mesh[] = [];
@@ -963,7 +966,8 @@ export function buildWorld(scene: THREE.Scene): World {
       under.add(s);
       shafts.push(s);
     }
-    ceil = mesh(new THREE.PlaneGeometry(240, 240).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ map: canvasTexture(512, 512, (c) => { const q = rng(3); c.fillStyle = '#b9f0f2'; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 90; i++) { c.fillStyle = ['#e6ffff', '#94dfe6', '#d4f9f8'][i % 3]; c.beginPath(); c.ellipse(q() * 512, q() * 512, 14 + q() * 40, 8 + q() * 14, q(), 0, 7); c.fill(); } }, [26, 26]) }), under, 0, 13, 0, false);
+    ceil = mesh(new THREE.PlaneGeometry(240, 240).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, alphaMap: canvasTexture(256, 256, (c) => { const g = c.createRadialGradient(128, 128, 20, 128, 128, 126); g.addColorStop(0, '#fff'); g.addColorStop(0.45, '#fff'); g.addColorStop(1, '#000'); c.fillStyle = g; c.fillRect(0, 0, 256, 256); }), map: canvasTexture(512, 512, (c) => { const q = rng(3); c.fillStyle = '#b9f0f2'; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 90; i++) { c.fillStyle = ['#e6ffff', '#94dfe6', '#d4f9f8'][i % 3]; c.beginPath(); c.ellipse(q() * 512, q() * 512, 14 + q() * 40, 8 + q() * 14, q(), 0, 7); c.fill(); } }, [26, 26]) }), under, 0, 13, 0, false);
+    ceil.layers.set(1); // no ink line where it meets the far water
     // the sandy floor with rocks, coral and weed
     const sg = new THREE.PlaneGeometry(160, 90, 60, 40).rotateX(-Math.PI / 2);
     const p = sg.attributes.position as THREE.BufferAttribute;
@@ -1290,6 +1294,7 @@ export function buildWorld(scene: THREE.Scene): World {
       bed.position.y = -11 - 70 * o.dark ** 1.5;
       ceil.position.y = 13 + 90 * o.dark ** 1.5;
       ceil.visible = l > 0.02 && o.surface !== false;
+      (ceil.material as THREE.MeshBasicMaterial).opacity = l * l;
       ((ceil.material as THREE.MeshBasicMaterial).map as THREE.Texture).offset.set(o.t * 0.05, Math.sin(o.t * 0.7) * 0.05);
       bio.forEach((b, i) => { b.visible = o.dark > 0.1; (b.material as THREE.MeshBasicMaterial).opacity = o.dark * (0.5 + 0.5 * Math.sin(o.t * 2 + i * 2.1)); });
     },
