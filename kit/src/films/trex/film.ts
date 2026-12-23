@@ -307,8 +307,9 @@ function shots(): Shot[] {
         const blink = 1 - smoothstep(W.eyes - 0.15, W.eyes + 0.2, t);
         const r = f.world.rex({ pos: from(TRACK, 0, 0, -4.2), ry: FRONT, t, neck: -0.08, lid: 0.05 + 0.6 * blink, brow: 0.35, look: [0, -0.1], jaw: 0.02 });
         const top = r.head.localToWorld(V(0.02, 0.8, 0));
-        const land = smoothstep(W.forward - 0.45, W.forward + 0.3, t);
-        f.world.hawk({ pos: top.add(V(1.6 * (1 - land), 1.8 * (1 - land), 0)), ry: FRONT, t, tilt: 0.25 * Math.sin(t * 2) });
+        // the hawk glides in with its wings spread, lands on her head and folds them
+        const u = easeInOutCubic(remap(t, W.but - 0.05, W.forward + 0.3)), fold = smoothstep(W.forward + 0.3, W.forward + 0.6, t);
+        f.world.hawk({ pos: top.add(V(4.9 * (1 - u), 1.7 * (1 - u) ** 1.5, 0)), ry: FRONT, t, tilt: 0.15 * Math.sin(t * 2), wing: 1 - fold, bank: 0.3 * (1 - u) });
       },
     },
     // ------------------------------------------------ so it probably saw him just fine
@@ -418,18 +419,18 @@ function shots(): Shot[] {
     {
       id: 'power walking',
       a: W.it2 - L, b: W.at2 - L, look: ROAD_L, hand: 0.6,
-      cam: (t) => { const z = -5.4 + REXV * Math.max(0, t - W.it2); return { pos: from(ROAD, move1(t, W.it2, W.at2, 4.3, 3.2), move1(t, W.it2, W.at2, 1.1, 0.85), z + 13.6), tgt: from(ROAD, 0.95, 3.5, z + 1.5), fov: 54 }; },
+      cam: (t) => { const z = -5.4 + REXV * Math.max(0, t - W.it2); return { pos: from(ROAD, move1(t, W.it2, W.at2, -2.0, -2.0), move1(t, W.it2, W.at2, 1.1, 0.85), z + 13.6), tgt: from(ROAD, 1.0, 3.5, z + 1.5), fov: 54 }; },
       act: (t, f) => {
         const d = REXV * Math.max(0, t - W.it2), z = -5.4 + d, k = smoothstep(W.it2, W.it2 + 0.35, t);
         f.world.noRunning(true);
-        f.put('mabel', from(ROAD, 1.3 + 2.1 * smoothstep(W.it2 + 0.05, W.it2 + 0.6, t), 0.5 * Math.sin(Math.PI * remap(t, W.it2 + 0.05, W.it2 + 0.6)), 1.4), { face: 'shock', arms: 'up', look: -0.5 }, true);
-        const r = f.world.rex({ pos: from(ROAD, lerp(0.35, 0.95, k), 0, z), crouch: 0.35 * (1 - k), ry: FRONT, t, gait: 'walk', dist: d + 5.6, band: true, pump: 1.6, neck: lerp(-0.82, -0.12, k) + 0.04 * Math.sin(t * 8), yaw: lerp(-0.22, 0.25, k), brow: lerp(-0.9, 0.55, k), look: [0, 0], lid: 0.2, roll: 0.06 * Math.sin(t * 8.5), sway: 0.6, jaw: 0.05 });
+        if (t < W.it2 + 0.6) f.put('mabel', from(ROAD, 1.3 + 5.5 * smoothstep(W.it2, W.it2 + 0.6, t), 0.5 * Math.sin(Math.PI * remap(t, W.it2 + 0.05, W.it2 + 0.6)), 1.4), { face: 'shock', arms: 'up', look: -0.5 }, true);
+        const r = f.world.rex({ pos: from(ROAD, lerp(0.35, 1.3, k), 0, z), crouch: 0.35 * (1 - k), ry: FRONT, t, gait: 'walk', dist: d + 5.6, band: true, pump: 1.6, neck: lerp(-0.82, -0.12, k) + 0.04 * Math.sin(t * 8), yaw: lerp(-0.22, -0.2, k), brow: lerp(-0.9, 0.55, k), look: [0, 0], lid: 0.2, roll: 0.06 * Math.sin(t * 8.5), sway: 0.6, jaw: 0.05 });
         if (r) {
           const i = r.down[0] && (!r.down[1] || r.feetW[0].z > r.feetW[1].z) ? 0 : 1;
           const p = r.feetW[i];
           f.world.ring({ pos: V(p.x, 0.1, p.z + 0.25), k: LBL(t, W.one, 0.2, 0.2), size: 0.95 });
         }
-        f.world.label({ text: 'ONE FOOT DOWN', pos: from(ROAD, 1.1, 7.6, z + 3.5), k: LBL(t, W.one), size: 0.44, dim: 0.95 });
+        f.world.label({ text: 'ONE FOOT DOWN', pos: from(ROAD, 1.05, 7.6, z + 3.5), k: LBL(t, W.one), size: 0.44, dim: 0.95 });
       },
     },
     // ------------------------------------------------ the speed sign: 20; other studies: 40, so don't get cocky

@@ -1,6 +1,6 @@
 // The T. rex film's world (an original story and cast: PILES.md). Everything is built once; the shots move things
 // and turn them on and off with time. The places, far apart:
-//   TRACK   a fern plain on a mint morning: a dirt running track with two lanes, START, a smoking volcano
+//   TRACK   a fern plain on a mint morning: a dirt running track with two lanes, a checkered start strip, a smoking volcano
 //   BEACH   the finish at sunset: sand, a coral sea, the FINISH arch and its tape, the podium, the bushes
 //   ROAD    a canyon of lilac and peach mesas: the speed sign, the NO RUNNING sign
 //   MEADOW  pink flowers from above: the turning circle
@@ -434,7 +434,7 @@ export interface World {
   dust: (list: { p: THREE.Vector3; t0: number; k?: number }[], t: number) => void;
   /** Mabel's flag: the hand that holds it, the pole's angle */
   flag: (o: { pos: THREE.Vector3; rz: number; t: number } | null) => void;
-  hawk: (o: { pos: THREE.Vector3; ry: number; t: number; tilt?: number } | null) => void;
+  hawk: (o: { pos: THREE.Vector3; ry: number; t: number; tilt?: number; /** 1 wings spread, 0 folded */ wing?: number; bank?: number } | null) => void;
   /** the seesaw: -1 the cars' end down .. 0 level .. 1 the dinosaur's end down; cars 0..6 landed */
   scales: (o: { tilt: number; cars: number; t: number }) => void;
   /** the film on the screen: the dinosaur on it looks left (0) or right (1) */
@@ -482,8 +482,12 @@ export function buildWorld(scene: THREE.Scene): World {
   const lineM = flat('#f0e6dc', 0.9);
   for (const x of [-4.4, -0.6, 4.4]) mesh(new THREE.BoxGeometry(0.16, 0.02, 170), lineM, track, x, 0.04, -20, false);
   mesh(new THREE.BoxGeometry(9, 0.02, 0.3), lineM, track, 0, 0.045, 0.9, false);
-  const st = sign(5.6, 1.7, 1024, (c, W, H) => { c.lineJoin = 'round'; c.font = `900 ${H * 0.86}px Inter`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 16; c.strokeStyle = PAL.ink; c.strokeText('START', W / 2, H * 0.54); text(c, 'START', W / 2, H * 0.54, H * 0.86, '#fffaf0'); }, track, V(0, 0.06, 2.1));
-  st.rotation.set(-Math.PI / 2, 0, 0);
+  // the start: a checkered strip across both lanes (letters on the ground never fit whole into a tall frame)
+  const checkA: THREE.BufferGeometry[] = [], checkB: THREE.BufferGeometry[] = [];
+  for (let x = 0; x < 20; x++) for (let z = 0; z < 2; z++) ((x + z) % 2 ? checkA : checkB).push(new THREE.BoxGeometry(0.45, 0.02, 0.45).translate(-4.275 + x * 0.45, 0.045, 1.28 + z * 0.45));
+  checkA.forEach((g) => mesh(g, lineM, track, 0, 0, 0, false));
+  const darkM = flat('#4a4460', 0.9);
+  checkB.forEach((g) => mesh(g, darkM, track, 0, 0, 0, false));
   scatter(fernA, '#7cc08c', spots(11, 150, 34, -70, 14, 5.4, 0.6, 1.5), track);
   scatter(fernB, '#a8d47c', spots(12, 110, 30, -60, 14, 5.2, 0.4, 1.0), track);
   for (const [x, z, h] of [[-7.5, -7, 2.6], [8.5, -10, 3.4], [-11, -18, 4.2], [12, -24, 3.6], [-8, -34, 3.2], [9, 6, 2.4], [-9, 9, 2.8]]) crowns.push(cycad(track, x, z, h, '#7cc48e').userData.top);
@@ -765,26 +769,47 @@ export function buildWorld(scene: THREE.Scene): World {
   const cloth0 = (cloth.attributes.position as THREE.BufferAttribute).clone();
   const clothO = mesh(cloth, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.7, map: canvasTexture(512, 384, (c) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 6; j++) { c.fillStyle = (i + j) % 2 ? PAL.ink : '#fffaf0'; c.fillRect(i * 64, j * 64, 64, 64); } }) }), flagG);
   clothO.userData.normalMaterial = N2;
-  // the hawk
+  // the hawk (faces +x): a slim barred body, a small flat head with a hooked beak, long fingered wings that spread and fold
   const hawkG = new THREE.Group();
   root.add(hawkG);
-  mesh(new THREE.SphereGeometry(0.3, 20, 14).scale(1, 1.3, 0.95), flat('#d99a72', 0.8), hawkG, 0, 0.42, 0);
-  mesh(new THREE.SphereGeometry(0.24, 20, 14).scale(0.5, 1.2, 0.85), flat('#fbf3e4', 0.8), hawkG, 0.17, 0.4, 0);
+  const hBack = flat('#b99470', 0.85), hWing = flat('#a5805e', 0.85), hDark = flat('#5c4640', 0.85), hCream = flat('#f6ead2', 0.85);
+  mesh(new THREE.SphereGeometry(0.22, 20, 14).scale(0.95, 1.65, 1), hBack, hawkG, 0, 0.44, 0);
+  mesh(new THREE.SphereGeometry(0.2, 20, 14).scale(0.6, 1.5, 0.85), hCream, hawkG, 0.115, 0.43, 0);
+  for (const [y, z] of [[0.6, -0.07], [0.6, 0.07], [0.5, 0], [0.5, -0.11], [0.5, 0.11], [0.4, -0.06], [0.4, 0.06], [0.3, 0], [0.3, 0.1], [0.3, -0.1]]) mesh(new THREE.BoxGeometry(0.02, 0.025, 0.05), hDark, hawkG, 0.232 - 2.2 * z * z - 0.6 * (y - 0.44) ** 2, y, z, false);
   const hh = new THREE.Group();
-  hh.position.set(0.06, 0.92, 0);
+  hh.position.set(0.06, 0.88, 0);
   hawkG.add(hh);
-  mesh(new THREE.SphereGeometry(0.23, 20, 14), flat('#d99a72', 0.8), hh);
-  mesh(new THREE.ConeGeometry(0.08, 0.22, 10).rotateZ(-Math.PI / 2 - 0.5), flat(PAL.butter, 0.4), hh, 0.25, -0.05, 0);
+  mesh(new THREE.SphereGeometry(0.15, 20, 14).scale(1.2, 0.86, 0.95), flat('#e0c4a0', 0.85), hh);
+  // the hook: a yellow base, then a dark tip that bends down
+  mesh(new THREE.SphereGeometry(0.06, 14, 10).scale(1.3, 0.85, 0.8), flat(PAL.butter, 0.4), hh, 0.18, -0.02, 0);
+  mesh(new THREE.ConeGeometry(0.048, 0.16, 12).rotateZ(Math.PI + 0.3), hDark, hh, 0.255, -0.085, 0);
   for (const s of [-1, 1]) {
-    mesh(new THREE.SphereGeometry(0.085, 14, 10), flat('#fffdf0', 0.2), hh, 0.165, 0.05, s * 0.105);
-    mesh(new THREE.SphereGeometry(0.045, 12, 8), flat(PAL.ink, 0.2), hh, 0.235, 0.05, s * 0.1);
-    const b = mesh(new THREE.BoxGeometry(0.1, 0.035, 0.16), flat('#8a5a4a', 0.8), hh, 0.2, 0.135, s * 0.1);
-    b.rotation.x = -s * 0.5;
-    const w = mesh(new THREE.SphereGeometry(1, 16, 10).scale(0.22, 0.4, 0.09), flat('#b87858', 0.85), hawkG, -0.05, 0.42, s * 0.29);
-    w.rotation.z = 0.15;
-    mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.16, 8), flat(PAL.butter, 0.5), hawkG, 0.05, 0.03, s * 0.1);
+    mesh(new THREE.SphereGeometry(0.042, 14, 10), flat('#ffd75e', 0.2), hh, 0.13, 0.03, s * 0.088);
+    mesh(new THREE.SphereGeometry(0.024, 12, 8), flat(PAL.ink, 0.2), hh, 0.164, 0.03, s * 0.092);
+    mesh(new THREE.BoxGeometry(0.12, 0.022, 0.06), hDark, hh, 0.13, 0.075, s * 0.085).rotation.x = s * 0.45;
+    mesh(new THREE.CylinderGeometry(0.03, 0.025, 0.18, 8), flat(PAL.butter, 0.5), hawkG, 0.05, 0.04, s * 0.09);
   }
-  mesh(new THREE.BoxGeometry(0.3, 0.05, 0.22), flat('#8a5a4a', 0.85), hawkG, -0.3, 0.16, 0).rotation.z = 0.7;
+  const wingShape = (inner: boolean) => {
+    const w = new THREE.Shape();
+    if (inner) { w.moveTo(0, 0.14); w.quadraticCurveTo(0.35, 0.3, 0.72, 0.2); w.lineTo(0.7, 0.02); w.quadraticCurveTo(0.35, 0.02, 0, -0.1); return w; }
+    w.moveTo(0, 0.12); w.quadraticCurveTo(0.4, 0.3, 0.85, 0.2); w.lineTo(1.28, 0.2);
+    for (const [x, y, nx, ny] of [[1.3, 0.13, 1.02, 0.1], [1.26, 0, 0.96, 0.02], [1.16, -0.12, 0.88, -0.06], [1.02, -0.22, 0.76, -0.12]]) { w.lineTo(x, y); w.lineTo(nx, ny); }
+    for (const [x, y] of [[0.62, -0.26], [0.46, -0.3], [0.3, -0.32], [0.14, -0.3]]) { w.lineTo(x, y); w.lineTo(x - 0.08, y + 0.05); }
+    w.lineTo(0, -0.22);
+    return w;
+  };
+  const wings = [-1, 1].map((s) => {
+    const g = new THREE.Group();
+    g.position.set(-0.04, 0.62, s * 0.15);
+    hawkG.add(g);
+    // the wing lies in the plane that faces the camera: drawn in x-y, turned so its length runs along z
+    const turn = (q: THREE.BufferGeometry) => { q.rotateY(-Math.PI / 2); if (s < 0) q.scale(1, 1, -1); return q; };
+    const side = (m: THREE.MeshStandardMaterial) => { const c = m.clone(); c.side = THREE.DoubleSide; return c; };
+    mesh(turn(new THREE.ExtrudeGeometry(wingShape(false), { depth: 0.03, bevelEnabled: false })), side(hWing), g);
+    mesh(turn(new THREE.ExtrudeGeometry(wingShape(true), { depth: 0.02, bevelEnabled: false })), side(hCream), g, 0.035, 0, 0);
+    return g;
+  });
+  const tail = mesh(new THREE.CylinderGeometry(0.07, 0.2, 0.42, 12).scale(0.25, 1, 1), hDark, hawkG, -0.12, 0.08, 0);
   // beams of sight
   const beams = [0, 1].map(() => {
     const m = new THREE.MeshBasicMaterial({ color: '#ffe27a', transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
@@ -884,7 +909,11 @@ export function buildWorld(scene: THREE.Scene): World {
       if (!o) return;
       hawkG.position.copy(o.pos);
       hawkG.rotation.set(0, o.ry, 0);
-      hawkG.scale.setScalar(0.8);
+      hawkG.rotateX(o.bank ?? 0);
+      hawkG.scale.setScalar(1.02);
+      const w = o.wing ?? 0;
+      wings.forEach((g, i) => { const s = i ? 1 : -1; g.rotation.x = s * lerp(1.38, -0.2 + 0.22 * Math.sin(o.t * 11), w); g.scale.setScalar(lerp(0.5, 1, w)); });
+      tail.scale.z = lerp(0.6, 1.5, w);
       hh.rotation.x = (o.tilt ?? 0) + 0.12 * Math.sin(o.t * 3);
       hh.rotation.y = 0.15 * Math.sin(o.t * 2.2);
     },
