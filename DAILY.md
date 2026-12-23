@@ -88,7 +88,8 @@ v5 ends the number rounds. Then, before anything is published, watch the whole f
 What went wrong on the tunnel film, all visible and none in a number: "TO MABEL" wider than its board, the post poking
 through the writing, people standing in front of the sign, a shovel across Otto's face, a hole that looked like a tyre,
 heads flattened by a steep camera (keep the pitch under about 25 degrees when a character is in the shot), labels cut
-at the edge. For signs copy `signpost()` in `kit/src/films/tunnel/world.ts`: it fits the words to the board.
+at the edge. Seen again in the next films: vines over a shop sign, a painted START that is only ever half in frame, a sign
+behind a leg, a person in two places in one shot, someone who says "bump" without touching the post. For signs copy `signpost()` in `kit/src/films/tunnel/world.ts`: it fits the words to the board.
 
 ## 3b. Quality first (the user asked on 2026-12-20: "다음부터 퀄리티 더 좋게 해줘")
 
