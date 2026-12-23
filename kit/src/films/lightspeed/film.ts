@@ -123,7 +123,7 @@ export const W = {
   surely: at('Surely'), strange: at('strange'), not: at('Not'), clock: at('clock'), his0: at('His'), his1: at('his'), steams: at('steams'), heart: at('heart'), beats: at('beats'),
   but: at('But'), road: at('road'), shrinks: at('shrinks'), tenth: at('tenth'), length: at('length'),
   so1: at('So', 1), two: at('two'), waves1: at('waves', 1), turns: at('turns'), flies: at('flies'), five: at('Five'), back0: at('back'),
-  then: at('Then'), opens: at('opens'), on: at('On'), fifty1: at('fifty', 1), gone: at('gone'), by: at('by'), tree: at('tree'), and6: WORDS.filter((x) => x.w === 'and' && x.s < at('burnt')).pop()!.s, is4: WORDS.filter((x) => x.w === 'is' && x.s < at('burnt')).pop()!.s,
+  then: at('Then'), opens: at('opens'), on: at('On'), fifty1: at('fifty', 1), gone: at('gone'), by: at('by'), tree: at('tree'), very1: at('very', 1), and6: WORDS.filter((x) => x.w === 'and' && x.s < at('burnt')).pop()!.s, is4: WORDS.filter((x) => x.w === 'is' && x.s < at('burnt')).pop()!.s,
   mabels: at("Mabel's"), gray: at('gray'), little: at('little'), giant: at('giant'), dinner2: at('dinner', 2), burnt: at('burnt'),
   and7: at('And'), real: at('real'), seventyone: at('seventy-one'), flew1: at('flew', 1), around1: at('around', 1), airliners: at('airliners'), they: at('they'), billionths: at('billionths'), from: at('from'), home2: at('home', 2),
   so2: at('So', 2), travel: at('travel'), you1: at('You'), future: at('future'), no: at('no'), back2: at('back', 2),
@@ -233,7 +233,7 @@ function shots(): Shot[] {
       ]),
       act: (t, f) => {
         f.world.now({ t });
-        f.world.vega({ pos: N(-12, 42, -78), r: 2.7, t, tilt: 1.1 });
+        f.world.vega({ pos: N(-12, 42, -78), r: 2.7, t, tilt: 1.1, glow: 1.4 });
         f.world.ship.set({ pos: PAD.clone().add(V(0, PADY + (t < W.vega0 ? -30 : 0), 0)), t, nose: 1 - easeInOutCubic(remap(t, W.builds + 0.1, W.almost1 + 0.1)) });
         if (t < W.twentyfive + 0.95) f.put('otto', N(2.25, 0, 0), { face: t < W.visit ? 'smug' : 'laugh', arms: 'point', armsFrom: 'hips', armsK: smoothstep(W.visit - 0.35, W.visit + 0.1, t), look: 0.9, turn: 0.35, tilt: 0.12 * smoothstep(W.visit, W.star, t) }, false);
         else {
@@ -373,7 +373,7 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: CP(-0.25, 1.9, 3.7), tgt: CP(0.05, 1.75, 0), fov: 54 }),
       act: (t, f) => {
         f.world.cockpit({ press: 1, clock: 9 * 3600 + tock(t), t });
-        f.world.vega({ pos: CP(1.4, 7.1, -17), r: 1.7, t, tilt: 1.2 });
+        f.world.vega({ pos: CP(1.4, 7.1, -17), r: 1.7, t, tilt: 1.2, glow: 2.2 });
         f.put('otto', OTTO_C, { face: 'laugh', arms: 'wave', phase: t * 0.8, look: 0.4, turn: 0.2, tilt: 0.08 }, false);
       },
     },
@@ -413,7 +413,13 @@ function shots(): Shot[] {
         const out = easeOutCubic(remap(t, W.opens + 0.12, W.opens + 0.6));
         smoke(f, LATER, t, true);
         // he stands at his hatch until the camera is on Mabel, and at the table by the time it gets there
-        if (t > W.gray) f.put('otto', L8(TBL.x - 0.62, 0.15, TBL.z - 0.95), { face: 'worried', arms: 'down', look: 0.6, turn: 0.35, emanata: 0.6 }, false);
+        // he steps down and runs over behind Mabel while the camera is on the tree, and is at the table when it gets there
+        const run = [[W.little - 0.1, PAD.x, 1.12, PAD.z + 1.35], [W.tree, 4.3, 0, -1.3], [W.and6 + 0.1, -0.7, 0, -1.7], [W.is4 + 0.1, -2.6, 0.15, -2.75], [W.very1 + 0.1, TBL.x - 0.62, 0.15, TBL.z - 0.95]];
+        const leg = run.findIndex((q, i) => i > 0 && t < q[0]);
+        if (t > run[0][0] && leg > 0) {
+          const [A, B] = [run[leg - 1], run[leg]], u = (t - A[0]) / (B[0] - A[0]);
+          f.put('otto', L8(lerp(A[1], B[1], u), lerp(A[2], B[2], u), lerp(A[3], B[3], u)), { face: 'shock', arms: 'down', walk: t * 3.4, look: 0.9, turn: 0.5, lean: 0.12 }, true);
+        } else if (t >= run[4][0]) f.put('otto', L8(TBL.x - 0.62, 0.15, TBL.z - 0.95), { face: 'worried', arms: 'down', look: 0.6, turn: 0.35, emanata: 0.6 }, false);
         else if (out > 0.01) f.put('otto', L8(PAD.x + 0.02, 1.12, PAD.z + 1.0 + 0.35 * out), { face: t < W.on ? 'laugh' : 'shock', arms: t < W.on ? 'up' : 'flail', armsFrom: t < W.on ? 'down' : 'up', armsK: t < W.on ? remap(t, W.opens + 0.3, W.opens + 0.6) : remap(t, W.on, W.on + 0.3), phase: 0.1 * Math.sin(t * 2), look: t < W.on ? 0 : -0.8, emanata: t < W.on ? 0.5 : 1 }, false, { sx: 0.88 + 0.12 * out });
         const up = smoothstep(W.little - 0.2, W.little + 0.2, t);
         if (t > W.on) f.put('old', L8(-1.0, 0, 0.4), { face: t < W.gray ? 'neutral' : 'smirk', arms: t < W.little - 0.2 ? 'raise' : 'point', armsFrom: t < W.little - 0.2 ? 'hips' : 'raise', armsK: t < W.little - 0.2 ? smoothstep(W.mabels + 0.1, W.gray, t) : up, look: 0.3, tilt: 0.08 * Math.sin(t * 3) }, false);
@@ -448,13 +454,13 @@ function shots(): Shot[] {
     {
       id: 'two clocks',
       a: W.around1 + 1.21, b: W.so2 - 0.06, look: LAB_L, hand: 0.5,
-      cam: (t) => ({ pos: LB(lerp(0.5, -0.2, easeInOutSine(remap(t, W.they, W.so2))), 2.2, lerp(5.9, 5.4, easeInOutSine(remap(t, W.they, W.so2)))), tgt: LB(0, 1.95, -0.4), fov: 48 }),
+      cam: (t) => ({ pos: LB(lerp(0.5, -0.2, easeInOutSine(remap(t, W.they, W.so2))), 2.2, lerp(6.7, 6.2, easeInOutSine(remap(t, W.they, W.so2)))), tgt: LB(0, 1.95, -0.4), fov: 48 }),
       act: (t, f) => {
         f.world.lab({ t: tock(t), k: smoothstep(W.billionths - 0.4, W.billionths + 0.5, t) });
         f.put('sci', LB(0, 1.12, -1.15), { face: t < W.billionths ? 'neutral' : 'shock', arms: t < W.billionths ? 'down' : 'up', armsFrom: 'down', armsK: smoothstep(W.billionths - 0.1, W.billionths + 0.25, t), look: Math.sin(t * 4), emanata: t > W.billionths ? 0.8 : 0 }, false, { blob: false });
         f.label({ text: '59 BILLIONTHS OF A SECOND', k: LBL(t, W.billionths), ny: 0.82, w: 0.9 });
-        f.label({ text: 'FLEW', k: LBL(t, W.they - 0.1), ny: -0.17, nx: -0.5, w: 0.3 }, 1);
-        f.label({ text: 'STAYED HOME', k: LBL(t, W.they + 0.2), ny: -0.17, nx: 0.5, w: 0.44 }, 2);
+        f.label({ text: 'FLEW', k: LBL(t, W.they - 0.1), ny: -0.15, nx: -0.46, w: 0.27 }, 1);
+        f.label({ text: 'STAYED HOME', k: LBL(t, W.they + 0.2), ny: -0.15, nx: 0.41, w: 0.36 }, 2);
       },
     },
     // ------------------------------------------------ so what happens?

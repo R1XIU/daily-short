@@ -360,18 +360,30 @@ function dialTex() {
     for (const [s, x, y] of [['12', 256, 90], ['3', 424, 260], ['6', 256, 428], ['9', 90, 260]] as [string, number, number][]) text(c, s, x, y, 76, PAL.ink);
   });
 }
-/** Vega's face: pale blue with brighter grains and a soft swirl */
-function vegaTex() {
-  return canvasTexture(1024, 512, (c) => {
-    const r = rng(61);
-    c.fillStyle = '#b4d2fa';
-    c.fillRect(0, 0, 1024, 512);
-    for (let i = 0; i < 700; i++) {
-      c.fillStyle = ['rgba(236,246,255,0.7)', 'rgba(140,182,242,0.6)', 'rgba(255,255,255,0.6)'][i % 3];
+/** Vega's light round its disc: bright at the edge, falling away softly, with faint tapering rays (the disc's radius is a
+ *  quarter of the plane's half width) */
+function coronaTex() {
+  return canvasTexture(1024, 1024, (c) => {
+    c.translate(512, 512);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, 512);
+    for (const [k, a] of [[0, 1], [0.245, 1], [0.262, 0.72], [0.29, 0.46], [0.36, 0.25], [0.48, 0.12], [0.68, 0.04], [1, 0]] as [number, number][]) g.addColorStop(k, `rgba(255,255,255,${a})`);
+    c.fillStyle = g;
+    c.fillRect(-512, -512, 1024, 1024);
+    c.filter = 'blur(7px)';
+    for (let i = 0; i < 16; i++) {
+      const len = i % 2 ? 330 : 480, w = i % 2 ? 0.05 : 0.075;
+      const q = c.createRadialGradient(0, 0, 100, 0, 0, len);
+      q.addColorStop(0, 'rgba(255,255,255,0.32)');
+      q.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = q;
       c.beginPath();
-      c.ellipse(r() * 1024, r() * 512, 8 + r() * 26, 4 + r() * 9, 0, 0, Math.PI * 2);
+      const a = (i / 16) * Math.PI * 2 + 0.1;
+      c.moveTo(Math.cos(a - w) * 120, Math.sin(a - w) * 120);
+      c.lineTo(Math.cos(a) * len, Math.sin(a) * len);
+      c.lineTo(Math.cos(a + w) * 120, Math.sin(a + w) * 120);
       c.fill();
     }
+    c.filter = 'none';
   });
 }
 /** Vega's dust: soft concentric bands */
@@ -380,9 +392,9 @@ function dustTex() {
     c.clearRect(0, 0, 512, 512);
     const r = rng(44);
     for (let i = 0; i < 90; i++) {
-      const rad = 120 + i * 1.5;
+      const rad = 168 + i * 0.75;
       c.strokeStyle = `rgba(${200 + 40 * r()},${180 + 40 * r()},255,${0.12 + 0.5 * r() * Math.sin((i / 90) * Math.PI)})`;
-      c.lineWidth = 2.5;
+      c.lineWidth = 1.6;
       c.beginPath();
       c.arc(256, 256, rad, 0, Math.PI * 2);
       c.stroke();
@@ -635,7 +647,7 @@ export interface World {
   /** streaks flying past along dir (0 off) */
   streaks: (o: { pos: THREE.Vector3; dir: THREE.Vector3; k: number; speed: number; t: number } | null) => void;
   earth: (o: { pos: THREE.Vector3; r: number; spin: number } | null) => void;
-  vega: (o: { pos: THREE.Vector3; r: number; t: number; tilt?: number } | null) => void;
+  vega: (o: { pos: THREE.Vector3; r: number; t: number; tilt?: number; glow?: number } | null) => void;
   /** a pulse of light (or the airliner) on a circle round centre: angle a, radius r; the trail behind it */
   orbit: (o: { centre: THREE.Vector3; r: number; a: number; trail: number; plane?: boolean; k?: number } | null) => void;
   /** a beam of light: from, to */
@@ -820,12 +832,13 @@ export function buildWorld(scene: THREE.Scene): World {
     mesh(new THREE.CylinderGeometry(0.05, 0.08, 0.22, 14), flat(PAL.sky, 0.3), tb, -0.2, 0.92, -0.42);
     for (let i = 0; i < 3; i++) mesh(new THREE.SphereGeometry(0.06, 10, 8), flat([PAL.coral, PAL.butter, PAL.rose][i], 0.6), tb, -0.27 + i * 0.07, 1.08 + (i % 2) * 0.05, -0.42);
     if (later) roast(tb, V(0, 0.82, 0.05), true, 0.95);
-    // vines, later
+    // vines, later: beside the sign and under it, never across its letters
     if (later) {
+      const vineAt = (x: number, dy: number, z: number) => (Math.abs(x) < 1.55 ? V(x, 2.93 + dy * 0.4, z) : V(x, 3.35 + dy, z));
       const leaf = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.13, 0), new THREE.MeshStandardMaterial({ roughness: 0.8, flatShading: true }), 220);
       for (let i = 0; i < 220; i++) {
         const w = i % 3;
-        const p = w === 0 ? V(-2.6 + (r() - 0.5) * 0.3, 0.2 + r() * 3.2, 1.85 + (r() - 0.5) * 0.3) : w === 1 ? V(-2.9 + r() * r() * 5.6, 3.35 + (r() - 0.5) * 0.36, 2.5 + r() * 0.12) : V(2.6 + (r() - 0.5) * 0.26, 1.4 + r() * 2.0, 1.85 + (r() - 0.5) * 0.26);
+        const p = w === 0 ? V(-2.6 + (r() - 0.5) * 0.3, 0.2 + r() * 3.2, 1.85 + (r() - 0.5) * 0.3) : w === 1 ? vineAt(-2.9 + r() * r() * 5.6, (r() - 0.5) * 0.36, 2.5 + r() * 0.12) : V(2.6 + (r() - 0.5) * 0.26, 1.4 + r() * 2.0, 1.85 + (r() - 0.5) * 0.26);
         const s = 0.6 + r() * 0.9;
         m4.compose(p, new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * 6, r() * 6, 0)), V(s, s, s));
         leaf.setMatrixAt(i, m4);
@@ -921,10 +934,23 @@ export function buildWorld(scene: THREE.Scene): World {
   halo('#9fd0ff', 2.9, globe, V(0, 0, 0), 0.32);
   const vega = new THREE.Group();
   root.add(vega);
-  const vMat = new THREE.MeshBasicMaterial({ map: vegaTex(), color: new THREE.Color(0.8, 0.8, 0.8), fog: false });
-  mesh(new THREE.SphereGeometry(1, 48, 32), vMat, vega, 0, 0, 0, false);
-  halo('#a8c4ff', 5.2, vega, V(0, 0, 0), 0.55);
-  const dust = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 7.4), new THREE.MeshBasicMaterial({ map: dustTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+  // a star, not a planet: a plain bright disc with no ink round it, a corona and rays
+  const vMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.68, 0.84, 1.03), fog: false });
+  const CORONA = coronaTex();
+  const starBalls: THREE.Mesh[] = [];
+  const star = (r: number, parent: THREE.Object3D) => {
+    // on layer 1 it has no outline; as a veil (layer 3, its own material) it hides the outlines of what passes behind it
+    const b = mesh(new THREE.SphereGeometry(r, 48, 32), vMat.clone(), parent, 0, 0, 0, false);
+    b.layers.set(1);
+    b.layers.enable(3);
+    starBalls.push(b);
+    const c = halo('#86b0ff', r * 8, parent, V(0, 0, 0), 1);
+    (c.material as THREE.MeshBasicMaterial).map = CORONA;
+    return c;
+  };
+  const vGlow = (star(1, vega) as THREE.Mesh).material as THREE.MeshBasicMaterial;
+  const vGlow0 = vGlow.color.clone();
+  const dust = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 7.4), new THREE.MeshBasicMaterial({ map: dustTex(), transparent: true, opacity: 0.42, depthWrite: false, side: THREE.DoubleSide, fog: false }));
   dust.layers.set(1);
   vega.add(dust);
   // the pulse of light and its trail; the airliner
@@ -972,8 +998,7 @@ export function buildWorld(scene: THREE.Scene): World {
   const rg = mesh(new THREE.SphereGeometry(RE, 48, 30), gm.material as THREE.Material, road, 0, 0, 0, false);
   const rv = new THREE.Group();
   road.add(rv);
-  mesh(new THREE.SphereGeometry(RV, 36, 24), vMat, rv, 0, 0, 0, false);
-  halo('#a8c4ff', 4.2, rv, V(0, 0, 0), 0.5);
+  star(RV, rv);
   const ringD = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 5.6), dust.material);
   ringD.rotation.x = -1.2;
   ringD.layers.set(1);
@@ -1162,6 +1187,7 @@ export function buildWorld(scene: THREE.Scene): World {
       hide(vega, !!o);
       if (!o) return;
       vega.position.copy(o.pos);
+      vGlow.color.copy(vGlow0).multiplyScalar(o.glow ?? 1);
       vega.scale.setScalar(o.r * (1 + 0.012 * Math.sin(o.t * 6)));
       dust.rotation.set(-(o.tilt ?? 1.2), 0.18, o.t * 0.1);
     },
@@ -1250,7 +1276,7 @@ export function buildWorld(scene: THREE.Scene): World {
       }
     },
     dome,
-    veils: [...pA.ms, ...pB.ms],
+    veils: [...pA.ms, ...pB.ms, ...starBalls],
     starSize: (h) => { stars.mat.uniforms.uPx.value = h * 0.0052; },
     face: (cam) => {
       root.traverse((b) => {
