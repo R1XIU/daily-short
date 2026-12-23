@@ -778,7 +778,7 @@ export function buildWorld(scene: THREE.Scene): World {
       // shoe 0: held above, 1: down in the slot; popK 0..1: it jumps out with smoke
       const pk = clamp01(o.popK);
       shoe.visible = o.shoe >= 0;
-      shoe.position.set(lerp(-0.36, 0, smoothstep(0, 1, o.shoe)), lerp(0.86, 0.6, smoothstep(0, 1, o.shoe)) + 0.42 * Math.sin(Math.PI * Math.min(1, pk * 1.05)) * (pk > 0 ? 1 : 0), 0);
+      shoe.position.set(lerp(-0.12, 0, smoothstep(0, 1, o.shoe)), lerp(0.86, 0.6, smoothstep(0, 1, o.shoe)) + 0.42 * Math.sin(Math.PI * Math.min(1, pk * 1.05)) * (pk > 0 ? 1 : 0), 0);
       shoe.rotation.z = -0.5 * (1 - clamp01(o.shoe)) + 1.4 * pk * (pk < 1 ? 1 : 1);
       slot.position.y = lerp(0.38, 0.16, clamp01(o.shoe)) + (pk > 0 ? 0.22 : 0);
       puffs.forEach((p, i) => {

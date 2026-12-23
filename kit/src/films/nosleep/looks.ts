@@ -43,14 +43,14 @@ export const XRAY_L: Look = {
 };
 /** the gumball studio: peach and even */
 export const JAR_L: Look = { ...DAYDEN_L, hemiSky: '#ffffff', hemiGround: '#f0c0b0', hemi: 1.0, key: 1.6, keyDir: dir(-0.5, 0.75, 0.7), tint: [1, 1, 1], shadow: [1400, 0, 7, 2], grade: { ...DEN_L.grade, exposure: 0.52 }, snow: 0 };
-export const KITCHEN_L: Look = { ...DAYDEN_L, hemiGround: '#f0d0a8', hemi: 0.95, key: 1.25, keyDir: dir(-0.6, 0.7, 0.75), shadow: [1800, -0.5, 5, 1.5], grade: { ...DEN_L.grade, exposure: 0.5, sat: 0.78 } };
+export const KITCHEN_L: Look = { ...DAYDEN_L, hemiGround: '#f0d0a8', hemi: 0.95, key: 1.25, keyDir: dir(-0.6, 0.7, 0.75), shadow: [1800, -0.5, 5, 1.5], grade: { ...DEN_L.grade, exposure: 0.58, sat: 0.78 } };
 /** 1964: a low orange sun behind, everything warm */
 export const BEACH_L: Look = {
   ...DAYDEN_L, hemiSky: '#ffd9b8', hemiGround: '#e8a878', hemi: 1.2, env: 0.6, key: 1.8, keyColor: '#ffd29a', keyDir: dir(-0.6, 0.55, 0.65),
   fog: '#ffb98a', fogDensity: 0.004, clear: '#ffb98a', tint: [1.02, 0.95, 0.88], shadow: [2201, 0, 9, 1],
   grade: { ...DEN_L.grade, exposure: 0.62 }, sky: { ...SKY, top: '#6f7fd0', bottom: '#ffb27c' }, snow: 0,
 };
-export const WARD_L: Look = { ...DAYDEN_L, hemiSky: '#f4fffa', hemiGround: '#c8dcd0', hemi: 1.0, key: 1.5, keyDir: dir(0.5, 0.75, 0.75), shadow: [2600, -0.3, 5, 1.5], grade: { ...DEN_L.grade, exposure: 0.48 } };
+export const WARD_L: Look = { ...DAYDEN_L, hemiSky: '#f4fffa', hemiGround: '#c8dcd0', hemi: 1.0, key: 1.5, keyDir: dir(0.5, 0.75, 0.75), shadow: [2600, -0.3, 5, 1.5], grade: { ...DEN_L.grade, exposure: 0.58 } };
 export const HALL_L: Look = { ...DEN_L, hemiSky: '#ffe8d8', hemiGround: '#b06a5c', hemi: 0.9, key: 1.5, keyColor: '#fff0d8', keyDir: dir(-0.35, 0.8, 0.8), shadow: [3000, 0, 6, 1.8], tint: [1, 0.98, 0.95], grade: { ...DEN_L.grade, exposure: 0.85 } };
 /** the bedroom: moonlight, and the lamp by the bed */
 export const BED_L: Look = {

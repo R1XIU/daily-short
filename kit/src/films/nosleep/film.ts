@@ -183,7 +183,7 @@ export const W = {
 };
 export const DURATION = W.end;
 /** he hops down off the ladder as the camera turns to the clock */
-const hop = (t: number) => { const u = Math.max(0, t - (W.but1 - 0.5)); return V(0.25 * u, 0.9 * u - 9 * u * u, 0); };
+const hop = (t: number) => { const u = Math.max(0, t - (W.but1 - 0.42)); return V(0.25 * u, 0.6 * u - 17 * u * u, 0); };
 
 // ---------------------------------------------------------------- the cast's marks
 const OTTO_H = 1.85;
@@ -192,6 +192,8 @@ const LBL = (t: number, w: number, a = 0.2, b = 0.3) => remap(t, w - a, w + b); 
 const UP = LADDER.clone().add(V(0, LADDER_TOP, 0)); // Otto on top of the ladder
 /** a sleeper on his back in one of the beds: the feet, for a figure turned on its side with its head on the pillow */
 const lie = (bed: THREE.Vector3, h: number) => bed.clone().add(V(-1.0 + 0.82 * h, 1.08, 0.56));
+/** kitchen: Otto turns from Mabel and shuffles over to the toaster */
+const toToaster = (t: number) => V(0.55, 0, 0.05).lerp(V(0.02, 0, -0.78), smoothstep(W.and0 - 0.4, W.and0 + 0.45, t)).add(KITCHEN);
 const mouth = (t: number, on: boolean) => (on ? [0, 2, 4, 2, 1, 3][Math.floor(t * 9) % 6] || undefined : undefined);
 
 // ---------------------------------------------------------------- the shot list
@@ -316,7 +318,7 @@ function shots(): Shot[] {
         const d = Math.max(0, t - go);
         const y = Math.max(0.43, 1.12 - 2.6 * d * d);
         f.world.den({ hour: lerp(21.4, 24, smoothstep(W.but1, W.seventeen + 0.35, t)), day: false, cards: 0.97, t, ruler: y });
-        f.world.label({ text: '17 HOURS AWAKE', pos: P(CLOCK, 0.06, 0.74, 0.3), k: LBL(t, W.seventeen) * (1 - LBL(t, W.people - 0.25)), size: 0.098 });
+        f.world.label({ text: '17 HOURS AWAKE', pos: P(CLOCK, 0.06, 0.74, 0.3), k: LBL(t, W.seventeen) * (1 - LBL(t, W.people - 0.5)), size: 0.098 });
         const grab = smoothstep(W.drinking - 0.25, W.drinking - 0.05, t);
         if (t < W.seventeen + 0.1) f.put('otto', UP.clone().add(hop(t)), { face: 'laugh', arms: 'up', look: 0.4, turn: 0.25 }, false, { blob: false });
         else f.put('mabel', P(DEN, -0.36, 0, 0.6), { face: t < go ? 'neutral' : t < W.drinking ? 'worried' : 'shock', arms: 'wave', phase: 0, look: 0.6, turn: 0.3 }, false);
@@ -331,10 +333,12 @@ function shots(): Shot[] {
       hand: 0.9,
       cam: (t) => ({ pos: P(KITCHEN, 0, 0, 0).add(move(t, W.by0, W.and0, V(-0.6, 1.5, 4.6), V(-0.2, 1.5, 4.0), easeInOutSine)), tgt: P(KITCHEN, 0.0, 1.4, 0), fov: 48 }),
       act: (t, f) => {
-        f.world.kitchen({ shoe: -1, popK: 0, t });
+        f.world.kitchen({ shoe: t > W.and0 - 0.15 ? 0 : -1, popK: 0, t });
         const m = t > W.snaps - 0.15;
+        const calm = smoothstep(W.and0 - 0.35, W.and0 - 0.05, t);
         f.put('mabel', P(KITCHEN, -0.52, 0, 0), { face: m ? 'shock' : 'laugh', arms: m ? 'shrug' : 'wave', phase: t, look: 0.7, turn: 0.4, lean: m ? -0.1 : 0 }, false);
-        f.put('otto', P(KITCHEN, 0.55, 0, 0.05), { face: m ? 'angry' : 'sleepy', arms: m ? 'point' : 'down', armsFrom: 'down', armsK: smoothstep(W.snaps - 0.15, W.snaps + 0.1, t), look: 0.7, turn: 0.4, lean: m ? 0.1 : 0.03, emanata: m ? 1 : 0, talk: mouth(t, m) , shake: m ? 3 * Math.sin(t * 50) : 0 }, true);
+        if (calm > 0) f.put('otto', toToaster(t), { face: 'sleepy', arms: 'raise', armsFrom: 'point', armsK: calm, look: 0.7 - 1.4 * calm, turn: 0.4 * (1 - calm), tilt: -0.1 * calm, lean: 0.1 - 0.14 * calm }, true);
+        else f.put('otto', toToaster(t), { face: m ? 'angry' : 'sleepy', arms: m ? 'point' : 'down', armsFrom: 'down', armsK: smoothstep(W.snaps - 0.15, W.snaps + 0.1, t), look: 0.7, turn: 0.4, lean: m ? 0.1 : 0.03, emanata: m ? 1 : 0, talk: mouth(t, m), shake: m ? 3 * Math.sin(t * 50) : 0 }, true);
       },
     },
     {
@@ -345,7 +349,8 @@ function shots(): Shot[] {
       act: (t, f) => {
         const k = smoothstep(W.shoe - 0.05, W.toaster - 0.05, t);
         f.world.kitchen({ shoe: k, popK: 0, t });
-        f.put('otto', P(KITCHEN, 0.02, 0, -0.78), { face: 'sleepy', arms: k > 0.55 ? 'down' : 'raise', armsFrom: 'raise', armsK: smoothstep(0.55, 1, k), look: -0.7, tilt: -0.1, lean: -0.04 }, true);
+        if (t < W.and0 + 0.8) f.put('mabel', P(KITCHEN, -0.52, 0, 0), { face: 'shock', arms: 'shrug', phase: t, look: 0.7, turn: 0.4, lean: -0.1 }, false);
+        f.put('otto', toToaster(t), { face: 'sleepy', arms: k > 0.55 ? 'down' : 'raise', armsFrom: 'raise', armsK: smoothstep(0.55, 1, k), look: -0.7, tilt: -0.1, lean: -0.04 }, true);
       },
     },
     {
