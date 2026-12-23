@@ -23,6 +23,8 @@ try {
   const outDir = path.resolve(opt('--out', 'out/stills'));
   fs.mkdirSync(outDir, { recursive: true });
   const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public') });
+  // the bundle copies public/ (about 230 MB) into the temp folder and Remotion never deletes it: 70 of them filled the disk
+  process.on('exit', () => { if (path.basename(serveUrl).startsWith('remotion-webpack-bundle-')) fs.rmSync(serveUrl, { recursive: true, force: true }); });
   // Container without a GPU: REMOTION_GL=swangle renders WebGL on the CPU, REMOTION_BROWSER points at a local
   // headless Chrome when Remotion's own download host isn't reachable. Unset, the kit's defaults apply.
   const chromiumOptions = { gl: process.env.REMOTION_GL || 'angle' };
