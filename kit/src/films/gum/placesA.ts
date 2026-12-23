@@ -79,8 +79,8 @@ export function buildShop(root: P3) {
   for (const [i, y] of [2.0, 2.85, 3.7].entries()) { mesh(box(4.5, 0.09, 0.5, 0.02), wood, g, -1.2, y, -2.42); for (let k = 0; k < 8; k++) list.push([-3.15 + k * 0.56, y + 0.05, -2.42, 0.17 + 0.04 * r(), 0.44 + 0.14 * ((i + k) % 3) * 0.6]); }
   for (const x of [-3.4, -1.2, 1.0]) mesh(box(0.1, 2.6, 0.46, 0.02), wood, g, x, 2.85, -2.44);
   // the counter, with its own things
-  mesh(box(3.7, 1.05, 0.8), flat('#5fb0a4'), g, -1.75, 0.52, -1.55); mesh(box(3.9, 0.1, 0.96), flat(PAL.cream), g, -1.75, 1.09, -1.52);
-  for (let i = 0; i < 4; i++) { mesh(box(0.78, 0.76, 0.05), flat('#7cc8bc'), g, -3.15 + i * 0.92, 0.52, -1.13); pic(0.34, 0.34, 128, (c, W) => { c.fillStyle = CANDY[i]; c.beginPath(); c.arc(W / 2, W / 2, W * 0.27, 0, 7); c.fill(); c.beginPath(); for (const s of [-1, 1]) { c.moveTo(W / 2 + s * W * 0.2, W / 2); c.lineTo(W / 2 + s * W * 0.48, W * 0.3); c.lineTo(W / 2 + s * W * 0.48, W * 0.7); } c.fill(); }, g, -3.15 + i * 0.92, 0.55, -1.09); }
+  mesh(box(3.7, 1.05, 0.8), flat('#8ad6c8'), g, -1.75, 0.52, -1.55); mesh(box(3.9, 0.1, 0.96), flat(PAL.cream), g, -1.75, 1.09, -1.52);
+  for (let i = 0; i < 4; i++) { mesh(box(0.78, 0.76, 0.05), flat('#a4e6da'), g, -3.15 + i * 0.92, 0.52, -1.13); pic(0.34, 0.34, 128, (c, W) => { c.fillStyle = CANDY[i]; c.beginPath(); c.arc(W / 2, W / 2, W * 0.27, 0, 7); c.fill(); c.beginPath(); for (const s of [-1, 1]) { c.moveTo(W / 2 + s * W * 0.2, W / 2); c.lineTo(W / 2 + s * W * 0.48, W * 0.3); c.lineTo(W / 2 + s * W * 0.48, W * 0.7); } c.fill(); }, g, -3.15 + i * 0.92, 0.55, -1.09); }
   const reg = new THREE.Group(); reg.position.set(-2.75, 1.14, -1.6); g.add(reg);
   mesh(box(0.62, 0.34, 0.46), flat('#a3527a'), reg, 0, 0.17, 0); mesh(box(0.56, 0.34, 0.2), flat('#c06a92'), reg, 0, 0.46, -0.1); for (let i = 0; i < 9; i++) mesh(ball(0.032, 8), flat(PAL.cream), reg, -0.14 + (i % 3) * 0.14, 0.36 + Math.floor(i / 3) * 0.0, 0.0 + Math.floor(i / 3) * 0.09, false);
   for (let i = 0; i < 6; i++) lolly(g, -1.55 + i * 0.13, 1.2, -1.75 + 0.05 * (i % 2), 0.115, CANDY[i], PAL.cream, 0.42 + 0.12 * (i % 3), (i - 2.5) * -0.07);
@@ -258,7 +258,7 @@ export function buildStomach(root: P3) {
   const lt = lampAt(g, '#ffe0c0', 4, 14, 1.4); lt.position.set(-0.5, 5.4, 1.5); const glow = lampAt(g, '#d8f060', 0.8, 8, 1.6); glow.position.set(0, 1.9, 1.9);
   const rubber = new THREE.Group(); g.add(rubber); { const y = flat('#f7cf3c', 0.35); rubber.scale.setScalar(1.15); mesh(ball(0.3, 24), y, rubber, 0, 0.12, 0).scale.set(1.3, 0.8, 1); mesh(ball(0.2, 20), y, rubber, 0.24, 0.42, 0); mesh(new THREE.ConeGeometry(0.075, 0.18, 12), flat('#f28a3c'), rubber, 0.47, 0.4, 0).rotation.z = -Math.PI / 2; mesh(ball(0.03, 8), basic(PAL.ink), rubber, 0.33, 0.48, 0.15, false); mesh(new THREE.ConeGeometry(0.12, 0.24, 10), y, rubber, -0.4, 0.26, 0).rotation.z = 0.8; }
   const umb = new THREE.Group(); g.add(umb); mesh(new THREE.SphereGeometry(0.78, 28, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), new THREE.MeshStandardMaterial({ color: '#5f8fd8', side: THREE.DoubleSide, roughness: 0.5 }), umb, 0, 0.35, 0).scale.y = 0.75; mesh(cyl(0.02, 0.02, 1.0, 8), basic(PAL.ink), umb, 0, 0.45, 0, false); mesh(ball(0.05, 8), flat('#f5dc8a'), umb, 0, 0.96, 0);
-  return (o: { t: number; level?: number; jets?: number; target?: THREE.Vector3; spanner?: { pos: THREE.Vector3; k: number; rz: number } | null; nest?: THREE.Vector3 | null; nestK?: number; pict?: number; waveX?: number | null; broom?: { pos: THREE.Vector3; rz: number } | null; clock?: number | null; clockIn?: number; sweep?: number | null; duck?: THREE.Vector3 | null; umbrella?: THREE.Vector3 | null; food?: boolean }) => {
+  return (o: { t: number; level?: number; jets?: number; target?: THREE.Vector3; spanner?: { pos: THREE.Vector3; k: number; rz: number } | null; nest?: THREE.Vector3 | null; nestK?: number; pict?: number; waveX?: number | null; broom?: { pos: THREE.Vector3; rz: number } | null; clock?: number | null; clockIn?: number; sweep?: number | null; duck?: THREE.Vector3 | null; duckLeft?: boolean; umbrella?: THREE.Vector3 | null; food?: boolean }) => {
     const t = o.t, lv = o.level ?? 0.35;
     pool.position.y = lv; for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), y = pp.getY(i); pp.setZ(i, 0.07 * Math.sin(x * 1.3 + t * 2.2) + 0.05 * Math.sin(y * 1.9 - t * 1.7)); } pp.needsUpdate = true;
     glow.intensity = 0.8 * clamp01(lv / 0.35);
@@ -272,7 +272,7 @@ export function buildStomach(root: P3) {
     wave.visible = o.waveX !== undefined && o.waveX !== null; if (wave.visible) wave.position.x = o.waveX!;
     broom.visible = !!o.broom; if (o.broom) { broom.position.copy(o.broom.pos).sub(STOM); broom.rotation.set(0, 0.95, o.broom.rz); }
     clockG(clock, o.clock); ring.scale.setScalar(1 + 0.05 * Math.sin(t * 3)); exs(Math.sin(t * 17) > -0.94 ? 1 : 0.2);
-    rubber.visible = !!o.duck; if (o.duck) { rubber.position.copy(o.duck).sub(STOM); rubber.rotation.z = 0.1 * Math.sin(t * 2.4); }
+    rubber.visible = !!o.duck; if (o.duck) { rubber.position.copy(o.duck).sub(STOM); rubber.rotation.set(0, o.duckLeft ? Math.PI : 0, 0.1 * Math.sin(t * 2.4)); }
     umb.visible = !!o.umbrella; if (o.umbrella) { umb.position.copy(o.umbrella).sub(STOM); umb.scale.setScalar(1.25); umb.rotation.z = 0.5 + 0.06 * Math.sin(t * 3); }
     clockParts.forEach((p) => { p.visible = o.clock !== undefined && o.clock !== null; p.position.y = 5.0 + 3.4 * (1 - (o.clockIn ?? 1)); });
   };

@@ -184,6 +184,8 @@ const P = (o: THREE.Vector3, x: number, y: number, z: number) => o.clone().add(V
 const talk = (t: number, on = true) => (on ? [0, 2, 4, 2, 1, 3][Math.floor(t * 9) % 6] || undefined : undefined);
 const bez = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, u: number) => a.clone().lerp(b, u).lerp(b.clone().lerp(c, u), u);
 const arc = (a: THREE.Vector3, b: THREE.Vector3, u: number, h: number) => a.clone().lerp(b, u).add(V(0, h * 4 * u * (1 - u), 0));
+/** the stomach with the lights down: evening at the gum's place, his lamp on */
+const cosy = (k: number): Look => ({ ...STOM_L, hemi: lerp(STOM_L.hemi, 0.68, k), key: lerp(STOM_L.key, 0.65, k), keyColor: k > 0.5 ? '#ffd8c8' : STOM_L.keyColor });
 /** the housekeeper's walk through the stomach, pushing everything before her broom */
 const HK0 = -3.3;
 const hkX = (t: number) => lerp(HK0, 2.35, easeInOutSine(remap(t, W.powerful - 0.1, W.left + 0.1)));
@@ -313,7 +315,7 @@ function shots(): Shot[] {
       ]),
       act: (t, f) => {
         const r = t > W.but1 - 0.1, um = smoothstep(W.rubber + 0.35, W.acid1, t), b = 0.05 * Math.sin(t * 2.4), boing = r ? 0.12 * Math.sin((t - W.rubber) * 16) * Math.exp(-Math.max(0, t - W.rubber) * 3) * (t > W.rubber ? 1 : 0) : 0;
-        f.world.stomach({ t, jets: r ? um : 0.6 * (1 - smoothstep(W.flavor, W.but1, t)), target: P(STOM, 0, r ? 2.35 : 1.15, 0.2), duck: r ? P(STOM, lerp(2.6, 1.15, smoothstep(W.but1, W.basically, t)), 0.48, -0.7) : null, umbrella: um > 0.02 ? P(STOM, 0.8, lerp(4.4, 1.42, um), 0.25) : null });
+        f.world.stomach({ t, jets: r ? um : 0.6 * (1 - smoothstep(W.flavor, W.but1, t)), target: P(STOM, 0, r ? 2.35 : 1.15, 0.2), duckLeft: true, duck: r ? P(STOM, lerp(0.1, -0.78, smoothstep(W.but1 + 0.1, W.basically + 0.2, t)), 0.56, -1.0) : null, umbrella: um > 0.02 ? P(STOM, 0.8, lerp(4.4, 1.42, um), 0.25) : null });
         f.world.gum({ pos: P(STOM, 0, 0.9 + b, 0.2), size: 1.35, face: !r ? (t < W.sugar ? 'shock' : 'calm') : t > W.cant ? 'smug' : 'calm', arms: um > 0.5 ? 'up' : 'down', shell: t < W.flavor ? 1 - remap(t, W.strips - 0.05, W.sugar + 0.1) : 0, sugar: remap(t, W.sugar - 0.15, W.flavor + 0.5), t, squash: 1 + boing, rz: 0.06 * Math.sin(t * 2) });
         const off = 1 - smoothstep(W.but1 - 0.25, W.but1 - 0.05, t);
         if (!r) { f.world.label({ text: 'SUGAR', pos: P(STOM, -0.42, 2.95, 0.6), k: LBL(t, W.sugar) * off, size: 0.23, strike: remap(t, W.sugar + 0.25, W.sugar + 0.45) }); f.world.label({ text: 'FLAVOR', pos: P(STOM, 0.36, 2.5, 0.6), k: LBL(t, W.flavor) * off, size: 0.23, strike: remap(t, W.flavor + 0.25, W.flavor + 0.45) }, 1); }
@@ -322,7 +324,7 @@ function shots(): Shot[] {
     },
     // ------------------------------------------------ it has moved in; the housekeeper; the wave (one take)
     {
-      id: 'stomach: the housekeeper', a: W.so1 - L, b: W.so2 - L, look: STOM_L, hand: 0.6,
+      id: 'stomach: the housekeeper', a: W.so1 - L, b: W.so2 - L, look: STOM_L, lookFn: (t) => cosy(smoothstep(W.so1 - L, W.stuck, t) * (1 - smoothstep(W.powerful - 0.2, W.wave + 0.2, t))), hand: 0.6,
       cam: keyPath([
         K(W.so1 - L, P(STOM, -0.9, 1.75, 6.0), P(STOM, 0.0, 1.4, 0), 50),
         K(W.stuck, P(STOM, 0.1, 1.8, 5.6), P(STOM, -0.05, 1.55, -0.4), 50),
@@ -340,7 +342,7 @@ function shots(): Shot[] {
         const r = smoothstep(W.so1 - L, W.so1 + 0.4, t); // his furniture comes up through the acid under him
         const nk = 1 - smoothstep(W.sweeps - 0.15, W.sweeps + 0.35, t);
         const nest = P(STOM, nx, lv + 0.05 + 0.03 * Math.sin(t * 2) - 2.6 * (1 - r), -0.35).lerp(P(EXIT, 0, 0, 0.2), 1 - nk);
-        f.world.stomach({ t, level: lv, nest, nestK: nk, pict: r, umbrella: r < 1 ? P(STOM, 0.8, 1.42 + 3.4 * r, 0.25) : null, duck: P(STOM, 1.15 + 2.5 * r, 0.48 - 0.9 * r, -0.7), clockIn: smoothstep(W.every - 0.1, W.every + 0.4, t), clock: t > W.every - 0.1 && t < W.powerful + 0.6 ? 9 + 5 * smoothstep(W.every, W.powerful, t) * 1.2 : null, waveX: go ? x - 1.7 : null, sweep: go ? bx : null, broom: t > W.then - 0.3 ? { pos: P(STOM, x + (go ? 0.95 : 0.62) + 0.09 * Math.sin(t * 9) * (go ? 1 : 0), lv + 0.3, 0.35), rz: go ? 0.75 : -0.05 } : null });
+        f.world.stomach({ t, level: lv, nest, nestK: nk, pict: r, umbrella: r < 1 ? P(STOM, 0.8, 1.42 + 3.4 * r, 0.25) : null, duckLeft: true, duck: P(STOM, -0.78 - 2.5 * r, 0.56 - 0.9 * r, -1.0), clockIn: smoothstep(W.every - 0.1, W.every + 0.4, t), clock: t > W.every - 0.1 && t < W.powerful + 0.6 ? 9 + 5 * smoothstep(W.every, W.powerful, t) * 1.2 : null, waveX: go ? x - 1.7 : null, sweep: go ? bx : null, broom: t > W.then - 0.3 ? { pos: P(STOM, x + (go ? 0.95 : 0.62) + 0.09 * Math.sin(t * 9) * (go ? 1 : 0), lv + 0.3, 0.35), rz: go ? 0.75 : -0.05 } : null });
         const g0 = gone ? P(STOM, bx + 0.5, lv + 0.65 + 0.12 * Math.abs(Math.sin(t * 9)), 0.35) : P(STOM, 0, 0.9 + 0.05 * Math.sin(t * 2.4), 0.2).lerp(seat, r).add(V(0, 0.35 * Math.sin(Math.PI * r), 0));
         const gp = out > 0 ? g0.lerp(P(EXIT, -0.1, 0.05, 0.25), out) : g0;
         f.world.gum({ pos: gp, size: lerp(1.35, 0.95, r) * (1 - 0.6 * smoothstep(0.75, 1, out)), face: t < W.then ? (t < W.stuck ? 'smug' : 'sleep') : go ? 'shock' : t > W.housekeeper + 0.3 ? 'shock' : 'calm', arms: go ? 'wave' : 'behind', t, rz: gone ? -3 * (bx + 0.4) : 0.05 * Math.sin(t * 1.6) });
@@ -377,7 +379,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         const d = lerp(24, 40.5, remap(t, W.and5 - L, W.its1)) + 3.1;
         f.world.tube({ t, d, on: true, signs: true });
-        f.world.gum({ pos: tubePath(d).add(V(0, -0.75 + 0.1 * Math.abs(Math.sin(t * 9)), 0)), size: 0.85, face: 'happy', arms: 'up', t, rz: 0.4 * Math.sin(t * 9) });
+        f.world.gum({ pos: tubePath(d).add(V(0, -0.58 + 0.1 * Math.abs(Math.sin(t * 9)), 0)), size: 0.85, face: 'happy', arms: 'up', t, rz: 0.4 * Math.sin(t * 9) });
       },
     },
     // ------------------------------------------------ it's out. Still gum.
@@ -475,12 +477,12 @@ function shots(): Shot[] {
         K(W.so3 - L, P(CLINIC, -0.2, 1.7, 5.8), P(CLINIC, 0.36, 1.8, -0.2), 50),
       ]),
       act: (t, f) => {
-        const pull = t > W.and9 - 0.15, pop = remap(t, W.out2 - 0.04, W.out2 + 0.22), tug = Math.sin(t * 13), back = 0.32 * smoothstep(W.doctors, W.get, t);
+        const pull = t > W.and9 - 0.15, pop = remap(t, W.out2 - 0.08, W.out2 + 0.3), tug = Math.sin(t * 13), back = 0.32 * smoothstep(W.doctors, W.get, t);
         const hx = 0.42 + back + 0.04 * tug + 0.28 * pop;
         f.world.clinic({ t, clump: remap(t, W.until, W.plug), pull: pull ? P(CLINIC, hx - 0.28 - 0.58 * pop, 1.22 - 0.5 * pop, 0.32) : null, out: pop });
         if (pull) {
-          f.put('doc', P(CLINIC, hx + 0.14, 0, 0.25), { face: pop > 0 ? 'shock' : 'determined', arms: 'lever', phase: 0.4, look: -0.7, lean: 0.2 + 0.05 * tug + 0.2 * pop, emanata: 0.5 }, true);
-          f.put('mabel', P(CLINIC, hx + 0.84, 0, 0.0), { face: pop > 0 ? 'laugh' : 'angry', arms: 'lever', phase: 0.4, look: -0.7, lean: 0.24 + 0.05 * tug + 0.2 * pop }, true);
+          f.put('doc', P(CLINIC, hx + 0.14, 0, 0.25), { face: pop > 0 ? 'shock' : 'determined', arms: 'lever', phase: 0.4, look: -0.7, lean: 0.2 + 0.05 * tug * (1 - pop) + 0.04 * pop, emanata: 0.5 }, true);
+          f.put('mabel', P(CLINIC, hx + 0.84, 0, 0.0), { face: pop > 0 ? 'laugh' : 'angry', arms: 'lever', phase: 0.4, look: -0.7, lean: 0.22 + 0.05 * tug * (1 - pop) + 0.03 * pop }, true);
         }
         f.world.cat({ pos: P(CLINIC, -0.74, 0, 0.0), mood: 'chew', size: 0.8, bubble: 0.55 + 0.03 * Math.sin(t * 4) });
         f.world.label({ text: 'ONE BIG PLUG', pos: P(CLINIC, -0.08, 3.85, -1.2), k: LBL(t, W.plug) * (1 - smoothstep(W.and9, W.and9 + 0.15, t)), size: 0.15 });
