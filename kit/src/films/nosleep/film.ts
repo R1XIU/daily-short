@@ -397,7 +397,7 @@ function shots(): Shot[] {
         const c = f.core.camera.position.clone().sub(P(UP, 0, 1.72, 0)).setY(0).normalize().multiplyScalar(0.1);
         f.world.home(P(UP, 0, 1.83, 0).add(c), LBL(t, W.nobodys, 0.1, 0.35));
         f.world.zs(P(UP, 0.4, 1.6, 0.15), t, 0.12, smoothstep(W.but2, W.three + 0.2, t));
-        f.world.label({ text: '3 SECONDS', pos: P(UP, 0.03, 2.27, 0.1), k: LBL(t, W.three) * (1 - LBL(t, W.nobodys - 0.35)), size: 0.14 });
+        f.world.label({ text: '3 SECONDS', pos: P(UP, 0.03, 2.27, 0.1), k: LBL(t, W.three) * (1 - LBL(t, W.nobodys - 0.55)), size: 0.14 });
         f.world.label({ text: 'MICROSLEEP', pos: P(UP, 0.03, 2.27, 0.1), k: LBL(t, W.micro - 0.05), size: 0.145 }, 1);
       },
     },
@@ -564,7 +564,7 @@ function shots(): Shot[] {
   S.forEach((x, i) => {
     if (!(x.b > x.a) || (i > 0 && Math.abs(x.a - S[i - 1].b) > 1e-6)) throw new Error(`nosleep: shot "${x.id}" runs ${x.a.toFixed(2)}-${x.b.toFixed(2)}, after one ending at ${i > 0 ? S[i - 1].b.toFixed(2) : '-'}`);
   });
-  joinAt(S, 'kitchen: snaps', W.and0 - 0.02, 0.8);
+  joinAt(S, 'kitchen: snaps', W.and0 - 0.02, 1.5, 0, false, true, easeInOutSine);
   joinAt(S, 'it feels easy', W.but1 - 0.1, 0.9);
   joinAt(S, 'then it happens', W.his0 - 0.1, 0.9);
   joinAt(S, 'push through', W.then - 0.08, 1.0);

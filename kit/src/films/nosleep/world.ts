@@ -204,7 +204,7 @@ function bedAt(p: THREE.Vector3, frame: string, blanket: string, dots: string, p
     g, pil,
     /** flat (made) or with somebody in it; breath swells it */
     set: (inBed: boolean, t: number) => {
-      const b = inBed ? 1 + 0.03 * Math.sin(t * 1.9) : 0.36;
+      const b = inBed ? 1.13 + 0.03 * Math.sin(t * 1.9) : 0.36;
       cover.scale.y = fold.scale.y = b;
       cover.position.y = fold.position.y = BED_Y - 0.02 + (inBed ? 0.04 : 0);
     },
@@ -320,7 +320,7 @@ export function buildWorld(scene: THREE.Scene): World {
   const billboards: THREE.Object3D[] = [];
 
   // ================================================================ DEN
-  const den = room(DEN, 6.4, 7.6, 2.95, wallpaper('#8cc9c4', '#a2d8d1', 'suits', [5, 5.9]), boards('#c98f6c', '#b98060', [3, 4]), '#f3dfc4', root);
+  const den = room(DEN, 6.4, 7.6, 2.95, wallpaper('#8cc9c4', '#b2e4dc', 'suits', [5, 5.9]), boards('#c98f6c', '#b98060', [3, 4]), '#f3dfc4', root);
   const denWin = windowAt(den, 1.75, 2.75, -2.95, 1.5, 2.1, PAL.cream);
   curtain(den, 0.82, 1.35, 4.15, -2.72, 0.38, PAL.coral);
   curtain(den, 2.68, 1.35, 4.15, -2.72, 0.38, PAL.coral);
@@ -408,17 +408,18 @@ export function buildWorld(scene: THREE.Scene): World {
   mesh(new THREE.TorusGeometry(HR, 0.11, 12, 96), basic('#fbf3e4', 0.92), xr, 0, 0, -0.45, false);
   for (const s of [-1, 1]) mesh(new THREE.TorusGeometry(0.34, 0.09, 10, 30, Math.PI * 1.2), basic('#fbf3e4', 0.92), xr, s * (HR + 0.12), -0.5, -0.5, false).rotation.z = s > 0 ? -Math.PI * 0.6 : Math.PI * 0.4;
   // his waistcoat below the head, drawn as Otto's own: the shirt's V, stitches, buttons and the watch chain
-  pic(4.6, 3.6, 768, (c, w, h) => {
+  pic(4.6, 5.6, 768, (c, w, h0) => {
+    const h = h0 * (3.6 / 5.6);
     const x0 = w * 0.13, x1 = w * 0.87, m = w / 2;
     c.strokeStyle = PAL.ink; c.lineCap = 'round'; c.lineWidth = 34;
-    for (const k of [-1, 1]) { c.beginPath(); c.moveTo(m + k * w * 0.33, h * 0.17); c.quadraticCurveTo(m + k * w * 0.47, h * 0.4, m + k * w * 0.44, h * 1.1); c.stroke(); }
-    c.beginPath(); c.moveTo(x0 + 60, 22); c.lineTo(x1 - 60, 22); c.quadraticCurveTo(x1, 26, x1, 90); c.lineTo(x1, h + 40); c.lineTo(x0, h + 40); c.lineTo(x0, 90); c.quadraticCurveTo(x0, 26, x0 + 60, 22); c.closePath();
+    for (const k of [-1, 1]) { c.beginPath(); c.moveTo(m + k * w * 0.33, h * 0.17); c.quadraticCurveTo(m + k * w * 0.47, h * 0.4, m + k * w * 0.44, h0 * 1.05); c.stroke(); }
+    c.beginPath(); c.moveTo(x0 + 60, 22); c.lineTo(x1 - 60, 22); c.quadraticCurveTo(x1, 26, x1, 90); c.lineTo(x1, h0 + 40); c.lineTo(x0, h0 + 40); c.lineTo(x0, 90); c.quadraticCurveTo(x0, 26, x0 + 60, 22); c.closePath();
     c.fillStyle = '#9fd8c4'; c.fill(); c.lineWidth = 26; c.stroke();
     c.beginPath(); c.moveTo(m - 92, 34); c.lineTo(m + 92, 34); c.lineTo(m + 34, h * 0.42); c.lineTo(m - 34, h * 0.42); c.closePath(); c.fillStyle = '#fbf3e4'; c.fill(); c.lineWidth = 14; c.stroke();
-    c.setLineDash([26, 20]); c.lineWidth = 8; c.strokeStyle = '#fbf3e4'; c.beginPath(); c.moveTo(x0 + 34, h); c.lineTo(x0 + 34, 100); c.moveTo(x1 - 34, h); c.lineTo(x1 - 34, 100); c.stroke(); c.setLineDash([]);
-    for (const y of [0.52, 0.7, 0.88]) { c.beginPath(); c.arc(m, h * y, 17, 0, 7); c.fillStyle = PAL.butter; c.fill(); c.lineWidth = 8; c.strokeStyle = PAL.ink; c.stroke(); }
+    c.setLineDash([26, 20]); c.lineWidth = 8; c.strokeStyle = '#fbf3e4'; c.beginPath(); c.moveTo(x0 + 34, h0); c.lineTo(x0 + 34, 100); c.moveTo(x1 - 34, h0); c.lineTo(x1 - 34, 100); c.stroke(); c.setLineDash([]);
+    for (const y of [0.52, 0.7, 0.88, 1.06]) { c.beginPath(); c.arc(m, h * y, 17, 0, 7); c.fillStyle = PAL.butter; c.fill(); c.lineWidth = 8; c.strokeStyle = PAL.ink; c.stroke(); }
     c.lineWidth = 10; c.strokeStyle = PAL.butter; c.beginPath(); c.moveTo(m - 20, h * 0.72); c.quadraticCurveTo(m - 110, h * 0.88, m - 190, h * 0.66); c.stroke();
-  }, xr, 0, -4.4, -0.6, 0.25);
+  }, xr, 0, -5.4, -0.6, 0.25);
   const xface = bigFace((() => { const g = new THREE.Group(); g.position.set(0, -0.95, 0); xr.add(g); return g; })(), 0.1, 0.95, '#e8a45a', '#8a6248');
   const brain = new THREE.Group();
   brain.position.set(0, 0.98, 0);
@@ -471,7 +472,7 @@ export function buildWorld(scene: THREE.Scene): World {
   const balls = new THREE.InstancedMesh(ball(0.155, 14), new THREE.MeshStandardMaterial({ roughness: 0.35 }), NB);
   {
     mesh(new THREE.PlaneGeometry(60, 40), flat('#f0b9a6'), jar, 0, 0, 0, false).rotation.x = -Math.PI / 2;
-    const back = wallpaper('#f9d6c2', '#f5c8b0', 'stripes', [10, 1]);
+    const back = wallpaper('#fbdcca', '#f2bea4', 'stripes', [10, 1]);
     mesh(new THREE.PlaneGeometry(40, 16), mapped(back), jar, 0, 8, -5, false);
     // the base: his waistcoat with a dial on it
     mesh(cyl(1.02, 1.3, 1.15, 40), flat(PAL.mint), jar, 0, 0.66, 0);
@@ -516,7 +517,7 @@ export function buildWorld(scene: THREE.Scene): World {
   }
 
   // ================================================================ KITCHEN: a yellow morning
-  const kit = room(KITCHEN, 6, 7, 2, wallpaper('#f7dd94', '#fbe8b4', 'tiles', [6, 7]), wallpaper('#f6ead8', '#e8937e', 'damask', [3, 5]), PAL.cream, root);
+  const kit = room(KITCHEN, 6, 7, 2, wallpaper('#f3d384', '#fdf0c8', 'tiles', [6, 7]), wallpaper('#f6ead8', '#e8937e', 'damask', [3, 5]), PAL.cream, root);
   windowAt(kit, -0.75, 2.55, -2, 1.5, 1.45, '#ffffff')(true);
   curtain(kit, -1.42, 2.75, 3.45, -1.8, 0.4, PAL.mint);
   curtain(kit, -0.08, 2.75, 3.45, -1.8, 0.4, PAL.mint);
@@ -620,13 +621,13 @@ export function buildWorld(scene: THREE.Scene): World {
   }
 
   // ================================================================ WARD and BED: two rooms with a bed
-  const ward = room(WARD, 6.2, 7.4, 1.7, wallpaper('#cfe8d8', '#dcf0e2', 'stripes', [5, 1]), wallpaper('#eef2ec', '#b8d8cc', 'tiles', [5, 6]), '#ffffff', root);
+  const ward = room(WARD, 6.2, 7.4, 1.7, wallpaper('#c4e2d0', '#e2f4e8', 'stripes', [5, 1]), wallpaper('#eef2ec', '#b8d8cc', 'tiles', [5, 6]), '#ffffff', root);
   const wardBed = bedAt(V(0, 0, 0), '#ffffff', '#f3a08e', '#f9c4b4', ward);
   windowAt(ward, 1.75, 2.65, -1.7, 1.3, 1.6, '#ffffff')(true);
   const wardClock = clockAt(ward, 0.0, 3.0, -1.62, 0.55, '#5fa894');
   mesh(box(0.95, 0.75, 0.05), flat('#ffffff'), ward, -1.75, 2.6, -1.66, false);
   pic(0.86, 0.66, 256, (c, W, H) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); c.fillStyle = PAL.coral; c.fillRect(W / 2 - 24, 24, 48, H - 48); c.fillRect(W / 2 - 76, H / 2 - 24, 152, 48); }, ward, -1.75, 2.6, -1.62);
-  const bedR = room(BED, 6.2, 7.2, 1.9, wallpaper('#97a2dc', '#a8b3e8', 'damask', [5, 5.5]), boards('#8a74a8', '#7c689c', [3, 4]), '#cfc4ea', root);
+  const bedR = room(BED, 6.2, 7.2, 1.9, wallpaper('#97a2dc', '#b8c2f2', 'damask', [5, 5.5]), boards('#8a74a8', '#7c689c', [3, 4]), '#cfc4ea', root);
   const bed = bedAt(V(0, 0, 0), '#a8744f', '#c3b1e1', '#e4daf4', bedR);
   windowAt(bedR, 0.95, 2.85, -1.9, 1.5, 1.8, PAL.cream)(false);
   curtain(bedR, 0.02, 1.7, 4.0, -1.68, 0.4, PAL.rose);
@@ -644,7 +645,7 @@ export function buildWorld(scene: THREE.Scene): World {
   bigPillow.rotation.order = 'ZYX';
 
   // ================================================================ HALL: the record book
-  const hall = room(HALL, 9, 6.4, 3.2, wallpaper('#d97868', '#e28a78', 'damask', [6, 4.4]), wallpaper('#f2dcc0', '#c86a5c', 'tiles', [5, 6]), '#e8c35a', root);
+  const hall = room(HALL, 9, 6.4, 3.2, wallpaper('#d97868', '#eea08c', 'damask', [6, 4.4]), wallpaper('#f2dcc0', '#c86a5c', 'tiles', [5, 6]), '#e8c35a', root);
   let stampG: THREE.Group, mark: THREE.Mesh;
   {
     for (const s of [-1, 1]) curtain(hall, s * 2.6, 0.1, 5.8, -2.8, 1.5, '#a8475a');

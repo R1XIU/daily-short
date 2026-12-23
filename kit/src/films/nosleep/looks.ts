@@ -58,7 +58,7 @@ export const BED_L: Look = {
   shadow: [3400, 0, 5, 1.5], grade: { ...DEN_L.grade, exposure: 1.05, sat: 0.7 }, snow: 0,
 };
 /** The film-wide trim (the tunnel film's, already measured against the references). */
-export const TRIM: Partial<Grade> = { exposure: 0.8, gamma: 2.35, lift: 0.16, contrast: 1.35, sat: 0.8, gain: 0.95 };
+export const TRIM: Partial<Grade> = { exposure: 0.8, gamma: 2.35, lift: 0.145, contrast: 1.35, sat: 0.8, gain: 0.95 };
 
 /** The image-based light, one map per kind (soft fill and gloss). */
 export function skyLight(renderer: THREE.WebGLRenderer): Record<EnvKind, THREE.Texture> {
