@@ -356,10 +356,10 @@ function shots(): Shot[] {
     {
       id: 'in the paper', a: W.that - 0.12, b: W.surely - 0.06, look: PIER_L, hand: 0.6,
       cam: keyPath([
-        K(W.that - 0.12, DP(-0.45, 1.1, 3.3), DP(-0.6, 0.86, 0), 44),
-        K(W.kayaker + 0.2, DP(-0.5, 1.05, 2.95), DP(-0.6, 0.86, 0), 44),
-        K(W.and1 + 0.35, DP(0.12, 1.4, 6.0), DP(0.08, 1.15, 0), 46),
-        K(W.surely - 0.06, DP(0.1, 1.4, 5.9), DP(0.06, 1.15, 0), 46),
+        K(W.that - 0.12, DP(-0.45, 1.1, 3.7), DP(-0.6, 0.86, 0), 44),
+        K(W.kayaker + 0.2, DP(-0.5, 1.05, 3.45), DP(-0.6, 0.86, 0), 44),
+        K(W.and1 + 0.35, DP(0.14, 1.4, 6.8), DP(0.1, 1.15, 0), 46),
+        K(W.surely - 0.06, DP(0.12, 1.4, 6.6), DP(0.1, 1.15, 0), 46),
       ]),
       act: (t, f) => {
         const peek = smoothstep(W.and1 - 0.1, W.and1 + 0.4, t);
@@ -390,9 +390,9 @@ function shots(): Shot[] {
         // he glides in behind Otto, stops nose to nose, then dives after a squid
         const g = easeInOutSine(remap(t, W.surely - 0.4, W.meets + 0.1));
         const dv = smoothstep(W.it - 0.1, W.kilometer, t);
-        const px = lerp(lerp(-20, -7.2, g), -3.6, dv), py = lerp(0.9 + 0.12 * Math.sin(t), 1.6, dv), pz = lerp(lerp(-12, -4.2, g), -3.2, dv);
+        const px = lerp(lerp(-20, -7.2, g), -4.6, dv), py = lerp(0.9 + 0.12 * Math.sin(t), 1.6, dv), pz = lerp(lerp(-12, -4.2, g), -3.2, dv);
         f.world.sperm(U(px, py, pz), lerp(-0.5, -0.32, g), -0.1 * g - 0.42 * dv + 0.06 * Math.sin(t * 2) * dv, t, { jaw: 0.75 * dv + 0.1, amp: 0.4 + 0.7 * dv });
-        if (dv > 0.15) f.world.squid(U(3.1 + 0.25 * Math.sin(t * 3), lerp(-8.5, -4.0, smoothstep(W.it + 0.2, W.kilometer, t)) + 0.2 * Math.sin(t * 2.3), 0.6), -0.45, -0.5, t * 1.3, 0.85);
+        if (dv > 0.15) f.world.squid(U(1.35 + 0.2 * Math.sin(t * 3), lerp(-9.0, -4.35, smoothstep(W.it + 0.2, W.kilometer, t)) + 0.2 * Math.sin(t * 2.3), 0.6), -0.45, -0.75, t * 1.3, 0.72);
         if (dv < 0.98) {
           const up = 7.5 * smoothstep(W.it - 0.2, W.kilometer - 0.3, t) ** 1.2;
           const see = t > W.then + 0.35;
@@ -470,7 +470,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ nobody has ever proved it
     {
       id: 'zero proven cases', a: W.but2 - 0.08, b: W.and4 - 0.06, look: PIER_L, hand: 0.6,
-      cam: (t) => ({ pos: DP(0, 0, 0).add(move(t, W.but2, W.and4, V(-0.5, 1.5, 6.4), V(0.0, 1.5, 5.7), S2)), tgt: DP(0.05, 1.3, 0), fov: 46 }),
+      cam: (t) => ({ pos: DP(0, 0, 0).add(move(t, W.but2, W.and4, V(-0.5, 1.5, 6.4), V(-0.2, 1.5, 6.15), S2)), tgt: DP(move(t, W.but2, W.and4, V(0.05, 0, 0), V(0.14, 0, 0), S2).x, 1.3, 0), fov: 46 }),
       act: (t, f) => {
         f.world.pier({ t, board: 'zero', boardAt: V(0.5, DECK, -0.35) });
         const no = t > W.nobody;

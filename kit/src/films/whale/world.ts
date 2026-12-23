@@ -655,8 +655,10 @@ function drawBlue(c: Ctx, W: number, H: number) {
   c.beginPath();
   c.ellipse(600, 1760, 190, 150, 0, 0, 7);
   inked(c, '#f3a07e');
+  // the throat opens into the stomach: no line across, the stomach's colour starting on its own curve
   c.fillStyle = '#f7b3bd';
-  c.fillRect(567, 1600, 66, 40);
+  c.fillRect(567, 1590, 66, 36);
+  c.beginPath(); c.ellipse(600, 1760, 183, 143, 0, 0, 7); c.fillStyle = '#f3a07e'; c.fill();
   // pleats and the eye
   c.lineWidth = 6;
   c.globalAlpha = 0.6;
@@ -769,6 +771,9 @@ export interface World {
   face: (cam: THREE.Camera, exposure?: number) => void;
   reset: (t: number) => void;
 }
+const UP = new THREE.Vector3(0, 1, 0);
+const DQ = new THREE.Quaternion();
+const FLIP = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI);
 /** a label's paper in the graded frame, whatever the shot's exposure */
 const LABEL_K = 0.35;
 export const LABELS = ['30 METERS LONG', 'KRILL: 6 CM', 'GRAPEFRUIT', 'TOO SMALL!', '1 KM DOWN', '10 METERS', 'ACID', 'NO AIR', 'THROAT'];
@@ -867,9 +872,13 @@ export function buildWorld(scene: THREE.Scene): World {
   const boat = rowBoat(root);
   const lun = lunge(root);
   // foam and drops, placed by splash()
-  const NF = 46, ND = 130;
+  const NF = 46, ND = 340;
   const foam = new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 10, 8), flat('#ffffff', 1), NF);
-  const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 8, 6), flat('#e9fbff', 0.4), ND);
+  // water, not eggs: small see-through teardrops, stretched along their path, without an ink line (layer 1)
+  const tear = new THREE.LatheGeometry([[0, -1.5], [0.12, -1.05], [0.36, -0.45], [0.5, 0], [0.42, 0.3], [0.22, 0.46], [0, 0.5]].map(([x, y]) => new THREE.Vector2(x, y)), 10);
+  const waterMat = () => new THREE.MeshPhysicalMaterial({ color: '#bfe8fa', emissive: '#7cc4ea', emissiveIntensity: 0.35, roughness: 0.15, transparent: true, opacity: 0.72, depthWrite: false });
+  const drops = new THREE.InstancedMesh(tear, waterMat(), ND);
+  drops.layers.set(1);
   for (const o of [foam, drops]) { o.frustumCulled = false; root.add(o); }
   const fs = Array.from({ length: Math.max(NF, ND) }, () => [r(), r(), r(), r()]);
 
@@ -1048,7 +1057,8 @@ export function buildWorld(scene: THREE.Scene): World {
     mLamp = new THREE.PointLight('#ffdf9a', 1.5, 12, 1.0);
     mouth.add(mLamp);
   }
-  const drips = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: '#a8dcf4' }), 40);
+  const drips = new THREE.InstancedMesh(tear, waterMat(), 70);
+  drips.layers.set(1);
   drips.frustumCulled = false;
   root.add(drips);
 
@@ -1256,10 +1266,14 @@ export function buildWorld(scene: THREE.Scene): World {
         foam.setMatrixAt(i, m4);
       }
       for (let i = 0; i < ND; i++) {
-        const s = fs[i], a = s[0] * 6.283, v = size * (2.2 + 4.5 * s[1]), vy = Math.sqrt(size) * (5 + 6 * s[2]);
+        const s = fs[i], a = s[0] * 6.283, v = size * (1.6 + 4.6 * s[1]), vy = Math.sqrt(size) * (4.2 + 7 * s[2]);
         const y = vy * age - 5.5 * age * age;
-        const k = y < -0.2 ? 0.001 : size * (0.22 + 0.75 * s[3] * s[3]);
-        m4.compose(V(pos.x + Math.cos(a) * (size + v * age), pos.y + y, pos.z + Math.sin(a) * (size + v * age)), Q0, V(k, k * 1.35, k));
+        // little of it comes at the camera, so no drop grows big in the frame
+        const cx = Math.cos(a), cz = Math.sin(a) * (Math.sin(a) > 0 ? 0.35 : 1);
+        const vel = V(cx * v, vy - 11 * age, cz * v);
+        const sp = vel.length();
+        const k = y < -0.1 ? 0.0001 : 0.085 + 0.1 * s[3] ** 3;
+        m4.compose(V(pos.x + cx * (size + v * age), pos.y + y, pos.z + cz * (size + v * age)), DQ.setFromUnitVectors(UP, vel.multiplyScalar(1 / Math.max(1e-6, sp))), V(k, k * (1 + 0.09 * sp), k));
         drops.setMatrixAt(i, m4);
       }
       foam.instanceMatrix.needsUpdate = drops.instanceMatrix.needsUpdate = true;
@@ -1331,9 +1345,10 @@ export function buildWorld(scene: THREE.Scene): World {
       mLamp.position.set(0.45, 1.5, 0.9);
       mLamp.intensity = 3.2 + 0.3 * Math.sin(o.t * 9);
       drips.visible = true;
-      for (let i = 0; i < 40; i++) {
+      for (let i = 0; i < 70; i++) {
         const s = fs[i], u = (o.t * (0.6 + 0.4 * s[2]) + s[3]) % 1;
-        m4.compose(V(MOUTH.x + (s[0] - 0.5) * 3.4, 3.4 - 3.3 * u * u, MOUTH.z - 3 + s[1] * 5), Q0, V(1, 1.7, 1));
+        const k = 0.028 + 0.02 * s[2];
+        m4.compose(V(MOUTH.x + (s[0] - 0.5) * 3.6, 3.4 - 3.3 * u * u, MOUTH.z - 3.4 + s[1] * 3.9), FLIP, V(k, k * (1 + 0.9 * u), k));
         drips.setMatrixAt(i, m4);
       }
       drips.instanceMatrix.needsUpdate = true;
