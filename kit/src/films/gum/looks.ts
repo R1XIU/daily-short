@@ -62,7 +62,7 @@ export const STONE_L: Look = {
 export const LAB_L: Look = { ...SHOP_L, hemiSky: '#eaf0ff', hemiGround: '#a8b0d0', key: 1.4, keyColor: '#fff6e4', keyDir: dir(-0.35, 0.8, 0.8), shadow: [3800, -0.5, 6, 1.8], tint: [1, 0.99, 0.98], grade: { ...SHOP_L.grade, exposure: 0.86 } };
 export const CLINIC_L: Look = { ...DAY, hemiSky: '#f4fffa', hemiGround: '#d8c4b8', keyDir: dir(0.4, 0.75, 0.85), shadow: [4200, -0.5, 6, 1.5], grade: { ...SHOP_L.grade, exposure: 0.6 } };
 /** The film-wide trim (the tunnel film's, already measured against the references). */
-export const TRIM: Partial<Grade> = { exposure: 0.8, gamma: 2.35, lift: 0.145, contrast: 1.35, sat: 0.8, gain: 0.95 };
+export const TRIM: Partial<Grade> = { exposure: 0.8, gamma: 2.35, lift: 0.134, contrast: 1.35, sat: 0.8, gain: 0.95 };
 
 /** The image-based light, one map per kind (soft fill and gloss). */
 export function skyLight(renderer: THREE.WebGLRenderer): Record<EnvKind, THREE.Texture> {

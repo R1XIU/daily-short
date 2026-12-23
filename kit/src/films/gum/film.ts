@@ -264,7 +264,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.room({ t, made: lerp(1, 7, remap(t, W.starts, W.calendar + 0.25)), cross: LBL(t, W.starts - 0.1), near: false });
         f.put('otto', P(ROOM, -0.95, 0, -1.4), { face: 'determined', arms: 'raise', look: -0.2, lean: 0.03 * Math.sin(t * 12) }, true);
-        f.world.cat({ pos: P(ROOM, 0.75, 0, -0.7), mood: 'tail', size: 0.8, rz: 0.05 * Math.sin(t * 7) });
+        f.world.cat({ pos: P(ROOM, 0.6, 0, -0.9), mood: 'tail', size: 0.8, rz: 0.05 * Math.sin(t * 7) });
       },
     },
     // ------------------------------------------------ the chart of him: the gum goes down
@@ -285,7 +285,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ the acid attack
     {
       id: 'stomach: acid', a: W.your0 - L, b: W.eat - 0.03, look: STOM_L, hand: 0.6,
-      cam: (t) => ({ pos: mv(STOM, t, W.your0, W.eat, [-1.4, 2.1, 7.2], [-0.4, 1.9, 5.6]), tgt: P(STOM, 0.0, 1.45, 0), fov: 50 }),
+      cam: (t) => ({ pos: mv(STOM, t, W.your0, W.eat, [-1.4, 2.1, 7.2], [-0.4, 1.9, 5.6]), tgt: P(STOM, 0.0, 1.3, 0), fov: 50 }),
       act: (t, f) => {
         const drop = remap(t, W.your0 - 0.2, W.your0 + 0.25), y = lerp(4.6, 0.85, drop * drop) + 0.05 * Math.sin(t * 3) + 0.18 * Math.sin(Math.PI * remap(t, W.your0 + 0.25, W.your0 + 0.6));
         const j = smoothstep(W.attacks - 0.35, W.attacks + 0.2, t);
@@ -306,33 +306,33 @@ function shots(): Shot[] {
     {
       id: 'stomach: what is left', a: W.it0 - 0.22, b: W.so1 - L, look: STOM_L, hand: 0.6,
       cam: keyPath([
-        K(W.it0 - 0.22, P(STOM, 0.9, 1.75, 4.9), P(STOM, 0.05, 1.35, 0), 50),
-        K(W.flavor + 0.3, P(STOM, 0.5, 1.8, 5.1), P(STOM, 0.0, 1.4, 0), 50),
-        K(W.basically, P(STOM, -0.6, 1.6, 5.2), P(STOM, 0.05, 1.35, 0), 50),
-        K(W.so1 - L, P(STOM, -0.9, 1.75, 6.0), P(STOM, 0.0, 1.6, 0), 50),
+        K(W.it0 - 0.22, P(STOM, 0.9, 1.75, 4.9), P(STOM, 0.05, 1.22, 0), 50),
+        K(W.flavor + 0.3, P(STOM, 0.5, 1.8, 5.1), P(STOM, 0.0, 1.22, 0), 50),
+        K(W.basically, P(STOM, -0.6, 1.6, 5.2), P(STOM, 0.05, 1.22, 0), 50),
+        K(W.so1 - L, P(STOM, -0.9, 1.75, 6.0), P(STOM, 0.0, 1.4, 0), 50),
       ]),
       act: (t, f) => {
         const r = t > W.but1 - 0.1, um = smoothstep(W.rubber + 0.35, W.acid1, t), b = 0.05 * Math.sin(t * 2.4), boing = r ? 0.12 * Math.sin((t - W.rubber) * 16) * Math.exp(-Math.max(0, t - W.rubber) * 3) * (t > W.rubber ? 1 : 0) : 0;
-        f.world.stomach({ t, jets: r ? um : 0.6 * (1 - smoothstep(W.flavor, W.but1, t)), target: P(STOM, 0, r ? 2.35 : 1.15, 0.2), duck: r ? P(STOM, lerp(2.2, 1.05, smoothstep(W.but1, W.basically, t)), 0.45, 0.9) : null, umbrella: um > 0.02 ? P(STOM, 0.0, lerp(4.4, 1.75, um), 0.25) : null });
+        f.world.stomach({ t, jets: r ? um : 0.6 * (1 - smoothstep(W.flavor, W.but1, t)), target: P(STOM, 0, r ? 2.35 : 1.15, 0.2), duck: r ? P(STOM, lerp(2.6, 1.15, smoothstep(W.but1, W.basically, t)), 0.48, -0.7) : null, umbrella: um > 0.02 ? P(STOM, 0.8, lerp(4.4, 1.42, um), 0.25) : null });
         f.world.gum({ pos: P(STOM, 0, 0.9 + b, 0.2), size: 1.35, face: !r ? (t < W.sugar ? 'shock' : 'calm') : t > W.cant ? 'smug' : 'calm', arms: um > 0.5 ? 'up' : 'down', shell: t < W.flavor ? 1 - remap(t, W.strips - 0.05, W.sugar + 0.1) : 0, sugar: remap(t, W.sugar - 0.15, W.flavor + 0.5), t, squash: 1 + boing, rz: 0.06 * Math.sin(t * 2) });
         const off = 1 - smoothstep(W.but1 - 0.25, W.but1 - 0.05, t);
         if (!r) { f.world.label({ text: 'SUGAR', pos: P(STOM, -0.42, 2.95, 0.6), k: LBL(t, W.sugar) * off, size: 0.23, strike: remap(t, W.sugar + 0.25, W.sugar + 0.45) }); f.world.label({ text: 'FLAVOR', pos: P(STOM, 0.36, 2.5, 0.6), k: LBL(t, W.flavor) * off, size: 0.23, strike: remap(t, W.flavor + 0.25, W.flavor + 0.45) }, 1); }
-        else f.world.label({ text: 'BASICALLY RUBBER', pos: P(STOM, 0.0, 3.3, 0.6), k: LBL(t, W.rubber), size: 0.2 });
+        else f.world.label({ text: 'BASICALLY RUBBER', pos: P(STOM, 0.0, 3.05, 0.6), k: LBL(t, W.rubber), size: 0.165 });
       },
     },
     // ------------------------------------------------ it has moved in; the housekeeper; the wave (one take)
     {
       id: 'stomach: the housekeeper', a: W.so1 - L, b: W.so2 - L, look: STOM_L, hand: 0.6,
       cam: keyPath([
-        K(W.so1 - L, P(STOM, -0.9, 1.75, 6.0), P(STOM, 0.0, 1.6, 0), 50),
+        K(W.so1 - L, P(STOM, -0.9, 1.75, 6.0), P(STOM, 0.0, 1.4, 0), 50),
         K(W.stuck, P(STOM, 0.1, 1.8, 5.6), P(STOM, -0.05, 1.55, -0.4), 50),
         K(W.then - 0.15, P(STOM, 0.4, 1.8, 5.0), P(STOM, -0.1, 1.5, -0.4), 50),
         K(W.housekeeper + 0.1, P(STOM, HK0 + 0.75, 1.0, 4.1), P(STOM, HK0 + 0.25, 1.65, 0), 50),
         K(W.every - 0.1, P(STOM, HK0 + 0.65, 1.0, 3.9), P(STOM, HK0 + 0.25, 1.65, 0), 50),
-        K(W.hours, P(STOM, -0.7, 2.6, 7.6), P(STOM, -0.5, 2.65, -1), 54),
+        K(W.hours, P(STOM, -0.7, 2.6, 7.6), P(STOM, -0.5, 2.45, -1), 54),
         K(W.powerful, P(STOM, -0.9, 2.3, 7.8), P(STOM, -0.9, 2.1, -0.5), 54),
-        K(W.sweeps, P(STOM, 0.4, 1.9, 7.0), P(STOM, 0.6, 1.5, -0.3), 54),
-        K(W.so2 - L, P(STOM, 1.6, 1.8, 6.0), P(STOM, 2.6, 1.6, -1.4), 52),
+        K(W.sweeps, P(STOM, 0.9, 1.9, 7.0), P(STOM, 1.2, 1.5, -0.3), 54),
+        K(W.so2 - L, P(STOM, 1.9, 1.8, 6.4), P(STOM, 2.95, 1.6, -1.4), 52),
       ]),
       act: (t, f) => {
         const lv = LV(t), x = hkX(t), go = t > W.powerful - 0.1, bx = x + 0.95, out = easeInOutSine(remap(t, W.sweeps + 0.25, W.left + 0.15));
@@ -340,7 +340,7 @@ function shots(): Shot[] {
         const r = smoothstep(W.so1 - L, W.so1 + 0.4, t); // his furniture comes up through the acid under him
         const nk = 1 - smoothstep(W.sweeps - 0.15, W.sweeps + 0.35, t);
         const nest = P(STOM, nx, lv + 0.05 + 0.03 * Math.sin(t * 2) - 2.6 * (1 - r), -0.35).lerp(P(EXIT, 0, 0, 0.2), 1 - nk);
-        f.world.stomach({ t, level: lv, nest, nestK: nk, pict: r, umbrella: r < 1 ? P(STOM, 0, 1.75 + 3 * r, 0.25) : null, duck: P(STOM, 1.05 + 2.5 * r, 0.45 - 0.9 * r, 0.9), clock: t > W.then && t < W.powerful + 0.6 ? 9 + 5 * smoothstep(W.every, W.powerful, t) * 1.2 : null, waveX: go ? x - 1.7 : null, sweep: go ? bx : null, broom: t > W.then - 0.3 ? { pos: P(STOM, x + (go ? 0.95 : 0.62) + 0.09 * Math.sin(t * 9) * (go ? 1 : 0), lv + 0.3, 0.35), rz: go ? 0.75 : -0.05 } : null });
+        f.world.stomach({ t, level: lv, nest, nestK: nk, pict: r, umbrella: r < 1 ? P(STOM, 0.8, 1.42 + 3.4 * r, 0.25) : null, duck: P(STOM, 1.15 + 2.5 * r, 0.48 - 0.9 * r, -0.7), clockIn: smoothstep(W.every - 0.1, W.every + 0.4, t), clock: t > W.every - 0.1 && t < W.powerful + 0.6 ? 9 + 5 * smoothstep(W.every, W.powerful, t) * 1.2 : null, waveX: go ? x - 1.7 : null, sweep: go ? bx : null, broom: t > W.then - 0.3 ? { pos: P(STOM, x + (go ? 0.95 : 0.62) + 0.09 * Math.sin(t * 9) * (go ? 1 : 0), lv + 0.3, 0.35), rz: go ? 0.75 : -0.05 } : null });
         const g0 = gone ? P(STOM, bx + 0.5, lv + 0.65 + 0.12 * Math.abs(Math.sin(t * 9)), 0.35) : P(STOM, 0, 0.9 + 0.05 * Math.sin(t * 2.4), 0.2).lerp(seat, r).add(V(0, 0.35 * Math.sin(Math.PI * r), 0));
         const gp = out > 0 ? g0.lerp(P(EXIT, -0.1, 0.05, 0.25), out) : g0;
         f.world.gum({ pos: gp, size: lerp(1.35, 0.95, r) * (1 - 0.6 * smoothstep(0.75, 1, out)), face: t < W.then ? (t < W.stuck ? 'smug' : 'sleep') : go ? 'shock' : t > W.housekeeper + 0.3 ? 'shock' : 'calm', arms: go ? 'wave' : 'behind', t, rz: gone ? -3 * (bx + 0.4) : 0.05 * Math.sin(t * 1.6) });
@@ -367,7 +367,7 @@ function shots(): Shot[] {
         f.put('otto', P(ZOO, 0.55, 0, 1.2), { face: t > W.six0 ? 'shock' : 'neutral', arms: t > W.six0 ? 'up' : 'hips', armsFrom: 'hips', armsK: smoothstep(W.six0 - 0.1, W.six0 + 0.25, t), look: -0.5, tilt: -0.12 }, true);
         f.put('mabel', P(ZOO, -0.35, 0, 1.0), { face: 'smug', arms: 'raise', look: -0.3 }, true);
         f.world.cat({ pos: P(ZOO, -1.35, 0, 1.7), mood: 'chew', size: 0.85, rz: 0.03 * Math.sin(t * 14) });
-        f.world.label({ text: '6 METERS', pos: P(ZOO, -0.3, 6.62, 0.2), k: LBL(t, W.six0), size: 0.42 });
+        f.world.label({ text: '6 METERS', pos: P(ZOO, 0.35, 6.45, 0.2), k: LBL(t, W.six0), size: 0.4 });
       },
     },
     // ------------------------------------------------ a few days later
@@ -406,7 +406,7 @@ function shots(): Shot[] {
       id: 'lab: the lump and the map', a: W.and6 - L, b: W.that2 - L, look: LAB_L, hand: 0.6,
       cam: keyPath([
         K(W.and6 - L, P(LUMP, -0.6, 0.55, 5.3), P(LUMP, -0.4, 0.2, 0), 48),
-        K(W.longer, P(LUMP, -0.1, 0.35, 3.3), P(LUMP, -0.05, 0.15, 0), 48),
+        K(W.longer, P(LUMP, -0.3, 0.4, 4.3), P(LUMP, -0.3, 0.12, 0), 48),
         K(W.denmark - 0.05, P(MAP, 0.7, -0.4, 6.3), P(MAP, 0.38, -0.4, 0), 48),
         K(W.denmark + 0.55, P(MAP, 0.7, -0.35, 5.9), P(MAP, 0.32, -0.36, 0), 48),
         K(W.lump + 0.05, P(LUMP, -0.3, 0.45, 5.0), P(LUMP, -0.42, 0.25, 0), 48),
@@ -416,7 +416,7 @@ function shots(): Shot[] {
         const d = t > W.denmark + 0.5, lift = smoothstep(W.lump - 0.5, W.lump, t);
         f.world.lab({ t, map: smoothstep(W.in1 - 0.35, W.in1 + 0.05, t) * (1 - smoothstep(W.lump - 0.45, W.lump - 0.1, t)), pin: remap(t, W.denmark - 0.05, W.denmark + 0.2) ** 2, lift: d ? 0.55 * lift : 0 });
         f.put('doc', P(LAB, -0.42, 0, 0.0), { face: d ? 'shock' : 'smug', arms: d ? 'point' : 'hips', armsFrom: 'hips', armsK: smoothstep(W.lump - 0.4, W.lump, t), look: 0.7, talk: talk(t, t > W.denmark) }, false);
-        f.world.cat({ pos: P(LAB, 1.25, 1.16, -0.25), mood: 'chew', size: 0.5, bubble: 0.22 + 0.12 * Math.sin(t * 2), rz: 0.02 * Math.sin(t * 13) });
+        f.world.cat({ pos: P(LAB, 1.12, 1.16, -0.2), mood: 'chew', size: 0.5, bubble: 0.22 + 0.12 * Math.sin(t * 2), rz: 0.02 * Math.sin(t * 13) });
         f.world.label({ text: 'BIRCH TAR', pos: P(LUMP, -0.12, 1.45, 0.3), k: LBL(t, W.birch), size: 0.17 });
       },
     },
@@ -428,8 +428,8 @@ function shots(): Shot[] {
         f.world.stone({ t, near: P(STONE, -1.75, 0, 2.3) });
         const c = Math.floor(t * 5.5) % 3;
         f.put('lola', P(STONE, -0.25, 0, 0.25), { face: 'smug', arms: 'belly', talk: [1, 2, 1][c], look: 0.5, tilt: 0.06 * Math.sin(t * 11), bob: 3 * Math.sin(t * 17), breath: t }, false);
-        f.world.cat({ pos: P(STONE, -0.98, 0, 0.75), mood: 'wild', size: 0.72, rz: 0.04 * Math.sin(t * 5) });
-        f.world.label({ text: 'ALMOST 6,000 YEARS', pos: P(STONE, 0.05, 3.55, 0.3), k: LBL(t, W.six1), size: 0.2 });
+        f.world.cat({ pos: P(STONE, -0.86, 0, 0.75), mood: 'wild', size: 0.72, rz: 0.04 * Math.sin(t * 5) });
+        f.world.label({ text: 'ALMOST 6,000 YEARS', pos: P(STONE, 0.05, 3.55, 0.3), k: LBL(t, W.six1), size: 0.165 });
         void FIRE;
       },
     },
@@ -476,8 +476,8 @@ function shots(): Shot[] {
       ]),
       act: (t, f) => {
         const pull = t > W.and9 - 0.15, pop = remap(t, W.out2 - 0.04, W.out2 + 0.22), tug = Math.sin(t * 13), back = 0.32 * smoothstep(W.doctors, W.get, t);
-        const hx = 0.42 + back + 0.04 * tug + 0.42 * pop;
-        f.world.clinic({ t, clump: remap(t, W.until, W.plug), pull: pull ? P(CLINIC, hx - 0.28 - 0.7 * pop, 1.22 - 0.5 * pop, 0.32) : null, out: pop });
+        const hx = 0.42 + back + 0.04 * tug + 0.28 * pop;
+        f.world.clinic({ t, clump: remap(t, W.until, W.plug), pull: pull ? P(CLINIC, hx - 0.28 - 0.58 * pop, 1.22 - 0.5 * pop, 0.32) : null, out: pop });
         if (pull) {
           f.put('doc', P(CLINIC, hx + 0.14, 0, 0.25), { face: pop > 0 ? 'shock' : 'determined', arms: 'lever', phase: 0.4, look: -0.7, lean: 0.2 + 0.05 * tug + 0.2 * pop, emanata: 0.5 }, true);
           f.put('mabel', P(CLINIC, hx + 0.84, 0, 0.0), { face: pop > 0 ? 'laugh' : 'angry', arms: 'lever', phase: 0.4, look: -0.7, lean: 0.24 + 0.05 * tug + 0.2 * pop }, true);
@@ -492,9 +492,9 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: mv(STREET, t, W.so3, W.it1, [6.2, 1.5, 2.9], [5.0, 1.5, 2.6]), tgt: P(STREET, 0.0, 1.9, 1.0), fov: 50 }),
       act: (t, f) => {
         f.world.street({ t, rain: false });
-        f.put('otto', P(STREET, 0, 0, 1.75), { face: 'neutral', arms: 'shrug', armsFrom: 'down', armsK: smoothstep(W.so3, W.so3 + 0.3, t), look: 0.5, tilt: 0.1 * Math.sin(t * 3) }, false);
-        f.put('mabel', P(STREET, 0.1, 0, 0.7), { face: 'smug', arms: t > W.swallow1 - 0.2 ? 'up' : 'hips', armsFrom: 'hips', armsK: smoothstep(W.swallow1 - 0.2, W.swallow1 + 0.1, t), look: -0.5, talk: talk(t) }, true);
-        f.world.cat({ pos: P(STREET, 1.4, 0, lerp(0.1, 1.5, remap(t, W.so3 - 0.2, W.it1))), mood: Math.floor(t * 7) % 2 ? 'walkA' : 'walkB', size: 0.7, flip: true, bubble: 0.6 });
+        f.put('otto', P(STREET, 0, 0, 1.6), { face: 'neutral', arms: 'shrug', armsFrom: 'down', armsK: smoothstep(W.so3, W.so3 + 0.3, t), look: 0.5, tilt: 0.1 * Math.sin(t * 3) }, false);
+        f.put('mabel', P(STREET, 0.1, 0, 0.3), { face: 'smug', arms: t > W.swallow1 - 0.2 ? 'up' : 'hips', armsFrom: 'hips', armsK: smoothstep(W.swallow1 - 0.2, W.swallow1 + 0.1, t), look: -0.5, talk: talk(t) }, true);
+        f.world.cat({ pos: P(STREET, 1.0, 0, lerp(-0.4, 1.05, remap(t, W.so3 - 0.2, W.it1))), mood: Math.floor(t * 7) % 2 ? 'walkA' : 'walkB', size: 0.7, flip: true, bubble: 0.6 });
       },
     },
     // ------------------------------------------------ straight through
@@ -521,7 +521,7 @@ function shots(): Shot[] {
         f.put('mabel', P(ROOM, 0.2, 0, 0.1), { face: t < W.seven1 ? 'laugh' : 'smirk', arms: t < W.seven1 ? 'down' : 'shrug', armsFrom: 'down', armsK: smoothstep(W.seven1, W.seven1 + 0.3, t), look: -0.4, tilt: 0.05 }, true);
         const u = remap(t, W.about, W.end);
         f.world.cat({ pos: P(ROOM, 0.88 + 0.08 * Math.sin(t * 2.5), 0.75 + 1.1 * easeInOutSine(u), 0.45), mood: 'float', size: 0.7, bubble: 1.25, rz: 0.12 * Math.sin(t * 2.2) });
-        f.world.label({ text: '7 YEARS EARLY', pos: P(ROOM, 0.0, 3.35, 0.2), k: LBL(t, W.seven1 + 0.1), size: 0.22 });
+        f.world.label({ text: '7 YEARS EARLY', pos: P(ROOM, 0.0, 3.35, 0.2), k: LBL(t, W.seven1 + 0.1), size: 0.185 });
       },
     },
   ];

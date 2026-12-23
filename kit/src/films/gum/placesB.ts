@@ -73,7 +73,7 @@ export function buildTube(root: P3) {
   vs.forEach((v, i) => { const p = tubePath(v.d), dir = V(Math.cos(v.a), Math.sin(v.a), 0); q.setFromUnitVectors(up, dir.clone().negate()); m.compose(p.addScaledVector(dir, R - 0.16 * v.k), q, V(1, v.k, 1)); vil.setMatrixAt(i, m); vil.setColorAt(i, col.set(['#ff9fb0', '#f27f94', '#ffb7a8', '#f6a0c0'][i % 4])); });
   vil.frustumCulled = false; vil.receiveShadow = true; root.add(vil);
   // day signs hung from the ceiling, like a motorway's; a "NO GUM" joke at the start
-  const signs = [['DAY 1', 30], ['DAY 2', 36], ['DAY 3', 42.5]].map(([s, d]) => { const h = new THREE.Group(); h.position.copy(tubePath(d as number)).add(V(0, 0.78, 0)); root.add(h); pic(1.55, 0.6, 512, (c, W, H) => { rr(c, 8, 8, W - 16, H - 16, 34); c.fillStyle = '#2f8f6b'; c.fill(); c.lineWidth = 13; c.strokeStyle = PAL.ink; c.stroke(); rr(c, 24, 24, W - 48, H - 48, 24); c.lineWidth = 7; c.strokeStyle = '#ffffff'; c.stroke(); text(c, s as string, W / 2, H * 0.55, H * 0.56, '#ffffff'); }, h, 0, 0, 0, 0.35); for (const x of [-0.55, 0.55]) mesh(cyl(0.02, 0.02, 0.7, 6), flat(PAL.ink), h, x, 0.6, -0.02, false); return h; });
+  const signs = [['DAY 1', 30], ['DAY 2', 36], ['DAY 3', 42.5]].map(([s, d]) => { const h = new THREE.Group(); h.position.copy(tubePath(d as number)).add(V(0, 0.55, 0)); root.add(h); h.scale.setScalar(0.85); pic(1.55, 0.6, 512, (c, W, H) => { rr(c, 8, 8, W - 16, H - 16, 34); c.fillStyle = '#2f8f6b'; c.fill(); c.lineWidth = 13; c.strokeStyle = PAL.ink; c.stroke(); rr(c, 24, 24, W - 48, H - 48, 24); c.lineWidth = 7; c.strokeStyle = '#ffffff'; c.stroke(); text(c, s as string, W / 2, H * 0.55, H * 0.56, '#ffffff'); }, h, 0, 0, 0, 0.35); for (const x of [-0.55, 0.55]) mesh(cyl(0.02, 0.02, 0.7, 6), flat(PAL.ink), h, x, 0.6, -0.02, false); return h; });
   const pals = [['#7cbf5c', 0.2, 1], ['#f7cf4a', 0.2, 0.7], ['#7cbf5c', 0.17, 1], ['#f28a3c', 0.24, 0.35], ['#f7cf4a', 0.18, 0.7]].map(([k, R0, f]) => { const b = mesh(ball(R0 as number, 18), flat(k as string, 0.4), root); b.scale.y = f as number; return b; });
   const lt = lampAt(root, '#ffe6d8', 5, 12, 1.4), lt2 = lampAt(root, '#ff9a9a', 2.5, 12, 1.4);
   const beads = Array.from({ length: 34 }, (_, i) => mesh(ball(0.05 + 0.03 * (i % 3), 10), new THREE.MeshStandardMaterial({ color: i % 2 ? '#e8f0a0' : '#ffe0b8', roughness: 0.2 }), root, 0, 0, 0, false));
@@ -81,7 +81,7 @@ export function buildTube(root: P3) {
     pals.forEach((p, i) => { p.visible = o.on; const d = o.d + [-1.1, 1.6, 2.7, -0.5, 3.4][i], a = -Math.PI / 2 + [0.55, -0.6, 0.4, -0.75, 0.1][i] + 0.35 * Math.sin(o.t * 2.6 + i * 2); p.position.copy(tubePath(d)).add(V(Math.cos(a) * 1.0, Math.sin(a) * 1.0 + 0.12 * Math.abs(Math.sin(o.t * 6 + i)), 0)); p.rotation.set(-o.d * 2, 0, i); });
     signs.forEach((s) => (s.visible = o.on && o.signs === true));
     beads.forEach((b, i) => { b.visible = o.on; const d = o.d - 2 + ((i * 0.77 + o.t * 0.8) % 9); b.position.copy(tubePath(d)).add(V(1.22 * Math.sin(i * 2.4 + o.t), 1.22 * Math.cos(i * 2.4 + o.t), 0)); });
-    lt.intensity = o.on ? 5 : 0; lt2.intensity = o.on ? 2.5 : 0; lt.position.copy(tubePath(o.d + 2.5)).add(V(0, 0.9, 0)); lt2.position.copy(tubePath(o.d - 4.5));
+    lt.intensity = o.on ? 5 : 0; lt2.intensity = o.on ? 2.5 : 0; lt.position.copy(tubePath(o.d + 1.4)).add(V(0, 0.9, 0)); lt2.position.copy(tubePath(o.d - 4.5));
   };
 }
 
@@ -215,7 +215,7 @@ export function buildLab(root: P3) {
     const pk = clamp01(o.pin ?? 1); map.scale.y = Math.max(0.01, o.map ?? 0); map.visible = (o.map ?? 0) > 0.02; pin.position.set((0.69 - 0.5) * 2.2, -1.27 + (0.5 - 0.813) * 2.5 + 1.6 * (1 - pk), 0.04); pin.visible = pk > 0.01;
     const k = clamp01(o.dna ?? 0), open = (o.dna ?? 0) > 0 || (o.lift ?? 0) > 0; bell.visible = rim.visible = knob.visible = !open; lump.position.y = L.y + 0.62 * (o.lift ?? 0); lump.rotation.y = 0.5 * o.t;
     for (let i = 0; i < N; i++) { const u = i / N, on = clamp01(k * 1.35 * N * 0.12 - u * N * 0.12), a = u * 9 + o.t * 1.6, y = L.y + 0.36 + u * 2.35, R = 0.44 * on, P = [V(L.x + Math.cos(a) * R, y, L.z + Math.sin(a) * R), V(L.x - Math.cos(a) * R, y, L.z - Math.sin(a) * R)]; for (const s of [0, 1]) { const b = hx[i * 2 + s]; b.visible = on > 0.02; b.position.copy(P[s]); b.scale.setScalar(Math.max(0.01, on)); } const w = rg[i]; w.visible = on > 0.02 && i % 2 === 0; if (w.visible) { w.position.set(L.x, y, L.z); w.scale.set(1, Math.max(0.01, 2 * R), 1); w.quaternion.setFromUnitVectors(V(0, 1, 0), P[0].clone().sub(P[1]).normalize()); } }
-    const fk = clamp01(o.face ?? 0); face.visible = fk > 0.01; face.position.set(L.x + 0.02, 3.6 + 0.04 * Math.sin(o.t * 2), L.z + 0.62); face.scale.setScalar(Math.max(0.01, easeOutBack(fk)));
+    const fk = clamp01(o.face ?? 0); face.visible = fk > 0.01; face.position.set(L.x + 0.02, 3.35 + 0.04 * Math.sin(o.t * 2), L.z + 0.62); face.scale.setScalar(Math.max(0.01, easeOutBack(fk)));
     fl.forEach((b) => { const { x, h, i } = b.userData as { x: number; h: number; i: number }, u = (o.t * 0.8 + i * 0.25 + x) % 1; b.position.set(x + 0.03 * Math.sin(u * 9), 1.52 + h + u * 0.55, -0.72); b.scale.setScalar(1.2 * (1 - u) + 0.2); });
   };
 }
