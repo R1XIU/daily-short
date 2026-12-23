@@ -9,6 +9,7 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 | 2026-12-25 | 11 whale | film-whale | ready, v5 watched |
 | 2026-12-26 | 12 nosleep | film-nosleep | ready, v5 watched |
 | 2026-12-27 | 14 trex | film-trex | ready, v5 watched |
+| 2026-12-28 | 16 gum | film-gum | ready, v4 watched |
 
 If a film isn't ready on its day, the next ready one takes its place.
 
