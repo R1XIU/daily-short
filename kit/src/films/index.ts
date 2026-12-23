@@ -3,6 +3,7 @@
 import { FilmDef } from '../types';
 import { ant } from './ant';
 import { earth } from './earth';
+import { gum } from './gum';
 import { jupiter } from './jupiter';
 import { lightning } from './lightning';
 import { moon } from './moon';
@@ -16,4 +17,4 @@ import { whale } from './whale';
 import { mill } from './mill';
 import { starterDay, starterNight } from './starter';
 
-export const FILMS: FilmDef[] = [ant, earth, jupiter, lightning, lightspeed, mill, moon, nosleep, quicksand, starterDay, starterNight, trex, tunnel, water, whale];
+export const FILMS: FilmDef[] = [ant, earth, gum, jupiter, lightning, lightspeed, mill, moon, nosleep, quicksand, starterDay, starterNight, trex, tunnel, water, whale];
