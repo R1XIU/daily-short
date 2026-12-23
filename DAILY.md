@@ -120,6 +120,30 @@ clipped labels and a character out of frame. Spend the time on what a viewer see
 - Score each version out of 10 on look, motion, pace, captions, sound and story in REVISIONS.md, and end with how the
   film compares with the last one.
 
+## 3c. Fuller pictures (the user asked on 2026-12-23: "너무 심심하니 다음부턴 영상에 다른 요소를 쫌 넣어봐 더 디테일되게")
+
+The films looked plain to the user: one or two people in front of an empty wall, sky or floor. For every new film, plan
+these in `PILES.md` before building, and check them on the stills:
+
+- **Three layers in every place:** something near the camera (a plant, a railing, a lamp, a shelf edge, soft and at the side), the
+  action, and a background with its own shapes. No shot with a bare wall, sky or floor over more than about a third of it.
+- **Set dressing that belongs there:** at least 6 different props in each place, and a surface pattern or texture on
+  the big surfaces (boards, tiles, wallpaper, strata, waves).
+- **Something alive behind the action** in every shot over 2 s: a cat, birds, fish, passers-by, a turning fan, steam, rain, a
+  flickering lamp, passing clouds.
+- **A third character or animal** with a small story of its own that runs through the film (it starts, it gets into
+  trouble, it pays off at the end), never named by the narrator.
+- **A background joke in at least 3 shots** (a poster, a silly shop, something odd in the window), for the second viewing.
+- **Light and weather change** between places: morning, rain, neon, snow, lamplight, not always clear day or plain night.
+- **More picture ideas for the facts:** a cutaway, a size comparison, a split screen, a map, a chart built from real things;
+  at least 3 different kinds in a film.
+- **The number:** detail 3.0 to 4.5% (the old floor was 2.5%). It follows from the list above; never add thin lines or
+  noise only to raise it.
+
+Still first: the face, the action and the sign must be the clearest thing in the shot. Dressing never goes behind the caption, across
+a face or over writing, is calmer in colour than the cast, and any writing on it is whole or not there. The music stays
+calm. If the renders get too slow, cut props far from the camera first.
+
 ## 4. The loop: v2 … v5, then stop
 
 Each round, as the skill's `references/loop.md` says: measure ours
