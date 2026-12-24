@@ -194,7 +194,7 @@ const fireLook = (A: Look, k: number, day = 1): Look => {
   return { ...A, hemiSky: c(A.hemiSky, '#ffd8a0'), hemiGround: c(A.hemiGround, '#e09a78'), hemi: lerp(A.hemi, 1.25, k), key: lerp(A.key, 1.9, k), keyColor: c(A.keyColor, '#ffd090'), fog: c(A.fog, '#f0a070'), clear: c(A.clear, '#f0a070'), sky: { ...A.sky, top: c(A.sky.top, '#e07a50'), bottom: c(A.sky.bottom, '#ffd890'), stars: A.sky.stars * (1 - 0.9 * k * day) } };
 };
 /** how high Santa has climbed on the speed ruler (m) */
-const climb = (t: number) => lerp(-3.6, 28.6, easeInOutSine(remap(t, W.fly - 0.3, W.thousand0 + 0.42)));
+const climb = (t: number) => lerp(0.15, 28.6, easeInOutSine(remap(t, W.fly - 0.04, W.thousand0 + 0.42)));
 /** the days racing past the cookie mountain */
 const spin = (t: number) => 9 * easeInOutSine(remap(t, W.house1, W.years + 0.4)) * 2 + 0.6;
 const heapLook = (t: number): Look => { const d = 0.5 + 0.5 * Math.cos(spin(t) - 1.1); return blendObj(HEAP_N, { ...HEAP_D, envKind: HEAP_N.envKind }, smoothstep(0.25, 0.75, d)) as Look; };
@@ -311,12 +311,13 @@ function shots(): Shot[] {
     {
       id: 'ruler: a thousand', a: W.so0 - L, b: W.the1 - L, look: RULER_L, lookFn: (t) => blendObj(RULER_L, HIGH_L, smoothstep(W.about1 - 0.3, W.thousand0 + 0.5, t)) as Look, hand: 0.6, blur: 4,
       cam: (t) => {
-        const y = Math.max(climb(t) + 0.55, 0.95), up = smoothstep(W.fly, W.about1 + 0.3, t), sy = y + 0.25 * Math.exp(-Math.pow(climb(t) - 0.4, 2) * 2);
-        return { pos: P(RULER, lerp(0.7, 0.1, up), sy + lerp(0.35, -0.5, up), lerp(6.6, 9.0, up)), tgt: P(RULER, lerp(0.12, 0.2, up), sy + 0.35 * up, 0), fov: 50 };
+        const y = Math.max(climb(t) + 0.55, 0.66), up = smoothstep(W.fly, W.about1 + 0.3, t), sy = y + 0.25 * Math.exp(-Math.pow(climb(t) - 0.4, 2) * 2);
+        const late = Math.max(0, t - W.thousand0 - 0.4);
+        return { pos: P(RULER, lerp(0.7, 0.1, up) - 0.75 * late, sy + lerp(0.35, -0.5, up) - 0.25 * late, lerp(6.6, 9.0, up) - 0.55 * late), tgt: P(RULER, lerp(0.12, 0.2, up), sy + 0.35 * up, 0), fov: 50 };
       },
       act: (t, f) => {
         const top = smoothstep(W.thousand0 - 0.1, W.thousand0 + 0.45, t);
-        const o: SleighPose = { pos: P(RULER, lerp(0.9, -0.5, top), climb(t) + 0.08 * Math.sin(t * 9), 0.9), t, rz: lerp(1.05, 0.2, top), size: 0.62, trail: 1, fire: 0, gal: 7 };
+        const o: SleighPose = { pos: P(RULER, lerp(lerp(-7.5, 0.9, easeOutCubic(remap(t, W.fly - 0.42, W.fly + 0.24))), -0.5, top), climb(t) + 0.08 * Math.sin(t * 9), lerp(-1.9, 0.9, smoothstep(W.about1 - 0.05, W.thousand0 + 0.15, t))), t, rz: lerp(lerp(0.08, 1.05, smoothstep(W.fly - 0.18, W.fly + 0.24, t)), 0.2, top), size: 0.62, trail: 1, fire: 0, gal: 7 };
         f.world.ruler({ t, dash: smoothstep(W.fly, W.about1 + 0.2, t) });
         ride(f, o, { face: top > 0.6 ? 'laugh' : 'determined', arms: 'up', look: 0.3 }, { mood: 'shock' });
         f.world.label({ text: '1,000 KM/S', pos: P(RULER, 0.15, 31.75, 0.8), k: LBL(t, W.thousand0 + 0.15), size: 0.36 });
@@ -347,16 +348,16 @@ function shots(): Shot[] {
     {
       id: 'village: the whole sky', a: W.so1 - 0.12, b: W.his1 - L, look: VILL_L, lookFn: (t) => fireLook(VILL_L, smoothstep(W.so1 + 0.1, W.light + 0.25, t) * (1 + 0.04 * Math.sin(t * 21))), hand: 0.8,
       cam: keyPath([
-        K(W.so1 - 0.12, P(VILL, 0.6, 1.9, 15.6), P(VILL, 0.1, 5.2, 0), 58),
-        K(W.light, P(VILL, 0.3, 1.8, 15.9), P(VILL, 0.05, 5.0, 0), 58),
-        K(W.his1 - L, P(VILL, 0.1, 1.7, 15.0), P(VILL, 0.0, 4.5, 0), 58),
+        K(W.so1 - 0.12, P(VILL, 0.85, 1.9, 15.8), P(VILL, 0.35, 5.2, 0), 58),
+        K(W.light, P(VILL, 0.55, 1.8, 16.1), P(VILL, 0.3, 5.0, 0), 58),
+        K(W.his1 - L, P(VILL, 0.4, 1.7, 15.4), P(VILL, 0.25, 4.6, 0), 58),
       ]),
       act: (t, f) => {
         const u = remap(t, W.so1 - 0.25, W.his1 + 0.3), k = smoothstep(W.so1 + 0.1, W.light + 0.25, t);
         f.world.village({ t, all: 1, melt: 0.9 * smoothstep(W.light, W.his1 - 0.1, t), shock: true, aur: 0.7 * (1 - k) });
         const o: SleighPose = { pos: P(VILL, lerp(-15, 5.5, u), 11.2 + 2.2 * Math.sin(u * 2.4), -5), t, rz: 0.2 - 0.25 * u, size: 1.25, fire: 1, gal: 8 };
         ride(f, o, { face: 'shock', arms: 'flail', phase: t * 0.9, emanata: 0.6 }, { mood: 'shock' });
-        f.put('otto', P(VILL, -0.95, 0, 9.4), { face: k > 0.5 ? 'laugh' : 'shock', arms: 'up', look: 0.4, turn: 0.2, tilt: -0.12, emanata: 0.5 }, false);
+        f.put('otto', P(VILL, -0.8, 0, 9.3), { face: k > 0.5 ? 'laugh' : 'shock', arms: 'up', look: 0.4, turn: 0.2, tilt: -0.12, emanata: 0.5 }, false);
         f.put('kid', P(VILL, 0.35, 0.12 * Math.abs(Math.sin(t * 7)), 9.9), { face: 'laugh', arms: 'point', look: 0.4, tilt: -0.15 }, false);
       },
     },
@@ -416,7 +417,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ so how?
     {
       id: 'workshop: how', a: W.so2 - L, b: W.easy - L, look: HALL_L, hand: 0.6,
-      cam: (t) => ({ pos: mv(HALL, t, W.so2, W.easy, [-0.6, 1.75, 5.7], [-0.1, 1.7, 5.05]), tgt: P(HALL, -0.05, 1.45, 0.2), fov: 48 }),
+      cam: (t) => ({ pos: mv(HALL, t, W.so2, W.easy, [-0.4, 1.75, 5.7], [-0.15, 1.7, 5.05]), tgt: P(HALL, -0.17, 1.45, 0.2), fov: 48 }),
       act: (t, f) => {
         f.world.hall({ t, open: 0 }); f.put('santa', P(HALL, -0.2, 0, 0.5), { face: 'worried', arms: 'shrug', look: 0.5 * Math.sin(t * 3), tilt: 0.1, talk: talk(t) }, false);
         f.put('elfB', P(HALL, 1.0, 0, -0.5), { face: 'neutral', arms: 'cross', look: -0.8, turn: -0.4 }, false);
@@ -454,7 +455,7 @@ function shots(): Shot[] {
         f.put('santa', P(YARD, -0.05, 0.6, 0.75), { face: 'laugh', arms: 'up', look: 0.2, tilt: 0.05 * Math.sin(t * 5) }, false);
         if (near > 0) f.put('elfA', P(YARD, -0.32, 0.16 * Math.abs(Math.sin(t * 7)) * (1 - LBL(t, W.twenty)), lerp(4.8, 3.2, near) * 1.0), { face: 'laugh', arms: t > W.twenty - 0.2 ? 'point' : 'up', look: 0.6, turn: 0.25, talk: talk(t, t > W.each) }, false);
         const e = t - W.elves; for (let i = 0; i < 6; i++) { const u = clamp01((e + 0.2 - i * 0.13) / 1.3); if (u > 0 && u < 1) f.world.star(i, { pos: P(YARD, (i % 2 ? 1 : -1) * (2 + 3.4 * i * 0.4) + 6 * u * (i % 3 - 1), 2 + 24 * u, -20 - 5 * i), ang: 1.2 - 0.25 * (i % 3), len: 7, size: 1.0 }); }
-        f.world.cat({ pos: P(YARD, -1.15, 0, 3.4), mood: 'sit', hat: 'elf', size: 0.8, fat: 1.35, rz: 0.04 * Math.sin(t * 4) });
+        f.world.cat({ pos: P(YARD, 0.78, 0, 3.55), mood: 'sit', hat: 'elf', size: 0.6, fat: 1.35, rz: 0.04 * Math.sin(t * 4) });
         f.world.label({ text: '10 MILLION ELVES', pos: P(YARD, 0.35, 7.1, 0), k: LBL(t, W.ten + 0.1) * (1 - smoothstep(W.and4, W.and4 + 0.3, t)), size: 0.3 });
       },
     },

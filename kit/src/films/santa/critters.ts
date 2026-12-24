@@ -172,7 +172,7 @@ export class Meteor {
     mesh(geo, flat('#9a8fb4', 0.95), this.rock); for (let i = 0; i < 9; i++) { const a = r() * 6.28, b = (r() - 0.5) * 2.2, d = V(Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)); if (d.z > 0.45) continue; const c = mesh(ball(0.1 + 0.07 * r(), 14), flat('#7a6f98', 1), this.rock, d.x * 0.58, d.y * 0.58, d.z * 0.58, false); c.scale.setScalar(0.9); }
     const face = (k: string): Draw => (c, W) => { c.scale(W / 300, W / 300); c.lineCap = 'round'; c.strokeStyle = INK; c.fillStyle = INK; for (const x of [96, 204]) { if (k === 'happy') { c.lineWidth = 13; c.beginPath(); c.arc(x, 130, 27, Math.PI + 0.25, -0.25); c.stroke(); } else { c.beginPath(); c.arc(x, 118, 34, 0, 7); c.fillStyle = '#ffffff'; c.fill(); c.lineWidth = 10; c.stroke(); c.fillStyle = INK; c.beginPath(); c.arc(x, 122, 12, 0, 7); c.fill(); } } if (k === 'happy') { c.beginPath(); c.arc(150, 168, 46, 0.1, Math.PI - 0.1); c.closePath(); c.fillStyle = '#7a2c34'; c.fill(); c.lineWidth = 10; c.stroke(); } else { c.beginPath(); c.ellipse(150, 208, 25, 34, 0, 0, 7); c.fillStyle = '#7a2c34'; c.fill(); c.lineWidth = 10; c.stroke(); } for (const x of [52, 248]) { c.fillStyle = 'rgba(240,120,130,0.9)'; c.beginPath(); c.ellipse(x, 166, 22, 13, 0, 0, 7); c.fill(); } };
     for (const k of ['happy', 'shock']) this.faces.set(k, pic(0.82, 0.82, 300, face(k), this.rock, 0, 0, 0.66, 0.3));
-    this.fire = new Fire(this.g, -0.45); for (let i = 0; i < 12; i++) this.puffs.push(mesh(ball(0.3, 14), flat(i % 2 ? '#d8d0e4' : '#b8aed0', 1), this.g, 0, 0, 0, false));
+    this.fire = new Fire(this.g, -0.45); for (let i = 0; i < 12; i++) { if (i % 3) { this.puffs.push(halo(['#cdb8ea', '#ffc890'][i % 2], 1, this.g, V(0, 0, 0.1), 0.17)); continue; } const p = mesh(ball(0.3, 16), new THREE.MeshBasicMaterial({ color: '#ffc060', transparent: true }), this.g, 0, 0, 0, false); p.layers.set(1); this.puffs.push(p); }
   }
   hide() { this.g.visible = false; }
   /** burn 0..1: it shrinks to nothing and leaves smoke; ang: the way it flies */
@@ -180,7 +180,7 @@ export class Meteor {
     const k = o.size ?? 1, b = clamp01(o.burn ?? 0), s = Math.max(0.01, 1 - b * 1.25); this.g.visible = true; this.g.position.copy(o.pos).sub(this.g.parent!.position); this.g.scale.setScalar(k); this.g.rotation.order = 'YZX'; this.g.rotation.set(0, Math.atan2(cam.x - o.pos.x, cam.z - o.pos.z), 0);
     this.rock.visible = b < 0.8; this.rock.scale.setScalar(s); this.rock.rotation.z = 0.12 * Math.sin(o.t * 9); for (const [f, m] of this.faces) m.visible = f === o.face;
     this.fire.g.rotation.z = o.ang; this.fire.g.position.set(Math.cos(o.ang) * 0.85 * s, Math.sin(o.ang) * 0.85 * s, -0.05); this.fire.set({ t: o.t, k: o.fire * (b < 0.85 ? 1 : 0), len: o.tail ?? 5, R: 0.95 * lerp(1, 0.4, b) });
-    this.puffs.forEach((p, i) => { const u = clamp01((b - 0.55) * 2.2 - (i % 4) * 0.08), a = i * 2.4; p.visible = u > 0.02; p.position.set(Math.cos(a) * u * 0.9, Math.sin(a) * u * 0.9 + 0.3 * u, 0.1); p.scale.setScalar(Math.max(0.01, 0.9 * Math.sin(Math.PI * Math.min(1, u * 0.85 + 0.1)))); });
+    this.puffs.forEach((p, i) => { const u = clamp01((b - 0.5) * 2.0 - (i % 4) * 0.05), a = i * 2.4, em = i % 3 === 0, q = 1 - (1 - u) * (1 - u); p.visible = u > 0.02 && u < 1; p.position.set(Math.cos(a) * q * (em ? 1.25 : 0.42), Math.sin(a) * q * (em ? 1.1 : 0.34) + 0.35 * u, 0.1 + 0.01 * i); p.scale.setScalar(Math.max(0.01, em ? 0.26 * (1 - u) : 1.1 + 1.5 * q + 0.25 * (i % 4))); (p.material as THREE.Material & { opacity: number }).opacity = em ? 1 : 0.9 * (1 - u); });
   }
 }
 
