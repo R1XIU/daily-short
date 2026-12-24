@@ -19,6 +19,9 @@ The brief for the 15:00 Asia/Seoul wake-up ("daily upload (this session)"). Repl
      proven. Check the channel's uploads list first (Zapier "Make API GET Request", `playlistItems`, playlist
      `UUxAwHMr-dxlvHgppwi7AQSg`); if the film isn't there, tell the user and try again after about 75 minutes, once each
      time, with `send_later`. Quick retries didn't help. GitHub releases aren't available to these sessions.
+     Again on 2026-12-24: 429 at 15:07, 15:30 and 16:23 KST, and a 60 s timeout at 15:24 that posted nothing. The user
+     posted it by hand at 16:35. So on the first 429 also send the user the video file (SendUserFile) with the title and
+     description to copy, and cancel the retry once they say it's up. After a timeout, check the list before any retry.
 6. Tell the user in Korean: the title and the video's link (`https://youtube.com/shorts/<id>` from the result).
 7. After a successful upload, add `"youtube": "<id>"` to `post.json` and force-push the `upload` branch again, so a
    second wake-up the same day sees it was posted and uploads nothing. Before uploading, if `post.json` already has
