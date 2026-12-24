@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { clamp01, rng } from './util';
 
 export type Face = 'neutral' | 'smug' | 'determined' | 'angry' | 'laugh' | 'shock' | 'worried' | 'blow' | 'smirk' | 'sleepy';
-export type Hat = 'flatcap' | 'tophat' | 'cap' | 'beanie' | 'none';
+export type Hat = 'flatcap' | 'tophat' | 'cap' | 'beanie' | 'santa' | 'elf' | 'none';
 export type Arms = 'down' | 'hips' | 'point' | 'up' | 'lantern' | 'cross' | 'hammer' | 'blow' | 'belly' | 'flail' | 'coin' | 'shrug' | 'grope' | 'fan' | 'cough' | 'raise' | 'hang' | 'match' | 'knock'
   // the brain film: both hands digging into his own ribs; one finger up, wiggling; a hand out on a lever; a prop held to his ribs
   | 'tickle' | 'wiggle' | 'lever' | 'prop'
@@ -42,6 +42,10 @@ export interface CastSpec {
   hairStyle?: HairStyle;
   /** the brain film: thick round glasses */
   glasses?: boolean;
+  /** the Santa film: a curly beard with its moustache; a fur collar, front and hem with a belt; pointed ears */
+  beard?: string;
+  fur?: string;
+  ears?: boolean;
   seed?: number;
 }
 
@@ -482,6 +486,30 @@ export class Actor {
     c.save();
     torso();
     c.clip();
+    if (s.fur) {
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.fillStyle = s.fur;
+      for (const [x, y, w, h] of [[-20, T_TOP - 10, 40, 300], [-240, T_BOT - 34, 480, 60], [-240, T_TOP - 14, 480, 40]]) {
+        c.beginPath();
+        c.roundRect(x, y, w, h, 12);
+        c.fill();
+        c.stroke();
+      }
+      c.fillStyle = '#2a2026';
+      c.fillRect(-240, T_TOP + 138, 480, 42);
+      c.fillStyle = '#f0c24a';
+      c.beginPath();
+      c.roundRect(-34, T_TOP + 128, 68, 62, 10);
+      c.fill();
+      c.lineWidth = 7;
+      c.stroke();
+      c.fillStyle = '#2a2026';
+      c.beginPath();
+      c.roundRect(-16, T_TOP + 145, 32, 28, 5);
+      c.fill();
+    }
+    if (!s.fur) {
     c.fillStyle = s.shirt;
     c.beginPath();
     c.moveTo(-30, T_TOP - 4);
@@ -532,7 +560,14 @@ export class Actor {
       c.lineTo(-36, T_TOP + 150);
       c.stroke();
     }
+    }
     c.restore();
+    if (s.fur) {
+      torso();
+      c.strokeStyle = INK;
+      c.lineWidth = 12;
+      c.stroke();
+    }
     if (s.scarf) {
       const sc = () => {
         c.beginPath();
@@ -574,6 +609,27 @@ export class Actor {
       c.beginPath();
       c.arc(0, 0, HEAD_R, 0, Math.PI * 2);
     };
+    if (s.ears)
+      for (const side of [-1, 1]) {
+        c.beginPath();
+        c.moveTo(side * 128, -34);
+        c.quadraticCurveTo(side * 176, -58, side * 222, -66);
+        c.quadraticCurveTo(side * 206, 14, side * 134, 46);
+        c.closePath();
+        c.fillStyle = SKIN;
+        c.fill();
+        c.strokeStyle = INK;
+        c.lineWidth = 14;
+        c.lineJoin = 'round';
+        c.stroke();
+        c.fillStyle = '#f3b6b0';
+        c.beginPath();
+        c.moveTo(side * 150, -18);
+        c.quadraticCurveTo(side * 180, -36, side * 200, -46);
+        c.quadraticCurveTo(side * 188, 0, side * 152, 20);
+        c.closePath();
+        c.fill();
+      }
     headPath();
     c.fillStyle = SKIN;
     c.fill();
@@ -653,6 +709,7 @@ export class Actor {
     // the reference's heads carry a heavy ink line (about 5% of the head's width; strip_lipsync_0012)
     c.lineWidth = 16;
     c.stroke();
+    if (s.beard) this.beard(turn);
     this.face(p, turn, 0); // ink lines stay ink: the soot is smudges now, the face stays light
     if (s.glasses) this.glasses(turn);
     this.hat(turn, soot);
@@ -921,6 +978,29 @@ export class Actor {
       }
     }
     if (p.talk) this.viseme(p.talk, tx, soot);
+    if (this.spec.beard) {
+      // the big white moustache, over the mouth's top edge
+      c.fillStyle = '#ffffff';
+      c.strokeStyle = INK;
+      c.lineWidth = 7;
+      c.lineJoin = 'round';
+      c.beginPath();
+      c.moveTo(tx, 40);
+      c.bezierCurveTo(tx - 22, 24, tx - 58, 30, tx - 92, 14);
+      c.bezierCurveTo(tx - 96, 48, tx - 48, 66, tx, 52);
+      c.bezierCurveTo(tx + 48, 66, tx + 96, 48, tx + 92, 14);
+      c.bezierCurveTo(tx + 58, 30, tx + 22, 24, tx, 40);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      // a round red nose
+      c.fillStyle = '#f0938c';
+      c.beginPath();
+      c.ellipse(tx, 30, 17, 13, 0, 0, Math.PI * 2);
+      c.fill();
+      c.lineWidth = 6;
+      c.stroke();
+    }
     if (this.spec.mustache) {
       c.fillStyle = soot > 0.5 ? '#111' : '#3b2a22';
       c.strokeStyle = INK;
@@ -933,6 +1013,46 @@ export class Actor {
       c.bezierCurveTo(tx + 46, 40, tx + 20, 34, tx, 44);
       c.closePath();
       c.fill();
+      c.stroke();
+    }
+  }
+
+  /** the Santa film: a full curly beard from ear to ear, hanging over the collar; the mouth is drawn on top of it */
+  private beard(turn: number) {
+    const c = this.ctx;
+    const tx = turn * 40;
+    const curls: [number, number, number][] = [[-134, 44, 34], [-122, 92, 38], [-94, 138, 40], [-52, 172, 42], [0, 186, 46], [52, 172, 42], [94, 138, 40], [122, 92, 38], [134, 44, 34]];
+    c.strokeStyle = INK;
+    c.lineWidth = 26;
+    for (const [x, y, r] of curls) {
+      c.beginPath();
+      c.arc(x + tx * 0.3, y, r, 0, Math.PI * 2);
+      c.stroke();
+    }
+    c.fillStyle = this.spec.beard!;
+    for (const [x, y, r] of curls) {
+      c.beginPath();
+      c.arc(x + tx * 0.3, y, r, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.beginPath();
+    c.moveTo(-HEAD_R + 2, -8);
+    c.quadraticCurveTo(tx - 96, 30, tx - 84, 18);
+    c.quadraticCurveTo(tx, 44, tx + 84, 18);
+    c.quadraticCurveTo(tx + 96, 30, HEAD_R - 2, -8);
+    c.lineTo(134, 80);
+    c.lineTo(60, 170);
+    c.lineTo(-60, 170);
+    c.lineTo(-134, 80);
+    c.closePath();
+    c.fill();
+    // soft curls inside
+    c.strokeStyle = 'rgba(92,98,140,0.5)';
+    c.lineWidth = 6;
+    c.lineCap = 'round';
+    for (const [x, y, r] of [[-92, 84, 20], [-54, 124, 22], [2, 146, 24], [58, 124, 22], [94, 84, 20]] as [number, number, number][]) {
+      c.beginPath();
+      c.arc(x + tx * 0.5, y, r, 0.3, Math.PI - 0.2);
       c.stroke();
     }
   }
@@ -1265,6 +1385,67 @@ export class Actor {
           c.roundRect(-HEAD_R + 2, -84, HEAD_R * 2 - 4, 44, 16);
         };
         tone(s.hatColor, -HEAD_R, -84, HEAD_R, -40, fold, 0.2);
+        break;
+      }
+      case 'santa':
+      case 'elf': {
+        // a soft cone that flops over (the tip on the side away from the turn), a fur band or a zigzag collar
+        const elf = s.hat === 'elf';
+        c.save();
+        c.scale(turn > 0.05 ? -1 : 1, 1);
+        const cone = () => {
+          c.beginPath();
+          c.moveTo(-HEAD_R + 8, -62);
+          if (elf) {
+            c.bezierCurveTo(-118, -170, -60, -280, 74, -298);
+            c.bezierCurveTo(66, -262, 84, -190, HEAD_R - 8, -62);
+          } else {
+            c.bezierCurveTo(-138, -200, -50, -292, 56, -276);
+            c.bezierCurveTo(140, -262, 188, -196, 198, -112);
+            c.bezierCurveTo(168, -150, 140, -176, 112, -176);
+            c.quadraticCurveTo(134, -120, HEAD_R - 8, -62);
+          }
+          c.closePath();
+        };
+        tone(s.hatColor, -HEAD_R, elf ? -298 : -286, HEAD_R + 40, -50, cone, 0.25);
+        const knob = (x: number, y: number, r: number, col: string) => {
+          c.fillStyle = col;
+          c.beginPath();
+          c.arc(x, y, r, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = INK;
+          c.lineWidth = 11;
+          c.stroke();
+        };
+        if (elf) {
+          knob(78, -286, 20, '#f5c84a');
+          c.beginPath();
+          c.moveTo(-HEAD_R - 6, -92);
+          c.lineTo(HEAD_R + 6, -92);
+          for (let i = 0; i <= 10; i++) c.lineTo(HEAD_R + 6 - (i * (2 * HEAD_R + 12)) / 10, i % 2 ? -30 : -56);
+          c.closePath();
+          c.fillStyle = s.hatStripes ?? '#f5dc8a';
+          c.fill();
+          c.lineWidth = 11;
+          c.lineJoin = 'round';
+          c.stroke();
+        } else {
+          knob(200, -98, 32, '#ffffff');
+          c.beginPath();
+          c.roundRect(-HEAD_R - 14, -106, HEAD_R * 2 + 28, 60, 30);
+          c.fillStyle = '#ffffff';
+          c.fill();
+          c.lineWidth = 12;
+          c.stroke();
+          c.strokeStyle = 'rgba(92,98,140,0.45)';
+          c.lineWidth = 6;
+          for (let i = -4; i <= 4; i++) {
+            c.beginPath();
+            c.arc(i * 32 + (i % 2) * 4, -78 + (i % 2) * 8, 11, 0.4, 2.8);
+            c.stroke();
+          }
+        }
+        c.restore();
         break;
       }
       default:

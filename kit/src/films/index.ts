@@ -9,6 +9,7 @@ import { lightning } from './lightning';
 import { moon } from './moon';
 import { nosleep } from './nosleep';
 import { quicksand } from './quicksand';
+import { santa } from './santa';
 import { trex } from './trex';
 import { tunnel } from './tunnel';
 import { water } from './water';
@@ -17,4 +18,4 @@ import { whale } from './whale';
 import { mill } from './mill';
 import { starterDay, starterNight } from './starter';
 
-export const FILMS: FilmDef[] = [ant, earth, gum, jupiter, lightning, lightspeed, mill, moon, nosleep, quicksand, starterDay, starterNight, trex, tunnel, water, whale];
+export const FILMS: FilmDef[] = [ant, earth, gum, jupiter, lightning, lightspeed, mill, moon, nosleep, quicksand, santa, starterDay, starterNight, trex, tunnel, water, whale];
