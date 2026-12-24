@@ -367,7 +367,7 @@ function shots(): Shot[] {
       cam: (t) => shake(keyPath([
         K(W.his1 - L, P(BLOCK, 0.9, 11.0, 16.5), P(BLOCK, 0, 13.4, 0), 52),
         K(W.boom, P(BLOCK, 0.5, 10.2, 15.8), P(BLOCK, 0, 12.0, 0), 52),
-        K(W.kid, P(BLOCK, 0.1, 8.2, 14.6), P(BLOCK, 0, 8.4, 0), 52),
+        K(W.wake + 0.02, P(BLOCK, 0.2, 8.5, 14.8), P(BLOCK, 0, 8.5, 0), 52),
         K(W.and3 - L, P(BLOCK, 0, 7.6, 13.2), P(BLOCK, 0, 7.7, 0), 52),
       ])(t), t, W.boom, 0.22, 4),
       act: (t, f) => {
@@ -410,7 +410,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         const k = remap(t, W.just0, W.years + 0.2); f.world.heap({ t, year: Math.pow(remap(t, W.house1 - 0.2, W.thirteen + 0.2), 1.4), spin: spin(t) });
         const c = Math.floor(t * 6) % 2; f.put('santa', P(HEAP, 0, 0, 5.0), { face: c ? 'laugh' : 'blow', arms: 'cups', phase: t * 1.4, talk: c ? 4 : undefined, squash: 1 + 0.02 * Math.sin(t * 19) }, false, { sx: 1 + 0.28 * k });
-        f.world.cat({ pos: P(HEAP, 1.02, 0, 6.0), mood: c ? 'chew' : 'sit', cookie: !c, size: 0.8, fat: 1 + 0.45 * k });
+        f.world.cat({ pos: P(HEAP, 0.92, 0, 6.05), mood: c ? 'chew' : 'sit', cookie: !c, size: 0.8, fat: 1 + 0.45 * k });
         f.world.label({ text: '13,000 YEARS', pos: P(HEAP, 0, 16.6, -9), k: LBL(t, W.thirteen), size: 1.1 });
       },
     },
