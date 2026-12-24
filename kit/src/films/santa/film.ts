@@ -186,6 +186,17 @@ const L = 0.08; // a cut lands this long before its word
 const SANTA_H = 1.9;
 const LBL = (t: number, w: number, a = 0.15, b = 0.25) => remap(t, w - a, w + b); // a label pops in (the world's own overshoot)
 const P = (o: THREE.Vector3, x: number, y: number, z: number) => o.clone().add(V(x, y, z));
+// the drop down the front of the block, and its sign: always at the same height in the picture, whatever the camera does
+const boomCam = keyPath([
+  K(W.his1 - L, P(BLOCK, 0.9, 11.0, 16.5), P(BLOCK, 0, 13.4, 0), 52),
+  K(W.boom, P(BLOCK, 0.5, 10.2, 15.8), P(BLOCK, 0, 12.0, 0), 52),
+  K(W.wake + 0.02, P(BLOCK, 0.2, 8.5, 14.8), P(BLOCK, 0, 8.5, 0), 52),
+  K(W.and3 - L, P(BLOCK, 0, 7.6, 13.2), P(BLOCK, 0, 7.7, 0), 52),
+]);
+const boomSign = (t: number) => {
+  const c = boomCam(t), z = BLOCK.z + 1.6, u = (c.pos.z - z) / (c.pos.z - c.tgt.z), d = c.pos.z - z, half = d * Math.tan(((c.fov ?? 52) * Math.PI) / 360);
+  return V(lerp(c.pos.x, c.tgt.x, u), lerp(c.pos.y, c.tgt.y, u) + half * lerp(0.56, 0.84, remap(t, W.boom + 0.1, W.wake + 0.1)), z);
+};
 const talk = (t: number, on = true) => (on ? [0, 2, 4, 2, 1, 3][Math.floor(t * 9) % 6] || undefined : undefined);
 const arc = (a: THREE.Vector3, b: THREE.Vector3, u: number, h: number) => a.clone().lerp(b, u).add(V(0, h * 4 * u * (1 - u), 0));
 /** a night place lit by the fireball: k 0 the night, 1 as bright as a warm day */
@@ -364,19 +375,14 @@ function shots(): Shot[] {
     // ------------------------------------------------ the sonic boom wakes every kid
     {
       id: 'block: the boom', a: W.his1 - L, b: W.and3 - L, look: BLOCK_L, hand: 0.6,
-      cam: (t) => shake(keyPath([
-        K(W.his1 - L, P(BLOCK, 0.9, 11.0, 16.5), P(BLOCK, 0, 13.4, 0), 52),
-        K(W.boom, P(BLOCK, 0.5, 10.2, 15.8), P(BLOCK, 0, 12.0, 0), 52),
-        K(W.wake + 0.02, P(BLOCK, 0.2, 8.5, 14.8), P(BLOCK, 0, 8.5, 0), 52),
-        K(W.and3 - L, P(BLOCK, 0, 7.6, 13.2), P(BLOCK, 0, 7.7, 0), 52),
-      ])(t), t, W.boom, 0.22, 4),
+      cam: (t) => shake(boomCam(t), t, W.boom, 0.22, 4),
       act: (t, f) => {
         const b = t - W.boom, u = remap(t, W.his1 - 0.2, W.boom + 0.1); f.world.block({ t, wake: remap(t, W.boom + 0.15, W.kid + 0.35), boom: b });
         if (u < 1) f.world.star(0, { pos: P(BLOCK, lerp(-6.5, 5.5, u), lerp(16.0, 18.6, u), -3), ang: 0.22, len: 8, size: 1.7 });
         const up = b > 0.35;
         f.put('otto', BALCONY.clone().add(V(-0.62, 0, 0)), { face: up ? 'shock' : 'sleepy', arms: up ? 'ears' : 'down', emanata: up ? 0.8 : 0, lean: up ? 0.02 * Math.sin(t * 40) : 0 }, false);
         f.put('mabel', BALCONY.clone().add(V(0.62, 0, 0.05)), { face: up ? 'angry' : 'sleepy', arms: up ? 'hips' : 'down', look: -0.4 }, false);
-        f.world.label({ text: 'SONIC BOOM', pos: P(BLOCK, 0, lerp(15.9, 13.6, remap(t, W.boom, W.wake + 0.4)), 1.6), k: LBL(t, W.boom - 0.12) * (1 - smoothstep(W.wake + 0.35, W.wake + 0.6, t)), size: 0.66 });
+        f.world.label({ text: 'SONIC BOOM', pos: boomSign(t), k: LBL(t, W.boom - 0.12) * (1 - smoothstep(W.wake + 0.35, W.wake + 0.6, t)), size: 0.66 });
       },
     },
     // ------------------------------------------------ every stop squashes him; the plate of cookies
