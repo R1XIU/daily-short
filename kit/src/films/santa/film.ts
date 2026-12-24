@@ -452,11 +452,11 @@ function shots(): Shot[] {
       ]),
       act: (t, f) => {
         const near = smoothstep(W.elves + 0.15, W.each + 0.1, t); f.world.yard({ t, list: true, split: remap(t, W.split + 0.1, W.elves + 0.35), slip: { pos: P(YARD, 0.64, 1.63, 3.35), k: LBL(t, W.twenty - 0.25) } });
-        f.put('santa', P(YARD, -0.05, 0.6, 0.75), { face: 'laugh', arms: 'up', look: 0.2, tilt: 0.05 * Math.sin(t * 5) }, false);
+        f.put('santa', P(YARD, lerp(-0.05, -0.5, near), 0.6 + 0.22 * Math.abs(Math.sin(near * Math.PI * 3)), 0.75), { face: 'laugh', arms: 'up', look: 0.2, tilt: 0.05 * Math.sin(t * 5) }, false);
         if (near > 0) f.put('elfA', P(YARD, -0.32, 0.16 * Math.abs(Math.sin(t * 7)) * (1 - LBL(t, W.twenty)), lerp(4.8, 3.2, near) * 1.0), { face: 'laugh', arms: t > W.twenty - 0.2 ? 'point' : 'up', look: 0.6, turn: 0.25, talk: talk(t, t > W.each) }, false);
         const e = t - W.elves; for (let i = 0; i < 6; i++) { const u = clamp01((e + 0.2 - i * 0.13) / 1.3); if (u > 0 && u < 1) f.world.star(i, { pos: P(YARD, (i % 2 ? 1 : -1) * (2 + 3.4 * i * 0.4) + 6 * u * (i % 3 - 1), 2 + 24 * u, -20 - 5 * i), ang: 1.2 - 0.25 * (i % 3), len: 7, size: 1.0 }); }
         f.world.cat({ pos: P(YARD, 0.78, 0, 3.55), mood: 'sit', hat: 'elf', size: 0.6, fat: 1.35, rz: 0.04 * Math.sin(t * 4) });
-        f.world.label({ text: '10 MILLION ELVES', pos: P(YARD, 0.35, 7.1, 0), k: LBL(t, W.ten + 0.1) * (1 - smoothstep(W.and4, W.and4 + 0.3, t)), size: 0.3 });
+        f.world.label({ text: '10 MILLION ELVES', pos: P(YARD, 0.35, 7.1, 0), k: LBL(t, W.ten + 0.1) * (1 - smoothstep(W.and4, W.and4 + 0.3, t)), size: 0.38 });
       },
     },
     // ------------------------------------------------ the sky over the village; everyone waves
@@ -481,7 +481,7 @@ function shots(): Shot[] {
         f.put('otto', P(HILL, -0.82, 0, 0.1), { face: t < W.shines ? 'neutral' : face, arms: ar(0.0), armsFrom: 'down', phase: t * 0.55, look: 0.3 }, false);
         f.put('mabel', P(HILL, 0.02, 0, 0.25), { face: t < W.shines ? 'smirk' : face, arms: ar(0.12), phase: t * 0.5 + 0.2, look: 0.2 }, false);
         f.put('kid', P(HILL, 0.72, 0.1 * Math.abs(Math.sin(t * 6)) * (wv ? 1 : 0), 0.85), { face, arms: wv ? 'wave' : 'up', phase: t * 0.7, look: 0.1 }, false);
-        f.world.cat({ pos: P(HILL, -0.35, 0, 1.5), mood: wv ? 'wave' : 'sit', hat: 'santa', cookie: !wv, size: 0.72, fat: 1.35, rz: wv ? 0.06 * Math.sin(t * 9) : 0 });
+        f.world.cat({ pos: P(HILL, 0.06, 0, 3.6), mood: wv ? 'wave' : 'sit', hat: 'santa', cookie: !wv, size: 0.54, fat: 1.35, rz: wv ? 0.06 * Math.sin(t * 9) : 0 });
       },
     },
   ];
