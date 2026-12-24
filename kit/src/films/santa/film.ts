@@ -204,9 +204,9 @@ function shots(): Shot[] {
   const mv = (o: THREE.Vector3, t: number, a: number, b: number, p0: number[], p1: number[], e = easeInOutSine) => o.clone().add(move(t, a, b, V(p0[0], p0[1], p0[2]), V(p1[0], p1[1], p1[2]), e));
   /** Santa in his seat, and the cat in the sack behind him */
   const ride = (f: Film, o: SleighPose, pose: Pose, cat?: { mood: CatMood; y?: number; cookie?: boolean } | null) => {
-    f.world.sleigh(o); const s = o.size ?? 1;
-    f.put('santa', f.world.on(o, -0.12, 0.06, 0.1), pose, false, { roll: o.rz ?? 0, blob: false, sx: s, sy: s });
-    if (cat) f.world.cat({ pos: f.world.on(o, -1.02, 2.12 + (cat.y ?? 0), 0.42), mood: cat.mood, size: 0.66 * s, rz: (o.rz ?? 0) + 0.08 * Math.sin(o.t * 13), cookie: cat.cookie });
+    f.world.sleigh(o); const s = o.size ?? 1, near = Math.cos(o.ry ?? 0) < 0 ? -1 : 1; // whoever rides sits on the camera's side, whichever way he flies
+    f.put('santa', f.world.on(o, -0.12, 0.06, 0.1 * near), pose, false, { roll: o.rz ?? 0, blob: false, sx: s, sy: s });
+    if (cat) f.world.cat({ pos: f.world.on(o, -1.02, 2.12 + (cat.y ?? 0), 0.42 * near), mood: cat.mood, size: 0.66 * s, rz: (o.rz ?? 0) + 0.08 * Math.sin(o.t * 13), cookie: cat.cookie });
   };
   const S: Shot[] = [
     // ------------------------------------------------ the hook: Santa roars past, on fire
@@ -298,13 +298,13 @@ function shots(): Shot[] {
     // ------------------------------------------------ and five hundred homes are done
     {
       id: 'street: five hundred', a: W.and1 + 0.02, b: W.so0 - L, look: VILL_L, hand: 0.7,
-      cam: (t) => ({ pos: mv(VILL, t, W.and1, W.so0, [0.5, 2.1, 13.4], [0.3, 2.6, 15.2]), tgt: mv(VILL, t, W.and1, W.so0, [0.1, 1.75, 6], [0.12, 2.55, 5]), fov: 50 }),
+      cam: (t) => ({ pos: mv(VILL, t, W.and1, W.so0, [0.5, 2.1, 13.4], [0.3, 2.5, 15.0]), tgt: mv(VILL, t, W.and1, W.so0, [0.1, 1.75, 6], [0.12, 1.62, 5]), fov: 50 }),
       act: (t, f) => {
         const j = Math.sin(Math.PI * remap(t, W.and1 + 0.02, W.and1 + 0.42)); f.world.village({ t, all: 1, shock: true });
         f.put('otto', P(VILL, -0.35, 0.28 * j, 8.7), { face: 'shock', arms: 'up', look: t > W.five ? 0.5 : -0.4, emanata: 0.9, squash: 1 + 0.05 * j }, false);
         f.world.cat({ pos: P(VILL, 0.75, 0, 9.2), mood: 'sit', hat: 'bow', size: 0.82, rz: 0.05 * Math.sin(t * 4) });
         const u = remap(t, W.and1, W.and1 + 0.8); if (u < 1) f.world.star(0, { pos: P(VILL, lerp(1.5, 7, u), lerp(9, 17, u), lerp(-10, -50, u)), ang: 0.9, len: 9, size: 1.3, k: 1 - u * u });
-        f.world.label({ text: '+500 HOMES', pos: P(VILL, 0.12, 4.55, 8.6), k: LBL(t, W.five), size: 0.3 });
+        f.world.label({ text: '+500 HOMES', pos: P(VILL, 0.12, 4.1, 8.6), k: LBL(t, W.five), size: 0.3 });
       },
     },
     // ------------------------------------------------ the speed ruler: rocket, shooting star, Santa
