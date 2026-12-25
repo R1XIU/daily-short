@@ -15,16 +15,17 @@ The brief for the 15:00 Asia/Seoul wake-up ("daily upload (this session)"). Repl
    - privacy_status: `public`; made_for_kids: `false`; notify_subscribers: `true`; default_language and
      default_audio_language: `en`
 5. Upload once only. If Zapier answers with an error, don't retry blindly: report the error and the hint in Korean.
-   - **429 "Too Many Requests"** (seen 2026-12-23, four times over 50 minutes, then it worked at 17:13 KST): cause not
-     proven. Check the channel's uploads list first (Zapier "Make API GET Request", `playlistItems`, playlist
-     `UUxAwHMr-dxlvHgppwi7AQSg`); if the film isn't there, tell the user and try again after about 75 minutes, once each
-     time, with `send_later`. Quick retries didn't help. GitHub releases aren't available to these sessions.
-     Again on 2026-12-24: 429 at 15:07, 15:30 and 16:23 KST, and a 60 s timeout at 15:24 that posted nothing. The user
-     posted it by hand at 16:35. So on the first 429 also send the user the video file (SendUserFile) with the title and
-     description to copy, and cancel the retry once they say it's up. After a timeout, check the list before any retry.
-     On 2026-12-24 at 23:35 KST the first try worked (Santa); on 2026-12-25 it was 429 again at 15:07 KST. Reads of the
-     YouTube API work in the same minute, so it's the video file's download from GitHub or the upload step that is limited,
-     not the account.
+   - **429 "Too Many Requests"**: every one so far came between 15:07 and 16:24 KST (12-23, 12-24, 12-25). The first try
+     after 17:00 KST worked each time (17:13 on 12-23, 17:04 on 12-25), and so did 23:35 KST on 12-24. Most likely
+     cause: the daily upload allowance of Zapier's YouTube app, shared by all its users, runs out late in the Pacific day
+     and refills at midnight Pacific = **17:00 KST** (16:00 KST while the US is on summer time, from 2027-03-14). Reads and
+     edits (title, privacy) still work while uploads are refused.
+     On a 429: check the uploads list (Zapier "Make API GET Request", `playlistItems`, playlist
+     `UUxAwHMr-dxlvHgppwi7AQSg`), send the user the video file with the title and description to copy, and set one retry
+     with `send_later` for 17:04 KST. Don't try in between. Cancel it once they say it's up. After a timeout, check the
+     list before any retry. GitHub releases aren't available to these sessions.
+   - Proposed to the user on 12-25, waiting for their answer: upload the next day's film the evening before, after 17:00
+     KST, as private, and at 15:00 only switch it to public (`videos.update`, part=status). Don't do it before they say yes.
 6. Tell the user in Korean: the title and the video's link (`https://youtube.com/shorts/<id>` from the result).
 7. After a successful upload, add `"youtube": "<id>"` to `post.json` and force-push the `upload` branch again, so a
    second wake-up the same day sees it was posted and uploads nothing. Before uploading, if `post.json` already has

@@ -7,8 +7,8 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 | 2026-12-23 | 13 moon | film-moon | posted 08:13 UTC: AjTFTz7oRZk |
 | 2026-12-24 | 15 lightspeed | film-lightspeed | posted 07:35 UTC by the user by hand (Zapier 429): WS9Mz8be-LE |
 | 2026-12-24 | 17 santa | film-santa | posted 14:35 UTC on the user's word ("지금 바로 올려"), v2, the second film that day: 4c054RhpXps |
-| 2026-12-25 | 11 whale | film-whale | ready, v5 watched, staged on `upload` |
-| 2026-12-26 | 12 nosleep | film-nosleep | ready, v5 watched |
+| 2026-12-25 | 11 whale | film-whale | posted 08:04 UTC (429 at 15:07 and 16:24 KST, first try after 17:00 KST worked): eK8yCc-B16E |
+| 2026-12-26 | 12 nosleep | film-nosleep | ready, v5 watched, staged on `upload` |
 | 2026-12-27 | 14 trex | film-trex | ready, v5 watched |
 | 2026-12-28 | 16 gum | film-gum | ready, v4 watched |
 
