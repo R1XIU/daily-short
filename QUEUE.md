@@ -9,8 +9,10 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 | 2026-12-24 | 17 santa | film-santa | posted 14:35 UTC on the user's word ("지금 바로 올려"), v2, the second film that day: 4c054RhpXps |
 | 2026-12-25 | 11 whale | film-whale | posted 08:04 UTC (429 at 15:07 and 16:24 KST, first try after 17:00 KST worked): eK8yCc-B16E |
 | 2026-12-25 | 12 nosleep | film-nosleep | posted 12:30 UTC by the user, who made the scheduled film public by hand: 54ZgPM69n_4 |
-| 2026-12-26 | 14 trex | film-trex | private on YouTube, public at 15:00: dVrROcuAf4A |
-| 2026-12-27 | 16 gum | film-gum | ready, v4 watched |
+| 2026-12-25 | 14 trex | film-trex | posted 12:31 UTC on the user's word ("오늘 모두 올리고 내일 새로 만들어"): dVrROcuAf4A |
+| 2026-12-25 | 16 gum | film-gum | posted 12:32 UTC, same word: g4J3BT-JiU8 |
+| 2026-12-26 | none | | nothing to post or check: the user had everything posted on 12-25 |
+| 2026-12-27 | 18, new | | to be made on 12-26 from 10:20 KST, with Opus 5.6 at medium effort (the user's choice) |
 
 If a film isn't ready on its day, the next ready one takes its place.
 
