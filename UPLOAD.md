@@ -1,32 +1,58 @@
-# UPLOAD.md — the 15:00 (Korean time) upload
+# UPLOAD.md — one film a day, public at 15:00 Korean time
 
-The brief for the 15:00 Asia/Seoul wake-up ("daily upload (this session)"). Reply in Korean.
+The user agreed on 2026-12-25: each film is uploaded **the evening before, as private**, and YouTube itself makes it
+public at 15:00 KST the next day. This file is the brief for the 17:12 KST wake-up ("daily upload (this session)").
+Reply in Korean.
 
-1. Read `https://raw.githubusercontent.com/R1XIU/daily-short/upload/post.json` (curl). Today's Korean date:
-   `TZ=Asia/Seoul date +%F`.
-2. If `post.json` is missing, or its `date` isn't today's: upload nothing. Tell the user in one Korean line that
-   today's film wasn't ready, and stop.
-3. Check the video is there and whole: `curl -sI https://raw.githubusercontent.com/R1XIU/daily-short/upload/video.mp4`
-   answers 200 with a size over 10 MB.
-4. Upload with Zapier, YouTube, "Upload Video" (inspect the action first; the default YouTube connection is the RIU, now Stickman_clips,
-   channel):
-   - video: `https://raw.githubusercontent.com/R1XIU/daily-short/upload/video.mp4`
-   - title, description, tags: from `post.json`
-   - privacy_status: `public`; made_for_kids: `false`; notify_subscribers: `true`; default_language and
-     default_audio_language: `en`
-5. Upload once only. If Zapier answers with an error, don't retry blindly: report the error and the hint in Korean.
-   - **429 "Too Many Requests"**: every one so far came between 15:07 and 16:24 KST (12-23, 12-24, 12-25). The first try
-     after 17:00 KST worked each time (17:13 on 12-23, 17:04 on 12-25), and so did 23:35 KST on 12-24. Most likely
-     cause: the daily upload allowance of Zapier's YouTube app, shared by all its users, runs out late in the Pacific day
-     and refills at midnight Pacific = **17:00 KST** (16:00 KST while the US is on summer time, from 2027-03-14). Reads and
-     edits (title, privacy) still work while uploads are refused.
-     On a 429: check the uploads list (Zapier "Make API GET Request", `playlistItems`, playlist
-     `UUxAwHMr-dxlvHgppwi7AQSg`), send the user the video file with the title and description to copy, and set one retry
-     with `send_later` for 17:04 KST. Don't try in between. Cancel it once they say it's up. After a timeout, check the
-     list before any retry. GitHub releases aren't available to these sessions.
-   - Proposed to the user on 12-25, waiting for their answer: upload the next day's film the evening before, after 17:00
-     KST, as private, and at 15:00 only switch it to public (`videos.update`, part=status). Don't do it before they say yes.
-6. Tell the user in Korean: the title and the video's link (`https://youtube.com/shorts/<id>` from the result).
-7. After a successful upload, add `"youtube": "<id>"` to `post.json` and force-push the `upload` branch again, so a
-   second wake-up the same day sees it was posted and uploads nothing. Before uploading, if `post.json` already has
-   `youtube`, upload nothing.
+**Why the evening before.** Uploads through Zapier were refused with a 429 "Too Many Requests" on 12-23, 12-24 and 12-25,
+every time between 15:07 and 16:24 KST. The first try after 17:00 KST always worked (17:13 on 12-23, 17:04 and 17:51 on
+12-25; also 23:35 on 12-24). Most likely cause: the daily upload allowance of Zapier's YouTube app, shared by all its
+users, runs out late in the Pacific day and refills at midnight Pacific = **17:00 KST** (16:00 KST while the US is on
+summer time, from 2027-03-14). Reads and edits (title, privacy, publish time) still work while uploads are refused.
+
+The channel is Stickman_clips (`UCxAwHMr-dxlvHgppwi7AQSg`), the default YouTube connection in Zapier. The films, their
+days, branches and YouTube ids are in `QUEUE.md`, the only place that says what is where.
+
+## The evening wake-up
+
+1. `git -C /home/user/daily-short pull --ff-only`, read `QUEUE.md`. Dates are Korean:
+   `TZ=Asia/Seoul date +%F` and `TZ=Asia/Seoul date -d tomorrow +%F`.
+2. **Today's film.** Look its id up with Zapier "Make API GET Request"
+   (`https://www.googleapis.com/youtube/v3/videos`, part `status,statistics`). It must be `public`. If it is still
+   private, switch it to public now (the PUT of step 4d with `privacyStatus` public and no `publishAt`) and tell the user.
+   Mark its row `posted`.
+3. **Tomorrow's film**, by its row:
+   - `private on YouTube`: nothing to upload.
+   - `ready`: step 4.
+   - still being made: finish it, and do step 4 the moment it has been watched, by 23:00 KST if possible.
+   - no film: the next ready one takes its place (move the rows).
+4. **Upload it, once.**
+   a. The channel's uploads list (`playlistItems`, playlist `UUxAwHMr-dxlvHgppwi7AQSg`; private ones show too) must not
+      have the title yet.
+   b. `git ls-remote origin film-<name>` gives the commit; `curl -sI
+      https://raw.githubusercontent.com/R1XIU/daily-short/<commit>/video.mp4` must answer 200 with more than 10 MB.
+   c. Zapier, YouTube, "Upload Video" (inspect the action first): video = that link; title, description and tags from the
+      branch's `post.json`; privacy_status `private`; made_for_kids `false`; notify_subscribers `true`;
+      default_language and default_audio_language `en`.
+   d. Set the hour with Zapier "Make API Mutating Request": PUT `https://www.googleapis.com/youtube/v3/videos`, query
+      `part=status`, header `Content-Type: application/json`, body
+      `{"id": "<id>", "status": {"privacyStatus": "private", "publishAt": "<tomorrow>T06:00:00Z", "license": "youtube", "embeddable": true, "publicStatsViewable": true, "selfDeclaredMadeForKids": false}}`
+      (15:00 KST is 06:00 UTC all year). The answer must show `publishAt`.
+   e. In `QUEUE.md`: `private on YouTube, public at 15:00: <id>`. Commit and push `main`.
+5. Tell the user in Korean: today's film with its link (`https://www.youtube.com/shorts/<id>`), tomorrow's title.
+
+## When something goes wrong
+
+- **429:** look at the uploads list, then one more try an hour later with `send_later`, up to 23:00 KST. Still refused:
+  send the user the video file (SendUserFile) with the title and description to copy, and say so.
+- **A timeout:** look at the uploads list before any second try; the upload may have worked.
+- **`publishAt` refused:** leave the film private and set a `send_later` for 15:00 KST to switch it to public.
+- **Nothing on YouTube by 15:00:** upload it as public right after 17:00 KST that day.
+- **The user posted it by hand:** mark the row `posted` with their id and upload nothing. If a private copy is there as
+  well, tell them; delete nothing on the channel without their word.
+- GitHub releases aren't available to these sessions.
+
+## When the user says to post one now
+
+Upload it once from its film branch as `public` straight away (steps 4a to 4c), and record it in `QUEUE.md`. Before 17:00
+KST it may be refused: then send them the file with the title and description, and try again at 17:04.

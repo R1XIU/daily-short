@@ -8,18 +8,20 @@ unattended: nobody answers questions during the run. Reply to the user in Korean
 | When | What |
 |---|---|
 | 10:20 | the scheduled task "daily film (this session)" wakes the setup session (it holds push access to this repository and the Zapier connector) |
-| 10:20–14:30 | make the film, version 1 to version 5 at most |
-| by 14:50 | today's film is on the `upload` branch (`video.mp4` + `post.json`) |
-| 15:00 | "daily upload (this session)" wakes the same session, which posts it to YouTube through Zapier, public (`UPLOAD.md`) |
+| 10:20–17:00 | make **tomorrow's** film, version 1 to version 5 at most, if the queue doesn't have it |
+| by 17:00 | the film is on its own branch `film-<name>` (`video.mp4` + `post.json`), and its row in `QUEUE.md` says ready |
+| 17:12 | "daily upload (this session)" wakes the same session, which uploads it as private with tomorrow's 15:00 as its publish time (`UPLOAD.md`) |
+| 15:00 the next day | YouTube makes it public by itself |
 
-If it is 14:30 and the viewer fix (3a) isn't done, stop the loop and publish the best finished version. A late film is better than none,
+A film that isn't done by 17:12 is uploaded the moment it is, by 23:00 KST. If it is 22:00 KST and the viewer fix (3a) isn't
+done, stop the loop and take the best finished version. A late film is better than none,
 but never publish a version that hasn't been rendered and checked in full.
 
 ## The queue comes first
 
 Films made ahead (`BATCH.md`) wait on branches `film-<folder>`, with their order and days in `QUEUE.md`. If
-`QUEUE.md` has a finished film for today, don't make a new one: put its `video.mp4` and `post.json` on the `upload`
-branch with today's KST date, check both, and stop. Make a new film only when nothing in the queue is ready.
+`QUEUE.md` has tomorrow's film as `ready` or `private on YouTube`, don't make a new one: stop there. Make a new film only
+when nothing in the queue is ready for tomorrow.
 
 ## 0. Set up (about 1 minute)
 
@@ -82,7 +84,7 @@ v5 ends the number rounds. Then, before anything is published, watch the whole f
    through a face or a body? Does a thing look like something else? Does somebody do what the narrator says (a shovel
    never digs by itself)? Is a face squashed, cut or under the caption? Do people stand on the ground?
 3. List what a viewer would find odd in `REVISIONS.md`, fix all of it, check stills, render (v6), and look again. Only
-   a film with nothing left on the list goes to the `upload` branch. Leave 75 minutes for this: be at v5 by 03:30 UTC,
+   a film with nothing left on the list is `ready`. Leave 75 minutes for this: be at v5 by 06:30 UTC (15:30 KST),
    with fewer number rounds if needed.
 
 What went wrong on the tunnel film, all visible and none in a number: "TO MABEL" wider than its board, the post poking
@@ -113,10 +115,10 @@ clipped labels and a character out of frame. Spend the time on what a viewer see
   frames, in this order: defects, then acting (poses that don't match the line, stiff characters), then empty or
   repetitive shots (add set dressing, motion, effects, a new angle), then clarity of the facts. Don't nudge a number
   that is already inside its range.
-- **Motion blur on the last version.** (The viewer check of 3a comes first; blur only if there is still time.) If v5's render can start by 13:30 KST (04:30 UTC), render it at `quality 1`
+- **Motion blur on the last version.** (The viewer check of 3a comes first; blur only if there is still time.) If v5's render can start by 15:30 KST (06:30 UTC), render it at `quality 1`
   (each shot's motion blur: about 2.2× slower, about 53 minutes): `FILM=<name> ID=<Id> nohup bash
   scripts/local/render_snap.sh v5 1 3 > ...`. Later than that, render v5 at quality 0. If a quality 1 v5 isn't done
-  by 14:30, publish v4.
+  by 20:00 KST, take v4.
 - Score each version out of 10 on look, motion, pace, captions, sound and story in REVISIONS.md, and end with how the
   film compares with the last one.
 
@@ -158,15 +160,16 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
 - The yours pile (Otto and Mabel, the pastel palette, Fredoka, the calm coded music, the Kokoro voice) never moves towards
   the reference channel.
 
-## 5. Publish (by 14:50 KST)
+## 5. Hand it over (by 17:00 KST)
 
 1. Compress the final mix:
    `ffmpeg -y -i <final_mix.mp4> -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart video.mp4`
-   and keep it under 45 MB: if it's bigger, redo it at `-crf 22` (quicksand: 38 MB at crf 22). A 53.7 MB file failed
-   three Zapier uploads with a 429 on 2026-12-19; the 38 MB file on 2026-12-20 went up at the first try.
-2. Write `post.json` (not `meta.json`: an old scheduled task reads that name) — the title, description and hashtags are Claude's job (the user asked for all three):
+   and keep it under 45 MB: if it's bigger, redo it at `-crf 22` (quicksand: 38 MB at crf 22). The three 429s that a
+   53.7 MB file got on 2026-12-19 came at the bad hour too (`UPLOAD.md`), so the size may not have been the cause; nobody
+   has tried a bigger file after 17:00 KST yet.
+2. Write `post.json` — the title, description and hashtags are Claude's job (the user asked for all three):
    ```json
-   {"date": "YYYY-MM-DD (Korean date)",
+   {"date": "YYYY-MM-DD (the Korean date it goes public)",
     "title": "What happens if you <...>?",
     "description": "<2-3 plain sentences: the surprising answer and one fact from the film>\n\n#shorts #science #<topic> #<field>",
     "tags": ["shorts", "science", "<topic>", "..."],
@@ -179,14 +182,13 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
    - **Description:** English, 2-3 short sentences, no spoilers of jokes, then a blank line and 3-5 hashtags,
      `#shorts` first, then `#science` and topic hashtags (`#space`, `#ocean`, `#brain`...). No links, no names.
    - **Tags:** 8-12 lower-case keywords a viewer would search for (the topic, the field, the key facts).
-3. Put both on the `upload` branch as a single fresh commit (an orphan branch, force-pushed, so old videos don't pile
-   up in the repository):
+3. Put both on the film's own branch, `film-<name>`, as a single fresh commit (an orphan branch in a new folder):
    ```
-   cd /tmp && rm -rf up && mkdir up && cd up && git init -q -b upload && cp <video.mp4> <post.json> .
-   git add . && git commit -qm "Film for YYYY-MM-DD" && git remote add origin https://github.com/R1XIU/daily-short
-   git push -f origin upload
+   D=$(mktemp -d <scratchpad>/film.XXXX) && cd $D && git init -q -b film-<name> . && cp <video.mp4> <post.json> .
+   git add . && git commit -qm "Film NN <name>, v5" && git remote add origin https://github.com/R1XIU/daily-short
+   git push -u origin film-<name>
    ```
-   Check `https://raw.githubusercontent.com/R1XIU/daily-short/upload/post.json` shows today's date.
+   and add tomorrow's row to `QUEUE.md`: `ready, v5 watched`. (The old `upload` branch isn't used any more.)
 4. On `main`: commit `kit/src/films/<name>/`, `kit/scripts/local/make_sound_<name>.py`, the `index.ts` change and
    `films/NN-name/` (script.txt, PILES.md, REVISIONS.md). No videos, no wav files on `main`. Push `main`.
 5. Send the final video to the user (SendUserFile) with a few Korean lines: the topic, the numbers against the
@@ -196,6 +198,6 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
 
 - No paid services (ElevenLabs, Higgsfield, Krea, anything with credits) and no new accounts.
 - Never use or propose the host `us.aws.cdn.hf.co`.
-- Don't upload to YouTube before 15:00: the 15:00 wake-up does that, once, following `UPLOAD.md`.
+- Don't upload to YouTube before 17:00 KST: the 17:12 wake-up does that, once, following `UPLOAD.md`.
 - Stop only processes this session started.
 - Keep the user's personal details out of commits, files and requests to outside services.
