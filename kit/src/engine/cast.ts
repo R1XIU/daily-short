@@ -16,7 +16,9 @@ export type Arms = 'down' | 'hips' | 'point' | 'up' | 'lantern' | 'cross' | 'ham
   // the ocean film: both hands clamped over his ears; a breaststroke (phase runs the stroke); one hand up, waving
   | 'ears' | 'swim' | 'wave'
   // the water film: a paper cup tipped to the mouth; a cup held out in each hand
-  | 'drink' | 'cups';
+  | 'drink' | 'cups'
+  // the carrots film: a carrot at the mouth; both hands held up beside the face, palms out
+  | 'eat' | 'show';
 /** the brain film: a hairstyle (default 'tuft', the kit's own) */
 export type HairStyle = 'tuft' | 'bob' | 'curls';
 
@@ -78,6 +80,13 @@ export interface Pose {
   talk?: number;
   /** cold breath: puffs drift from the mouth; the value is a clock in seconds (round 48) */
   breath?: number;
+  /** the carrots film: another skin colour, filled from the chin up to skinK (0..1, default 1); a coloured nose and hands
+   *  (the hands drawn larger, as mitts); what the right hand (or, 'carrots', both hands) holds */
+  skin?: string;
+  skinK?: number;
+  nose?: string;
+  hands?: string;
+  grip?: 'carrot' | 'carrots' | 'flash';
   /** the brain film: tears of laughter, drops arcing out from the eyes; the value is a clock in seconds */
   tears?: number;
 }
@@ -379,6 +388,10 @@ export class Actor {
         case 'raise':
           // one hand up beside the head: making a point ("the air")
           return side < 0 ? [-215, HEAD_Y - 50, -205, T_TOP + 10] : [112, T_BOT - 36, 122, T_TOP + 120];
+        case 'eat':
+          return side > 0 ? [92, HEAD_Y + 112, 210, T_TOP + 60] : [-112, T_BOT - 36, -122, T_TOP + 120];
+        case 'show':
+          return [side * 206, HEAD_Y + 62 + 6 * Math.sin(ph * 6.283 + side), side * 214, T_TOP + 40];
         case 'drink':
           return side > 0 ? [(p.turn ?? 0) * 48 + 46, HEAD_Y + 92, 160, T_TOP + 60] : [-112, T_BOT - 36, -122, T_TOP + 120];
         case 'cups':
@@ -444,6 +457,8 @@ export class Actor {
       c.beginPath();
       c.arc(hx, hy, 17, 0, Math.PI * 2);
       c.fill();
+      if (p.grip && (side > 0 || p.grip === 'carrots')) this.gripped(hx, hy, side, p.grip, arms === 'eat');
+      if (p.hands) this.mitt(hx, hy, side, p.hands, arms === 'show' || arms === 'up' || arms === 'flail');
       if (side > 0 && (arms === 'lantern' || arms === 'hang')) this.lantern(hx, hy + 12, p.lanternLit ?? false);
       if (side > 0 && arms === 'hammer') this.hammer(hx, hy, Math.sin(ph * Math.PI * 2));
       if (side > 0 && arms === 'knock') this.hammer(hx, hy, 0, -0.35 + 2.55 * ((1 - Math.sin(ph * Math.PI * 2)) / 2), 1.3);
@@ -455,7 +470,7 @@ export class Actor {
       if (side > 0 && (arms === 'match' || (p.armsFrom === 'match' && k < 0.5))) this.match(hx, hy, arms === 'match' ? ph : 1);
     };
     // a hand at the face (fanning, coughing) is drawn over the head; the other arm hangs behind the torso
-    const late = arms === 'fan' || arms === 'cough' || arms === 'drink' || arms === 'hang' || arms === 'match'; // 'hang' lifts the lantern over the hat brim; the match's flame rises past the face
+    const late = arms === 'fan' || arms === 'cough' || arms === 'drink' || arms === 'eat' || arms === 'hang' || arms === 'match'; // 'hang' lifts the lantern over the hat brim; the match's flame rises past the face
     const lateBoth = arms === 'ears'; // the ocean film: both hands over the head
     const front = !late && !lateBoth && arms !== 'down' && arms !== 'point' && arms !== 'lantern' && arms !== 'hammer' && arms !== 'blow';
     if (late) drawArm(-1);
@@ -633,6 +648,20 @@ export class Actor {
     headPath();
     c.fillStyle = SKIN;
     c.fill();
+    if (p.skin) {
+      const k = clamp01(p.skinK ?? 1), y = HEAD_R - 2 * HEAD_R * k;
+      c.save();
+      headPath();
+      c.clip();
+      c.fillStyle = p.skin;
+      c.beginPath();
+      c.moveTo(-HEAD_R, HEAD_R + 10);
+      for (let i = 0; i <= 12; i++) c.lineTo(-HEAD_R + (i / 12) * 2 * HEAD_R, y + (k < 1 && k > 0 ? 9 * Math.sin(i * 1.4 + k * 9) : 0));
+      c.lineTo(HEAD_R, HEAD_R + 10);
+      c.closePath();
+      if (k > 0.001) c.fill();
+      c.restore();
+    }
     // soft shade on the side away from the turn
     c.save();
     headPath();
@@ -823,7 +852,7 @@ export class Actor {
         c.fill();
         if (lid > 0 && !p.blink) {
           // a heavy lid: covers the top of the eye with a straight line
-          c.fillStyle = soot > 0.5 ? '#2c2628' : SKIN;
+          c.fillStyle = soot > 0.5 ? '#2c2628' : p.skin && (p.skinK ?? 1) > 0.55 ? p.skin : SKIN;
           c.fillRect(x - rx - 3, ey - ry - 3, rx * 2 + 6, ry * 2 * lid + 3);
           c.fillStyle = INK;
           c.lineWidth = 7;
@@ -1001,6 +1030,19 @@ export class Actor {
       c.lineWidth = 6;
       c.stroke();
     }
+    if (p.nose) {
+      c.fillStyle = p.nose;
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.ellipse(tx, 26, 19, 16, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      c.fillStyle = 'rgba(255,255,255,0.7)';
+      c.beginPath();
+      c.arc(tx - 6, 20, 4, 0, Math.PI * 2);
+      c.fill();
+    }
     if (this.spec.mustache) {
       c.fillStyle = soot > 0.5 ? '#111' : '#3b2a22';
       c.strokeStyle = INK;
@@ -1177,6 +1219,90 @@ export class Actor {
     c.strokeStyle = INK;
     c.lineWidth = 7;
     c.stroke();
+    c.restore();
+  }
+  /** the carrots film: a hand big enough to show its colour, with fingers when it's held open */
+  private mitt(x: number, y: number, side: number, col: string, open: boolean) {
+    const c = this.ctx;
+    c.save();
+    c.translate(x, y);
+    c.lineCap = 'round';
+    for (const [w, k] of [[26, INK], [13, col]] as [number, string][]) {
+      c.strokeStyle = k;
+      c.lineWidth = w;
+      if (open)
+        for (let i = 0; i < 4; i++) {
+          const a = -Math.PI / 2 + side * (i === 3 ? -1.25 : -0.42 + i * 0.42);
+          c.beginPath();
+          c.moveTo(Math.cos(a) * 14, Math.sin(a) * 14);
+          c.lineTo(Math.cos(a) * 46, Math.sin(a) * 46);
+          c.stroke();
+        }
+      c.fillStyle = k;
+      c.beginPath();
+      c.arc(0, 0, k === INK ? 30 : 23, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.restore();
+  }
+  /** the carrots film: a carrot or a flashlight in the hand */
+  private gripped(x: number, y: number, side: number, kind: 'carrot' | 'carrots' | 'flash', eat: boolean) {
+    const c = this.ctx;
+    c.save();
+    c.translate(x, y);
+    c.strokeStyle = INK;
+    c.lineJoin = c.lineCap = 'round';
+    c.lineWidth = 8;
+    if (kind === 'flash') {
+      c.rotate(-0.1);
+      c.fillStyle = '#e0564c';
+      c.beginPath();
+      c.roundRect(-34, -17, 78, 34, 10);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#f5dc8a';
+      c.beginPath();
+      c.moveTo(44, -19);
+      c.lineTo(74, -34);
+      c.lineTo(74, 34);
+      c.lineTo(44, 19);
+      c.closePath();
+      c.fill();
+      c.stroke();
+    } else {
+      c.rotate(eat ? -2.25 : side * 0.35);
+      if (eat) c.translate(0, -58);
+      c.strokeStyle = INK;
+      for (const [w, k] of [[24, INK], [12, '#5fa868']] as [number, string][]) {
+        c.strokeStyle = k;
+        c.lineWidth = w;
+        for (const d of [-0.5, 0, 0.5]) {
+          c.beginPath();
+          c.moveTo(0, eat ? 88 : -36);
+          c.lineTo(Math.sin(d) * 44, eat ? 134 : -82);
+          c.stroke();
+        }
+      }
+      c.strokeStyle = INK;
+      c.lineWidth = 8;
+      c.fillStyle = '#f08a32';
+      c.beginPath();
+      if (eat) {
+        c.moveTo(-24, 88);
+        c.quadraticCurveTo(0, 100, 24, 88);
+        c.quadraticCurveTo(20, 20, 9, -22);
+        c.lineTo(-9, -22);
+        c.quadraticCurveTo(-20, 20, -24, 88);
+      } else {
+        c.moveTo(-24, -34);
+        c.quadraticCurveTo(0, -48, 24, -34);
+        c.quadraticCurveTo(22, 40, 0, 92);
+        c.quadraticCurveTo(-22, 40, -24, -34);
+      }
+      c.closePath();
+      c.fill();
+      c.stroke();
+    }
     c.restore();
   }
   private prop(x: number, y: number, kind: 'feather' | 'scratcher') {
