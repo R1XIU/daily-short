@@ -177,8 +177,8 @@ const LBL = (t: number, w: number, a = 0.15, b = 0.25) => remap(t, w - a, w + b)
 const P = (o: THREE.Vector3, x: number, y: number, z: number) => o.clone().add(V(x, y, z));
 const talk = (t: number, on = true) => (on ? [0, 2, 4, 2, 1, 3][Math.floor(t * 9) % 6] || undefined : undefined);
 const mixL = (A: Look, B: Look, k: number): Look => blendObj(A, { ...B, envKind: A.envKind }, k) as Look;
-/** a flash: up at once, then two flickers dying away */
-const flashK = (t: number, t0: number, len = 0.55) => (t < t0 || t > t0 + len ? 0 : (1 - (t - t0) / len) * (0.65 + 0.35 * Math.cos((t - t0) * 42)));
+/** a flash: up at once, then one smooth fall (no flicker: more than three flashes a second can harm people with photosensitive epilepsy) */
+const flashK = (t: number, t0: number, len = 0.55) => (t < t0 || t > t0 + len ? 0 : easeInOutSine(1 - (t - t0) / len));
 /** Otto's raised hand with the spool, flipped to his left, and the kite up the wind from it */
 const HAND = V(-0.45, 1.78, 0.02);
 const kite = (t: number, x = -1.0, y = 3.75) => ({ hand: HAND, pos: V(x + 0.14 * Math.sin(t * 2.1), y + 0.1 * Math.sin(t * 3.3), -0.9) });
@@ -192,10 +192,10 @@ function shots(): Shot[] {
   const S: Shot[] = [
     // ------------------------------------------------ the hook: it hits him in the first tenth of a second
     {
-      id: 'hook: struck (short)', a: 0, b: N.sun, look: STORM_L, lookFn: (t) => mixL(STORM_L, FLASH_L, Math.max(flashK(t, 0.06, 0.9), 0.25)), hand: 1.2,
-      cam: (t) => shake(path(HILL, [[0, [0.35, 1.7, 6.2], [0, 2.0, 0], 52], [N.sun, [0.15, 1.75, 5.3], [0, 1.85, 0], 52]])(t), t, 0.06, 0.11, 3),
+      id: 'hook: struck (short)', a: 0, b: N.sun, look: STORM_L, lookFn: (t) => mixL(STORM_L, FLASH_L, Math.max(flashK(t, 0, 1.4), 0.25)), hand: 1.2,
+      cam: (t) => shake(path(HILL, [[0, [0.35, 1.7, 6.2], [0, 2.0, 0], 52], [N.sun, [0.15, 1.75, 5.3], [0, 1.85, 0], 52]])(t), t, 0, 0.11, 3),
       act: (t, f) => {
-        const on = t > 0.05;
+        const on = true;
         f.world.hill({ t: t + 7, storm: 1, rain: 1, hit: on && t < 0.7 ? 1 : 0, aura: on ? { pos: V(0, 0, 0), k: 1 } : null, kite: kite(t), far: 0 });
         f.world.rain(1, t);
         f.put('otto', V(0, 0, 0), { face: on ? 'shock' : 'laugh', arms: on ? 'flail' : 'wave', phase: t * 1.4, boots: RED, frizz: on ? 1 : 0, shake: on ? 7 * Math.sin(t * 70) : 0 }, true);
@@ -205,11 +205,11 @@ function shots(): Shot[] {
     // ------------------------------------------------ five Suns
     {
       id: 'sun: five times hotter', a: N.sun, b: N.live, look: SUN_L, hand: 0.9,
-      cam: path(SUNP, [[N.sun, [0.25, 1.95, 6.3], [0.05, 1.8, 0], 50], [N.live, [-0.05, 1.9, 5.5], [0.0, 1.85, 0], 50]]),
+      cam: path(SUNP, [[N.sun, [0.25, 1.95, 6.3], [0.05, 1.8, 0], 50], [N.live, [-0.05, 1.9, 5.7], [0.0, 1.88, 0], 50]]),
       act: (t, f) => {
         f.world.sun({ t, k: easeOutCubic(remap(t, N.sun, W.hotter + 0.35)) });
         f.world.sheep({ pos: P(SUNP, -0.72 + 0.06 * Math.sin(t * 2), 0.92 + 0.06 * Math.sin(t * 3), 0.5), mood: 'astro', size: 0.62, rz: 0.16 * Math.sin(t * 1.8) });
-        f.world.label({ text: '5 × HOTTER', pos: P(SUNP, 0.0, 3.92, 0.5), k: LBL(t, W.hotter - 0.2), size: 0.26 });
+        f.world.label({ text: '5 × HOTTER', pos: P(SUNP, 0.0, 3.74, 0.5), k: LBL(t, W.hotter - 0.2), size: 0.26 });
       },
     },
     // ------------------------------------------------ and yet: he's fine
@@ -221,13 +221,13 @@ function shots(): Shot[] {
         f.world.rain(0.4, t);
         f.put('otto', V(-0.2, 0, 0), { face: t < W.survive - 0.35 ? 'worried' : 'laugh', arms: t < W.survive - 0.35 ? 'down' : 'shrug', boots: RED, ...STRUCK, look: 0.6 });
         f.world.sheep({ pos: G(0.7, 0.55), mood: 'shock', size: 0.8, rz: 0.03 * Math.sin(t * 20) });
-        f.world.label({ text: '9 IN 10 LIVE', pos: V(0.05, 2.5, 0.4), k: LBL(t, W.survive - 0.25), size: 0.2 });
+        f.world.label({ text: '9 IN 10 LIVE', pos: V(0.1, 2.5, 0.4), k: LBL(t, W.survive - 0.25), size: 0.2 });
       },
     },
     // ------------------------------------------------ no time to cook you: the giant pan
     {
       id: 'pan: a split second', a: N.pan, b: N.kite, look: PAN_L, hand: 0.8,
-      cam: path(PAN, [[N.pan, [0.55, 2.7, 6.4], [-0.1, 2.5, 0], 50], [W.split, [0.1, 2.7, 5.9], [-0.05, 2.6, 0], 50], [N.kite, [0.0, 2.6, 5.5], [0.0, 2.6, 0.2], 50]]),
+      cam: path(PAN, [[N.pan, [0.4, 2.6, 6.1], [-0.05, 2.35, 0], 50], [W.split, [0.1, 2.7, 5.9], [-0.05, 2.6, 0], 50], [N.kite, [0.0, 2.6, 5.5], [0.0, 2.6, 0.2], 50]]),
       act: (t, f) => {
         f.world.pan({ t, flash: flashK(t, W.split, 0.35), run: t < W.split ? 0 : Math.min(1, (t - W.split) * 5) });
         f.put('otto', P(PAN, 0.16, 1.05, 0.2), { face: t < W.split ? 'worried' : t < W.cook ? 'smug' : 'laugh', arms: t < W.cook - 0.3 ? 'down' : 'shrug', boots: RED, look: -0.6 });
@@ -294,6 +294,7 @@ function shots(): Shot[] {
       cam: path(SKINP, [[N.skin, [-1.0, 1.7, 5.0], [-0.7, 1.5, 0], 50], [W.races, [-0.4, 1.85, 5.6], [-0.2, 1.7, 0], 50], [N.steam, [0.35, 1.85, 5.2], [0.2, 1.72, 0], 50]]),
       act: (t, f) => {
         f.world.skin({ t, go: remap(t, N.skin - 0.3, W.races + 0.3) });
+        f.world.sheep({ pos: P(SKINP, lerp(-1.7, 0.95, remap(t, W.but1, N.steam)), 1.66 + 0.05 * Math.sin(t * 4), 0.3), mood: 'brolly', size: 0.85, rz: 0.09 * Math.sin(t * 3) });
         f.world.label({ text: 'FLASHOVER', pos: P(SKINP, 0.2, 3.25, 0.7), k: LBL(t, W.flash), size: 0.27 });
       },
     },
@@ -400,7 +401,7 @@ function shots(): Shot[] {
         f.world.rain(0.9, t);
         f.put('otto', P(ROAD, 0.84, 0.32, -0.45), { face: on && t < h + 0.6 ? 'shock' : t > W.around ? 'laugh' : 'smug', arms: t > W.around - 0.2 ? 'raise' : 'down', phase: t, talk: undefined }, false, { sx: 0.8, sy: 0.8, blob: false });
         f.world.sheep({ pos: P(ROAD, 0.05, 0.92, -0.42), mood: on && t < h + 0.6 ? 'shock' : 'calm', size: 0.85 });
-        f.world.label({ text: 'METAL SHELL', pos: P(ROAD, 0.68, 2.95, 0.5), k: LBL(t, W.metal), size: 0.25 });
+        f.world.label({ text: 'METAL SHELL', pos: P(ROAD, 0.56, 2.95, 0.5), k: LBL(t, W.metal), size: 0.25 });
       },
     },
     // ------------------------------------------------ the morning after: he lived; the boots went to someone else
@@ -421,7 +422,7 @@ function shots(): Shot[] {
     const seen = t > W.your + 0.1;
     f.put('otto', V(-0.74, 0, 0), { face: t < W.you - 0.1 ? 'neutral' : !seen ? 'laugh' : t < W.so3 ? 'shock' : 'smirk', arms: t < W.you - 0.1 ? 'down' : !seen ? 'up' : t < W.so3 ? 'shrug' : 'point', armsFrom: seen && t < W.so3 ? 'up' : undefined, armsK: remap(t, W.your + 0.1, W.your + 0.35), boots: 'none', frizz: 0.8, look: seen ? 1 : 0, turn: seen ? 0.35 : 0 });
     if (!seen || t < W.so3) f.put('mabel', V(lerp(0.42, 0.42, 0), 0, -0.55), { face: seen ? 'shock' : 'laugh', arms: 'hips', look: seen ? 1 : -1 });
-    f.world.sheep({ pos: V(sx, gy(sx, 0.45) + 0.05 * Math.abs(Math.sin(t * 9)) * (e < 1 ? 1 : 0), 0.45), mood: 'boots', size: 0.92, rz: e < 1 ? 0.06 * Math.sin(t * 9) : 0.02 * Math.sin(t * 5) });
+    f.world.sheep({ pos: V(sx + 0.18 * e, gy(sx, 0.45) + 0.05 * Math.abs(Math.sin(t * 9)) * (e < 1 ? 1 : 0), 0.45), mood: 'boots', size: 0.92, rz: e < 1 ? 0.06 * Math.sin(t * 9) : 0.02 * Math.sin(t * 5) });
   }
   joinAt(S, 'hill: help', N.safe, 0.5);
   joinAt(S, 'hill: dawn', N.board, 0.4);

@@ -49,13 +49,13 @@ export function rope(parent: P3, pts: THREE.Vector3[], r: number, glow = 2.6, co
 /** a bolt from a to b with side branches, in three shapes that flicker; set(k, t): k 0 hides it */
 export function bolt(parent: P3, a: THREE.Vector3, b: THREE.Vector3, r: number, seed = 1, amp = 0.9, n = 9, branches = 4) {
   const v = [0, 1, 2].map((i) => { const g = new THREE.Group(); parent.add(g); const p = zig(a, b, seed + i * 7, amp, n); rope(g, p, r); const q = rng(seed + i); for (let j = 0; j < branches; j++) { const s = p[1 + Math.floor(((j + 0.5) / branches) * (n - 2))], len = a.distanceTo(b) * (0.16 + 0.14 * q()); rope(g, zig(s, s.clone().add(V((j % 2 ? 1 : -1) * len * 0.8, -len * 0.75, 0)), seed + j * 3 + i, amp * 0.35, 5), r * 0.45); } return g; });
-  return (k: number, t: number) => v.forEach((g, i) => (g.visible = k > 0.02 && i === Math.floor(t * 16) % 3));
+  return (k: number, t: number) => v.forEach((g, i) => (g.visible = k > 0.02 && i === Math.floor(t * 9) % 3));
 }
 /** the current over a figure 1.85 m tall, feet at the group's origin, facing the camera */
 export function aura(parent: P3) {
   const g = new THREE.Group(); parent.add(g); const side = [[0.02, 1.95], [0.24, 1.86], [0.41, 1.6], [0.36, 1.32], [0.3, 1.1], [0.32, 0.85], [0.27, 0.6], [0.2, 0.35], [0.22, 0.1], [0.55, 0.02], [0.95, -0.02]];
   const v = [0, 1, 2].map((i) => { const h = new THREE.Group(); g.add(h); const q = rng(40 + i); for (const s of [-1, 1]) { rope(h, side.map(([x, y], j) => V(s * (x + (q() - 0.5) * 0.09), y + (q() - 0.5) * 0.05, 0.12 + 0.02 * (j % 2))), 0.02, 2.8); rope(h, [V(s * 0.42, 1.95, 0.1), ...[0.5, 0.3, 0.42].map((x, j) => V(s * (x + 0.08 * q()), 1.7 - 0.25 * j, 0.1))], 0.012, 2.6); } return h; });
-  return (o: { pos: THREE.Vector3; k: number; t: number; cam: THREE.Vector3 } | null) => { g.visible = !!o && o.k > 0.02; if (!o) return; g.position.copy(o.pos); g.rotation.y = Math.atan2(o.cam.x - o.pos.x, o.cam.z - o.pos.z); v.forEach((h, i) => (h.visible = i === Math.floor(o.t * 18) % 3)); };
+  return (o: { pos: THREE.Vector3; k: number; t: number; cam: THREE.Vector3 } | null) => { g.visible = !!o && o.k > 0.02; if (!o) return; g.position.copy(o.pos); g.rotation.y = Math.atan2(o.cam.x - o.pos.x, o.cam.z - o.pos.z); v.forEach((h, i) => (h.visible = i === Math.floor(o.t * 9) % 3)); };
 }
 
 // ---------------------------------------------------------------- weather
@@ -94,5 +94,5 @@ export function car(parent: P3) {
   for (const z of [-0.5, 0.5]) { mesh(ball(0.14, 14), basic('#fff0b0', 1.1), g, 1.72, 0.82, z, false); mesh(box(0.05, 0.12, 0.2, 0.02), flat('#ef5a4a'), g, -1.75, 0.82, z, false); } mesh(box(0.1, 0.12, 1.5, 0.04), cr, g, 1.76, 0.52, 0); mesh(cyl(0.012, 0.012, 0.7, 6), k, g, -1.0, 2.4, -0.5); mesh(box(0.5, 0.55, 1.2, 0.1), flat('#f5dc8a'), g, -0.95, 1.1, 0); const st = mesh(new THREE.TorusGeometry(0.17, 0.03, 8, 22), k, g, 0.5, 1.22, 0.2); st.rotation.y = Math.PI / 2 - 0.4;
   // the current in the shell: over the roof, down the pillars, along the sills, off the wheels
   const arcs = [0, 1, 2].map((i) => { const h = new THREE.Group(); g.add(h); const q = rng(60 + i), j = (x: number, y: number) => V(x + (q() - 0.5) * 0.1, y + (q() - 0.5) * 0.08, 0.86); rope(h, [j(-1.2, 2.12), j(-0.7, 2.1), j(-0.2, 2.14), j(0.3, 2.1), j(0.75, 2.05), j(0.88, 1.6), j(1.0, 1.25), j(1.5, 1.2), j(1.72, 0.9), j(1.5, 0.5), j(1.2, 0.2), j(1.3, 0.02)], 0.026, 3, HOT); rope(h, [j(-1.18, 2.1), j(-1.25, 1.6), j(-1.4, 1.2), j(-1.7, 0.95), j(-1.5, 0.5), j(-1.2, 0.2), j(-1.3, 0.02)], 0.026, 3, HOT); rope(h, [j(-0.2, 2.1), j(-0.15, 1.5), j(-0.3, 1.05), j(0.3, 0.7), j(0.9, 0.55)], 0.018, 3, HOT); return h; });
-  return { g, set: (k2: number, t: number) => arcs.forEach((h, i) => (h.visible = k2 > 0.02 && i === Math.floor(t * 17) % 3)) };
+  return { g, set: (k2: number, t: number) => arcs.forEach((h, i) => (h.visible = k2 > 0.02 && i === Math.floor(t * 9) % 3)) };
 }

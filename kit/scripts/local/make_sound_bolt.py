@@ -730,7 +730,7 @@ wavfile.write(pub / 'music.wav', SR, (m * 32767).astype(np.int16))
 
 E = lambda name, when, gain, fade=0.1, trim=None: [f'{name}.wav', when, round(peaks[name], 3), gain, trim, fade]
 events = [
-    E('boom', 'Lightning+0.12', -9, 0.5, 2.2),  # the hook: struck
+    E('boom', 'Lightning+0.12', -9, 0.5, [0, 2.2]),  # the hook: struck
     E('fireball', 'five+0.35', -18, 0.3),       # the bolt beside the Sun
     E('boing', 'survive+0.0', -16),             # he's fine
     E('tick', 'split+0.0', -15),                # the stopwatch
@@ -738,7 +738,7 @@ events = [
     E('whoosh', 'kite+0.0', -15),               # the kite
     E('boom', 'black+0.1', -16, 0.6),           # the sky turns
     E('chatter', 'yells+0.1', -18),             # Mabel
-    E('boom', 'Crack+0.0', -6, 0.5, 2.4),       # crack
+    E('boom', 'Crack+0.0', -6, 0.5, [0, 2.4]),       # crack
     E('ratchet', 'races+0.0', -18),             # sparks race over his skin
     E('hiss', 'steam+0.0', -14, 0.3),           # steam
     E('pop', 'shoes+0.1', -10),                 # the boots go
@@ -748,7 +748,7 @@ events = [
     E('clunk', 'help+0.0', -16),                # the call
     E('squeak', 'charge+0.0', -17),             # an empty battery
     E('sparkle', 'again+0.0', -14),             # the heart starts
-    E('boom', 'The#2-0.1', -11, 0.5, 2.0),      # the car is struck
+    E('boom', 'The#2-0.1', -11, 0.5, [0, 2.0]),      # the car is struck
     E('squelch', 'Your+0.4', -16),              # the sheep in the boots
     E('pop', 'like+0.0', -13),                  # like
     E('bell', 'subscribe+0.05', -19, 0.3),      # subscribe

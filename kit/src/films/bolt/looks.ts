@@ -47,7 +47,7 @@ export const HEART_L: Look = { ...PAN_L, hemiSky: '#fff0ec', hemiGround: '#e08a9
 export const HEART_D: Look = { ...HEART_L, hemiSky: '#9a94c8', hemiGround: '#7a5078', hemi: 0.8, key: 0.75, keyColor: '#b8b4e8', grade: { ...BASE.grade, exposure: 0.62 } };
 export const TEN_L: Look = { ...STORM_L, shadow: [2800, -1, 9, 2], fogDensity: 0.003 };
 /** The film-wide trim (the tunnel film's, already measured against the references). */
-export const TRIM: Partial<Grade> = { exposure: 0.8, gamma: 2.35, lift: 0.108, contrast: 1.35, sat: 0.8, gain: 0.95 };
+export const TRIM: Partial<Grade> = { exposure: 0.71, gamma: 2.35, lift: 0.108, contrast: 1.35, sat: 0.86, gain: 0.94 };
 
 /** The image-based light, one map per kind (soft fill and gloss). */
 export function skyLight(renderer: THREE.WebGLRenderer): Record<EnvKind, THREE.Texture> {
