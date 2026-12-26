@@ -11,9 +11,8 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 | 2026-12-25 | 12 nosleep | film-nosleep | posted 12:30 UTC by the user, who made the scheduled film public by hand: 54ZgPM69n_4 |
 | 2026-12-25 | 14 trex | film-trex | posted 12:31 UTC on the user's word ("오늘 모두 올리고 내일 새로 만들어"): dVrROcuAf4A |
 | 2026-12-25 | 16 gum | film-gum | posted 12:32 UTC, same word: g4J3BT-JiU8 |
-| 2026-12-26 | none | | nothing to post or check: the user had everything posted on 12-25 |
-| 2026-12-27 | 18 carrots | film-carrots | ready, v3 watched to the end; upload from 17:00 KST on 12-26 |
-| 2026-12-28 | 19 lightning (remake of 07) | film-lightning | to be made on 12-27: new sets, whole signs, Liam voice; the user said yes on 12-26 ("응 그래") |
+| 2026-12-26 | 18 carrots | film-carrots | the USER uploads it themselves today ("오늘 당근을 내가 올릴태니깐"): do NOT upload it |
+| 2026-12-27 | 19 lightning (remake of 07) | film-lightning | being made on 12-26, on the user's word; upload private with publishAt once ready, from 17:00 KST |
 
 If a film isn't ready on its day, the next ready one takes its place.
 
