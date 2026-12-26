@@ -13,6 +13,7 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 | 2026-12-25 | 16 gum | film-gum | posted 12:32 UTC, same word: g4J3BT-JiU8 |
 | 2026-12-26 | none | | nothing to post or check: the user had everything posted on 12-25 |
 | 2026-12-27 | 18 carrots | film-carrots | ready, v3 watched to the end; upload from 17:00 KST on 12-26 |
+| 2026-12-28 | 19 lightning (remake of 07) | film-lightning | to be made on 12-27: new sets, whole signs, Liam voice; the user said yes on 12-26 ("응 그래") |
 
 If a film isn't ready on its day, the next ready one takes its place.
 
