@@ -704,7 +704,8 @@ export class Film {
       if (n > 1) n = Math.max(n, Math.min(24, Math.ceil(this.shutterPx(shot, t - shutter / 2, t + shutter / 2) / 5)));
       for (let s = 0; s < n; s++) {
         this.redraw = s === 0;
-        this.renderShot(shot, n > 1 ? t + ((s + 0.5) / n - 0.5) * shutter : t, (two ? 1 : w) / n);
+        // never before 0 s: a sample from before the film starts ghosted the first frame
+        this.renderShot(shot, n > 1 ? Math.max(0, t + ((s + 0.5) / n - 0.5) * shutter) : t, (two ? 1 : w) / n);
       }
     });
     this.core.setLayer(0);
