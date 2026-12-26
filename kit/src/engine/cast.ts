@@ -18,7 +18,9 @@ export type Arms = 'down' | 'hips' | 'point' | 'up' | 'lantern' | 'cross' | 'ham
   // the water film: a paper cup tipped to the mouth; a cup held out in each hand
   | 'drink' | 'cups'
   // the carrots film: a carrot at the mouth; both hands held up beside the face, palms out
-  | 'eat' | 'show';
+  | 'eat' | 'show'
+  // the lightning remake: both hands together, pushing down (CPR)
+  | 'press';
 /** the brain film: a hairstyle (default 'tuft', the kit's own) */
 export type HairStyle = 'tuft' | 'bob' | 'curls';
 
@@ -86,7 +88,10 @@ export interface Pose {
   skinK?: number;
   nose?: string;
   hands?: string;
-  grip?: 'carrot' | 'carrots' | 'flash';
+  grip?: 'carrot' | 'carrots' | 'flash' | 'phone' | 'spool' | 'spatula';
+  /** the lightning remake: coloured boots, or 'none' for bare feet; hair standing on end (0..1) */
+  boots?: string;
+  frizz?: number;
   /** the brain film: tears of laughter, drops arcing out from the eyes; the value is a clock in seconds */
   tears?: number;
 }
@@ -322,6 +327,26 @@ export class Actor {
       c.beginPath();
       c.ellipse(fx + side * 14, fy - 2, 18, 5, side * 0.08, 0, Math.PI * 2);
       c.fill();
+      if (p.boots) {
+        const bare = p.boots === 'none';
+        c.fillStyle = bare ? SKIN : p.boots;
+        c.strokeStyle = INK;
+        c.lineWidth = 8;
+        c.beginPath();
+        if (bare) c.ellipse(fx + side * 16, fy + 2, 34, 15, side * 0.08, 0, Math.PI * 2);
+        else {
+          c.moveTo(fx - 22, fy - 62);
+          c.lineTo(fx + 22, fy - 62);
+          c.lineTo(fx + (side > 0 ? 26 : 22), fy - 16);
+          if (side > 0) c.quadraticCurveTo(fx + 62, fy - 10, fx + 56, fy + 16);
+          else c.lineTo(fx + 24, fy + 16);
+          c.lineTo(fx + (side > 0 ? -24 : -56), fy + 16);
+          if (side < 0) c.quadraticCurveTo(fx - 62, fy - 10, fx - 26, fy - 16);
+          c.closePath();
+        }
+        c.fill();
+        c.stroke();
+      }
     }
 
     // arms (behind or in front of the torso by pose)
@@ -390,6 +415,8 @@ export class Actor {
           return side < 0 ? [-215, HEAD_Y - 50, -205, T_TOP + 10] : [112, T_BOT - 36, 122, T_TOP + 120];
         case 'eat':
           return side > 0 ? [92, HEAD_Y + 112, 210, T_TOP + 60] : [-112, T_BOT - 36, -122, T_TOP + 120];
+        case 'press':
+          return [side * 20, T_BOT - 56 + 34 * ph, side * 150, T_TOP + 120];
         case 'show':
           return [side * 206, HEAD_Y + 62 + 6 * Math.sin(ph * 6.283 + side), side * 214, T_TOP + 40];
         case 'drink':
@@ -645,6 +672,17 @@ export class Actor {
         c.closePath();
         c.fill();
       }
+    if (p.frizz) {
+      c.strokeStyle = s.hairStyle === 'bob' ? s.hair : INK;
+      c.lineWidth = 10;
+      for (let i = 0; i < 19; i++) {
+        const a = -Math.PI - 0.15 + ((Math.PI + 0.3) * i) / 18, L = (30 + 22 * (i % 3)) * p.frizz;
+        c.beginPath();
+        c.moveTo(Math.cos(a) * (HEAD_R - 8), Math.sin(a) * (HEAD_R - 8));
+        c.quadraticCurveTo(Math.cos(a + 0.05) * (HEAD_R + L * 0.5), Math.sin(a + 0.05) * (HEAD_R + L * 0.5), Math.cos(a - 0.03) * (HEAD_R + L), Math.sin(a - 0.03) * (HEAD_R + L));
+        c.stroke();
+      }
+    }
     headPath();
     c.fillStyle = SKIN;
     c.fill();
@@ -1246,13 +1284,20 @@ export class Actor {
     c.restore();
   }
   /** the carrots film: a carrot or a flashlight in the hand */
-  private gripped(x: number, y: number, side: number, kind: 'carrot' | 'carrots' | 'flash', eat: boolean) {
+  private gripped(x: number, y: number, side: number, kind: NonNullable<Pose['grip']>, eat: boolean) {
     const c = this.ctx;
     c.save();
     c.translate(x, y);
     c.strokeStyle = INK;
     c.lineJoin = c.lineCap = 'round';
     c.lineWidth = 8;
+    if (kind === 'phone' || kind === 'spool' || kind === 'spatula') {
+      if (kind === 'phone') { c.rotate(0.25); c.fillStyle = '#5a6ab0'; c.beginPath(); c.roundRect(-20, -52, 40, 84, 10); c.fill(); c.stroke(); c.fillStyle = '#d8f0ff'; c.fillRect(-12, -42, 24, 54); }
+      else if (kind === 'spool') { c.fillStyle = '#f5dc8a'; c.beginPath(); c.roundRect(-16, -44, 32, 88, 8); c.fill(); c.stroke(); c.fillStyle = '#ef7a6a'; for (const y of [-48, 48]) { c.beginPath(); c.roundRect(-30, y - 9, 60, 18, 8); c.fill(); c.stroke(); } }
+      else { c.lineWidth = 22; c.beginPath(); c.moveTo(0, 30); c.lineTo(10, -70); c.stroke(); c.fillStyle = '#d8d4e0'; c.lineWidth = 8; c.beginPath(); c.roundRect(-24, -150, 70, 84, 10); c.fill(); c.stroke(); for (const x of [-6, 11, 28]) { c.beginPath(); c.moveTo(x, -134); c.lineTo(x, -84); c.stroke(); } }
+      c.restore();
+      return;
+    }
     if (kind === 'flash') {
       c.rotate(-0.1);
       c.fillStyle = '#e0564c';
