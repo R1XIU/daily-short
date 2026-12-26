@@ -255,7 +255,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.bath({ t });
         const up = remap(t, W.hands - 0.22, W.hands + 0.12);
-        f.put('otto', P(BATH, 0, 0, 0.55), { face: t < W.hands - 0.05 ? 'sleepy' : t < W.orange1 ? 'worried' : 'shock', arms: 'show', armsFrom: 'down', armsK: up, phase: t * 1.2, hands: TAN, look: t > W.hands ? (t < W.orange1 ? -1 : 1) : 0 });
+        f.put('otto', P(BATH, 0, 0, 0.55), { face: t < W.hands - 0.05 ? 'sleepy' : t < W.orange1 ? 'worried' : 'shock', arms: 'show', armsFrom: 'down', armsK: up, phase: t * 1.2, hands: t > W.hands - 0.2 ? TAN : undefined, look: t > W.hands ? (t < W.orange1 ? -1 : 1) : 0 });
         f.world.rabbit({ pos: P(BATH, 0.92, 0.8, 1.35), mood: 'sit', size: 0.5, rz: 0.04 * Math.sin(t * 5) });
       },
     },
@@ -287,7 +287,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ inside: the works, the blood, the skin, in one flight
     {
       id: 'body: liver, blood, skin', a: N.body, b: N.lagoon, look: BODY_L, hand: 0.8,
-      cam: path(BODY, [[N.body, [-0.7, 3.0, 6.0], [-0.5, 2.75, -0.8], 50], [W.vitamin0, [0.55, 2.35, 5.4], [0.6, 2.05, -0.6], 50], [W.but0 + 0.15, [1.5, 2.6, 5.6], [1.6, 2.3, -0.4], 50], [W.blood - 0.1, [VES - 0.2, 2.3, 5.2], [VES, 2.2, 0], 50], [W.settle, [VES + 0.8, 3.4, 5.4], [VES + 0.8, 3.5, 0], 50], [W.skin, [VES + 1.3, 5.6, 5.0], [VES + 1.3, 5.75, -0.3], 50], [N.lagoon, [VES + 1.5, 5.8, 4.6], [VES + 1.5, 5.85, -0.3], 50]]),
+      cam: path(BODY, [[N.body, [-0.2, 3.0, 6.0], [0.0, 2.75, -0.8], 50], [W.vitamin0, [0.55, 2.35, 5.4], [0.6, 2.05, -0.6], 50], [W.but0 + 0.15, [1.5, 2.6, 5.6], [1.6, 2.3, -0.4], 50], [W.blood - 0.1, [VES - 0.2, 2.3, 5.2], [VES, 2.2, 0], 50], [W.settle, [VES + 0.8, 3.4, 5.4], [VES + 0.8, 3.5, 0], 50], [W.skin, [VES + 1.3, 5.6, 5.0], [VES + 1.3, 5.75, -0.3], 50], [N.lagoon, [VES + 1.5, 5.8, 4.6], [VES + 1.5, 5.85, -0.3], 50]]),
       act: (t, f) => {
         f.world.body({ t, skin: remap(t, W.settle - 0.1, N.lagoon + 0.1) });
         f.world.label({ text: 'VITAMIN A', pos: P(BODY, 0.85, 3.35, 0.4), k: LBL(t, W.vitamin0) * (1 - remap(t, W.but0 + 0.3, W.but0 + 0.55)), size: 0.26 });
