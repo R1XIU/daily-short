@@ -54,7 +54,7 @@ export const SKY_L: Look = { ...BASE, shadow: [800, -14, 16, 62], key: 1.7, hemi
 export const PRESS_L: Look = { ...BASE, hemiSky: '#c8b8e8', hemiGround: '#a080a8', hemi: 1.0, envKind: 'warm', key: 1.35, keyColor: '#e0d8ff', keyDir: dir(0.4, 0.8, 0.75), fogDensity: 0, tint: [1, 0.96, 0.95], grade: { ...BASE.grade, exposure: 0.95 }, shadow: [3200, 0, 7, 2] };
 export const PLANE_L: Look = { ...BASE, hemiSky: '#c8e0e0', hemiGround: '#7a80a8', hemi: 1.0, key: 1.35, keyColor: '#ffeeda', keyDir: dir(-0.3, 0.75, 0.9), fogDensity: 0, tint: [0.98, 0.99, 0.96], grade: { ...BASE.grade, exposure: 1.2 }, shadow: [3600, 0, 7, 1.5], snow: 0.1, snowSpeed: 0.05, snowSize: 0.3 };
 /** The film-wide trim (the tunnel film's, already measured against the references). */
-export const TRIM: Partial<Grade> = { exposure: 0.8, gamma: 2.35, lift: 0.134, contrast: 1.35, sat: 0.8, gain: 0.95 };
+export const TRIM: Partial<Grade> = { exposure: 0.8, gamma: 2.35, lift: 0.108, contrast: 1.35, sat: 0.8, gain: 0.95 };
 
 /** The image-based light, one map per kind (soft fill and gloss). */
 export function skyLight(renderer: THREE.WebGLRenderer): Record<EnvKind, THREE.Texture> {

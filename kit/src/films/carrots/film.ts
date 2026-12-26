@@ -179,7 +179,7 @@ export const W = {
 export const DURATION = W.end;
 const L = 0.08; // a cut lands this long before its word
 const CUTS = {
-  close: W.you0 - 0.1, hall: W.see0 - 0.2, market: W.and0 - L, bath: W.then0 - L, nose: W.then1 - L, rest: W.then2 - L, soil: W.carrots2 - 0.14, body: W.your0 - L,
+  close: W.you0 - 0.13, hall: W.see0 - 0.2, market: W.and0 - L, bath: W.then0 - L, nose: W.then1 - L, rest: W.then2 - L, soil: W.carrots2 - 0.14, body: W.your0 - L,
   lagoon: W.flamingos - L, night: W.but1 - L, nope: W.nope - L, eye: W.your1 - L, sky: W.in0 - L, press: W.the0 - L, radar: W.the1 - L, fix: W.so2 - L, put: W.put - 0.12, fade: W.its - 0.17,
 };
 
@@ -338,7 +338,7 @@ function shots(): Shot[] {
         if (t > W.full + 0.3) f.world.rabbit({ pos: P(EYE, 1.02, 3.52, -0.2), mood: 'chew', size: 0.72, rz: 0.05 * Math.sin(t * 11) });
         f.put('otto', P(EYE, -1.28, 0, 1.0), { face: ask ? 'worried' : 'neutral', arms: ask ? 'shrug' : 'down', look: ask ? 0 : 0.8, turn: ask ? 0 : 0.3, ...orange() });
         f.put('mabel', P(EYE, -0.2, 0, 1.1), { face: ask ? 'worried' : 'neutral', arms: ask ? 'shrug' : 'down', look: ask ? 0 : 0.8 });
-        f.world.label({ text: 'VITAMIN A', pos: P(EYE, 1.0, 1.62, 0.5), k: LBL(t, W.but2 - 0.3) * (1 - remap(t, W.so1 - 0.2, W.so1)), size: 0.2 });
+        f.world.label({ text: 'VITAMIN A', pos: P(EYE, 1.0, 1.62, 0.5), k: LBL(t, W.but2 - 0.3) * (1 - remap(t, W.so1 - 0.36, W.so1 - 0.18)), size: 0.2 });
         f.world.label({ text: 'FULL', pos: P(EYE, 1.0, 2.55, 0.5), k: LBL(t, W.full) * (1 - remap(t, W.so1 - 0.32, W.so1 - 0.14)), size: 0.32 }, 1);
       },
     },
