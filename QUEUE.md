@@ -12,7 +12,7 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 | 2026-12-25 | 14 trex | film-trex | posted 12:31 UTC on the user's word ("오늘 모두 올리고 내일 새로 만들어"): dVrROcuAf4A |
 | 2026-12-25 | 16 gum | film-gum | posted 12:32 UTC, same word: g4J3BT-JiU8 |
 | 2026-12-26 | 18 carrots | film-carrots | posted by the user 05:51 UTC, public: BRLqqEhIn4g |
-| 2026-12-27 | 19 lightning (remake of 07) | film-lightning | private on YouTube, public at 15:00: xjukg8YkPZ4 |
+| 2026-12-27 | 19 lightning (remake of 07) | film-lightning | private on YouTube, public at 15:00: zP2UORDn7Xs (v3; the older private copy xjukg8YkPZ4 stays private, never publish it) |
 
 If a film isn't ready on its day, the next ready one takes its place.
 
