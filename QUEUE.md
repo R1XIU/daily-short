@@ -12,7 +12,7 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 | 2026-12-25 | 14 trex | film-trex | posted 12:31 UTC on the user's word ("오늘 모두 올리고 내일 새로 만들어"): dVrROcuAf4A |
 | 2026-12-25 | 16 gum | film-gum | posted 12:32 UTC, same word: g4J3BT-JiU8 |
 | 2026-12-26 | none | | nothing to post or check: the user had everything posted on 12-25 |
-| 2026-12-27 | 18, new | | to be made on 12-26 from 10:20 KST, with Opus 5.6 at medium effort (the user's choice) |
+| 2026-12-27 | 18 carrots | film-carrots | ready, v3 watched to the end; upload from 17:00 KST on 12-26 |
 
 If a film isn't ready on its day, the next ready one takes its place.
 
