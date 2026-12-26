@@ -58,10 +58,10 @@ export function wallpaper(base: string, ink: string, motif: 'suits' | 'stripes' 
     c.fillStyle = base;
     c.fillRect(0, 0, 512, 512);
     c.fillStyle = c.strokeStyle = ink;
-    if (motif === 'stripes') for (let x = 0; x < 512; x += 128) c.fillRect(x, 0, 64, 512);
+    if (motif === 'stripes') { for (let x = 0; x < 512; x += 128) c.fillRect(x, 0, 64, 512); c.fillStyle = 'rgba(236,240,255,0.8)'; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const x = i * 128 + 96, y = j * 128 + (i % 2 ? 100 : 36); c.beginPath(); c.moveTo(x, y - 20); c.lineTo(x + 12, y); c.lineTo(x, y + 20); c.lineTo(x - 12, y); c.fill(); } }
     else if (motif === 'tiles') {
       c.lineWidth = 7;
-      for (let k = 0; k < 512; k += 128) { c.strokeRect(k, -9, 128, 530); c.strokeRect(-9, k, 530, 128); }
+      for (let k = 0; k < 512; k += 128) { c.strokeRect(k, -9, 128, 530); c.strokeRect(-9, k, 530, 128); } for (const [x, y, k] of [[64, 64, '#ef9a8a'], [320, 192, '#6fa8d8'], [192, 448, '#f0c050'], [448, 320, '#8b78c8']] as [number, number, string][]) { c.fillStyle = k; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(x + 22 * Math.cos(i * 1.257), y + 22 * Math.sin(i * 1.257), 13, 0, 7); c.fill(); } c.fillStyle = '#fff6d8'; c.beginPath(); c.arc(x, y, 11, 0, 7); c.fill(); }
     } else
       for (let j = 0; j < 4; j++)
         for (let i = 0; i < 4; i++) {

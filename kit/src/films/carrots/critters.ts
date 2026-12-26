@@ -66,7 +66,7 @@ export class Rabbit {
   readonly g = new THREE.Group(); private a = new Map<RabMood, THREE.Mesh>(); private b = new Map<RabMood, THREE.Mesh>();
   constructor(parent: P3) {
     parent.add(this.g); for (const k of ['sit', 'want', 'chew', 'shock', 'runA', 'runB', 'hold', 'pilot'] as RabMood[]) { const m = pic(1, 1, 640, rabbit(k, '#f6f0fa'), this.g, 0, 0.485, 0, 0.1); m.castShadow = true; this.a.set(k, m); }
-    for (const k of ['chew', 'shock', 'sit'] as RabMood[]) { const m = pic(1, 1, 640, rabbit(k, '#f59a45'), this.g, 0, 0.485, 0, 0.1); m.castShadow = true; this.b.set(k, m); }
+    for (const k of ['chew', 'shock', 'sit'] as RabMood[]) { const m = pic(1, 1, 640, rabbit(k, '#ffb65c'), this.g, 0, 0.485, 0, 0.1); m.castShadow = true; this.b.set(k, m); }
   }
   hide() { this.g.visible = false; }
   set(o: RabPose, cam: THREE.Vector3) {

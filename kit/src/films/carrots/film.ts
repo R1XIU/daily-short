@@ -191,7 +191,8 @@ const talk = (t: number, on = true) => (on ? [0, 2, 4, 2, 1, 3][Math.floor(t * 9
 const arc = (a: THREE.Vector3, b: THREE.Vector3, u: number, h: number) => a.clone().lerp(b, u).add(V(0, h * 4 * u * (1 - u), 0));
 /** Otto's colour: hands, nose, then the rest, from the chin up (k 0..1) */
 const TAN = '#ffb45c';
-const orange = (k = 1): Partial<Pose> => ({ skin: TAN, skinK: k, hands: TAN, nose: k > 0.6 ? '#ff9438' : TAN });
+const orange = (k = 1, tan = TAN): Partial<Pose> => ({ skin: tan, skinK: k, hands: tan, nose: k > 0.6 ? '#ff9438' : TAN });
+const NIGHT_TAN = '#ff9a3c'; // under the moon's blue the day's orange reads yellow
 const mixL = (A: Look, B: Look, k: number): Look => blendObj(A, { ...B, envKind: A.envKind }, k) as Look;
 /** the days racing past the stall: 0 day, 1 night */
 const dayNight = (t: number) => 0.5 - 0.5 * Math.cos(smoothstep(W.ten - 0.1, W.then0 + 0.1, t) * Math.PI * 6);
@@ -291,7 +292,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.body({ t, skin: remap(t, W.settle - 0.1, N.lagoon + 0.1) });
         f.world.label({ text: 'VITAMIN A', pos: P(BODY, 0.85, 3.35, 0.4), k: LBL(t, W.vitamin0) * (1 - remap(t, W.but0 + 0.3, W.but0 + 0.55)), size: 0.26 });
-        f.world.label({ text: 'BLOOD', pos: P(BODY, VES + 0.05, 3.55, 0.9), k: LBL(t, W.blood) * (1 - remap(t, W.settle + 0.1, W.settle + 0.3)), size: 0.27 }, 1);
+        f.world.label({ text: 'BLOOD', pos: P(BODY, VES + 0.3 + 0.35 * remap(t, W.blood, W.settle), 3.55, 0.9), k: LBL(t, W.blood) * (1 - remap(t, W.settle - 0.12, W.settle + 0.06)), size: 0.27 }, 1);
         if (t > W.skin - 0.2) f.world.label({ text: 'SKIN', pos: P(BODY, VES + 1.45, SKIN_Y + 1.35, 0.6), k: LBL(t, W.skin), size: 0.3 });
       },
     },
@@ -313,7 +314,7 @@ function shots(): Shot[] {
       cam: path(HALLW, [[N.night, [-1.5, 1.7, 4.9], [-1.3, 1.5, 0.2], 48], [N.nope, [0.0, 1.65, 3.9], [0.05, 1.5, 0.2], 48]]),
       act: (t, f) => {
         f.world.hallway({ t });
-        f.put('otto', P(HALLW, lerp(-1.75, 0.3, remap(t, N.night, N.nope)), 0, 0.35), { face: 'smug', arms: t < W.dark1 ? 'hips' : 'point', walk: t * 1.6, look: 0.8, turn: 0.35, lean: 0.03, ...orange() });
+        f.put('otto', P(HALLW, lerp(-1.75, 0.3, remap(t, N.night, N.nope)), 0, 0.35), { face: 'smug', arms: t < W.dark1 ? 'hips' : 'point', walk: t * 1.6, look: 0.8, turn: 0.35, lean: 0.03, ...orange(1, NIGHT_TAN) });
         f.world.rabbit({ pos: P(HALLW, lerp(-2.9, -0.75, remap(t, N.night, N.nope)), 0.05 * Math.abs(Math.sin(t * 9)), 0.75), mood: 'want', size: 0.62 });
       },
     },
@@ -323,8 +324,8 @@ function shots(): Shot[] {
       act: (t, f) => {
         const k = t - N.nope;
         f.world.hallway({ t, hit: k, star: { pos: P(HALLW, 0.42, 1.95, 0.35), k: 0.1 + remap(k, 0, 1.3) } });
-        f.put('otto', P(HALLW, 0.52 - 0.12 * easeOutCubic(remap(k, 0, 0.25)), 0, 0.35), { face: 'shock', arms: 'flail', phase: t * 0.7, turn: 0.35, lean: 0.12 - 0.3 * easeOutCubic(remap(k, 0, 0.3)), squash: k < 0.1 ? 0.84 : 1, ...orange() });
-        f.world.label({ text: 'NOPE', pos: P(HALLW, 0.2, 2.62, 0.7), k: LBL(t, W.nope, 0.06, 0.12), size: 0.3 });
+        f.put('otto', P(HALLW, 0.52 - 0.12 * easeOutCubic(remap(k, 0, 0.25)), 0, 0.35), { face: 'shock', arms: 'flail', phase: t * 0.7, turn: 0.35, lean: 0.12 - 0.3 * easeOutCubic(remap(k, 0, 0.3)), squash: k < 0.1 ? 0.84 : 1, ...orange(1, NIGHT_TAN) });
+        f.world.label({ text: 'NOPE', pos: P(HALLW, 0.46, 2.62, 0.7), k: LBL(t, W.nope, 0.06, 0.12), size: 0.3 });
       },
     },
     // ------------------------------------------------ the eye and its tank, and who believes it
@@ -337,8 +338,8 @@ function shots(): Shot[] {
         if (t > W.full + 0.3) f.world.rabbit({ pos: P(EYE, 1.02, 3.52, -0.2), mood: 'chew', size: 0.72, rz: 0.05 * Math.sin(t * 11) });
         f.put('otto', P(EYE, -1.28, 0, 1.0), { face: ask ? 'worried' : 'neutral', arms: ask ? 'shrug' : 'down', look: ask ? 0 : 0.8, turn: ask ? 0 : 0.3, ...orange() });
         f.put('mabel', P(EYE, -0.2, 0, 1.1), { face: ask ? 'worried' : 'neutral', arms: ask ? 'shrug' : 'down', look: ask ? 0 : 0.8 });
-        f.world.label({ text: 'VITAMIN A', pos: P(EYE, 1.0, 1.62, 0.5), k: LBL(t, W.but2 - 1.05) * (1 - remap(t, W.so1 - 0.2, W.so1)), size: 0.2 });
-        f.world.label({ text: 'FULL', pos: P(EYE, 1.0, 2.55, 0.5), k: LBL(t, W.full) * (1 - remap(t, W.so1 - 0.1, W.so1 + 0.1)), size: 0.32 }, 1);
+        f.world.label({ text: 'VITAMIN A', pos: P(EYE, 1.0, 1.62, 0.5), k: LBL(t, W.but2 - 0.3) * (1 - remap(t, W.so1 - 0.2, W.so1)), size: 0.2 });
+        f.world.label({ text: 'FULL', pos: P(EYE, 1.0, 2.55, 0.5), k: LBL(t, W.full) * (1 - remap(t, W.so1 - 0.32, W.so1 - 0.14)), size: 0.32 }, 1);
       },
     },
     // ------------------------------------------------ 1940: the pilot, and the shapes in the searchlights
@@ -367,7 +368,7 @@ function shots(): Shot[] {
     },
     {
       id: 'plane: the radar', a: N.radar, b: N.fix, look: PLANE_L, hand: 0.9,
-      cam: path(PLANE, [[N.radar, [-1.0, 2.0, 5.0], [-0.1, 1.8, -0.3], 50], [W.radar, [0.05, 2.15, 4.5], [0.18, 2.15, -0.6], 50], [W.hidden, [0.05, 2.15, 4.4], [0.18, 2.15, -0.6], 50], [N.fix, [-0.5, 2.1, 5.2], [0.0, 1.9, -0.4], 50]]),
+      cam: path(PLANE, [[N.radar, [-1.0, 2.0, 5.0], [-0.1, 1.8, -0.3], 50], [W.radar, [0.05, 2.15, 4.5], [0.18, 2.15, -0.6], 50], [W.hidden, [0.05, 2.2, 4.4], [0.18, 2.2, -0.6], 50], [N.fix, [-0.5, 2.1, 5.2], [0.0, 1.9, -0.4], 50]]),
       act: (t, f) => {
         f.world.plane({ t });
         const hush = t > W.hidden - 0.1;
@@ -379,13 +380,13 @@ function shots(): Shot[] {
     // ------------------------------------------------ the fix
     {
       id: 'kitchen: how do you fix him', a: N.fix, b: N.put, look: KITCH_L, hand: 0.9,
-      cam: path(KITCH, [[N.fix, [-0.6, 1.95, 4.9], [-0.05, 1.6, 0.2], 50], [W.easy - 0.15, [0.0, 1.8, 4.3], [0.1, 1.55, 0.2], 50], [W.easy + 0.12, [0.35, 1.6, 3.5], [0.4, 1.45, 0.2], 48], [N.put, [0.36, 1.6, 3.4], [0.4, 1.45, 0.2], 48]]),
+      cam: path(KITCH, [[N.fix, [-0.6, 1.95, 4.9], [-0.05, 1.6, 0.2], 50], [W.easy - 0.15, [0.0, 1.8, 4.3], [0.1, 1.55, 0.2], 50], [W.easy + 0.12, [0.5, 1.6, 3.5], [0.55, 1.42, 0.2], 48], [N.put, [0.52, 1.6, 3.4], [0.56, 1.42, 0.2], 48]]),
       act: (t, f) => {
         f.world.kitchen({ t, end: true });
         const e = t > W.easy - 0.1;
         f.put('otto', P(KITCH, -0.5, 0, 0.1), { face: 'worried', arms: 'shrug', look: 0.5, ...orange() });
-        f.put('mabel', P(KITCH, 0.6, 0, 0.2), { face: e ? 'smug' : 'worried', arms: e ? 'raise' : 'hips', look: e ? 0 : -1, turn: e ? 0 : -0.3, talk: talk(t, !e) });
-        f.world.rabbit({ pos: P(KITCH, 0.1, 1.1, 1.15), mood: 'want', size: 0.42 });
+        f.put('mabel', P(KITCH, 0.74, 0, 0.2), { face: e ? 'smug' : 'worried', arms: e ? 'raise' : 'hips', look: e ? 0 : -1, turn: e ? 0 : -0.3, talk: talk(t, !e) });
+        f.world.rabbit({ pos: P(KITCH, 0.0, 1.1, 1.12), mood: 'want', size: 0.38 });
       },
     },
     {
