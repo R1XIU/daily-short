@@ -202,8 +202,10 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
 - Stop only processes this session started.
 - Keep the user's personal details out of commits, files and requests to outside services.
 
-## 3d. Ask for a like and a subscribe (the user asked on 2026-12-26: "구독과 좋아요를 유도할 수 있는 문구도 추가해줘")
+## 3d. Ask for a like and a subscribe, near the start (the user, 2026-12-26: "구독과 좋아요를 유도할 수 있는 문구도 추가해줘", then "구독 좋아요 유도를 처음부분에 넣어줘")
 
-Every new film ends with one short spoken line that asks for both, tied to that film's own joke (lightning: "So like, subscribe, and hold on
-to your shoes."), after the answer and never before it. It has a picture: a board with LIKE and SUBSCRIBE that somebody in the story
-holds, whole and above the caption. The description in `post.json` ends its text with one line asking for a subscribe. No begging, no promises.
+Every new film asks for both in **its first ten seconds**: one short spoken line (about 2.5 s) right after the hook, never before it, tied to that
+film's own joke (lightning: "Like and subscribe, before the next bolt hits!", and the bolt hits the board). It has its own shot: a board with LIKE
+and SUBSCRIBE that somebody in the story points at, whole and above the caption. The last line may nod to it again when it's part of the joke
+(lightning: "So like, subscribe, and hold on to your shoes."). The description in `post.json` ends its text with one line asking for a subscribe.
+No begging, no promises.

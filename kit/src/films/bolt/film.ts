@@ -161,13 +161,13 @@ const W = {
   hes: at("He's"), sky: at('sky'), black: at('black'), mabel: at('Mabel'), waves: at('waves'), crack: at('Crack'), the0: at('The'), but1: at('But'), races: at('races'), flash: at('flashover'),
   the1: at('The', 1), steam: at('steam'), blast: at('blast'), shoes0: at('shoes'), then: at('Then'), ferns: at('ferns'), licht: at('Lichtenberg'), fade: at('fade'), surely: at('Surely'), not: at('Not'),
   his: at('His'), stops: at('stops'), thats: at("That's"), ten: at('ten'), so1: at('So'), help: at('help'), cpr: at('CPR'), dont: at("Don't"), charge: at('charge'), theyre: at("They're", 1), touch: at('touch'),
-  and2: at('And', 2), again: at('again'), next: at('Next'), the2: at('The', 2), metal: at('metal'), around: at('around'), so2: at('So', 1), you: at('You'), your: at('Your'), so3: at('So', 2), like: at('like'), sub: at('subscribe'), hold: at('hold'),
+  and2: at('And', 2), again: at('again'), next: at('Next'), the2: at('The', 2), metal: at('metal'), around: at('around'), so2: at('So', 1), you: at('You'), your: at('Your'), so3: at('So', 2), like: at('like'), sub: at('subscribe', 1), ask: at('Like'), sub0: at('subscribe'), next0: at('next'), hits: at('hits', 1), hold: at('hold'),
   end: WORDS[WORDS.length - 1].e + 0.55,
 };
 export const DURATION = W.end;
 const L = 0.08; // a cut lands this long before its word
 const N = {
-  sun: W.five + 0.17, live: W.and0 - L, pan: W.see - L, kite: W.and1 - L, road: W.mabel - L, wave: W.waves + 0.02, crack: W.crack - L, hit: W.the0 - L, skin: W.but1 - L, steam: W.the1 - L, boots: W.shoes0 + 0.06,
+  sun: W.five + 0.17, live: W.and0 - L, ask: W.ask - L, pan: W.see - L, kite: W.and1 - L, road: W.mabel - L, wave: W.waves + 0.02, crack: W.crack - L, hit: W.the0 - L, skin: W.but1 - L, steam: W.the1 - L, boots: W.shoes0 + 0.06,
   arm: W.then - L, surely: W.surely - L, not: W.not - L, stop: W.his - L, ten: W.thats - L, cpr: W.so1 - L, safe: W.dont - L, start: W.and2 - L, car: W.next - L, dawn: W.so2 - L, board: W.so3 - L,
 };
 
@@ -214,14 +214,26 @@ function shots(): Shot[] {
     },
     // ------------------------------------------------ and yet: he's fine
     {
-      id: 'hill: most survive', a: N.live, b: N.pan, look: STORM_L, hand: 0.9,
-      cam: path(HILL, [[N.live, [0.5, 1.7, 5.0], [0.1, 1.45, 0], 50], [N.pan, [0.1, 1.65, 4.3], [0.08, 1.5, 0], 50]]),
+      id: 'hill: most survive', a: N.live, b: N.ask, look: STORM_L, hand: 0.9,
+      cam: path(HILL, [[N.live, [0.5, 1.7, 5.0], [0.1, 1.45, 0], 50], [N.ask, [0.1, 1.65, 4.3], [0.08, 1.5, 0], 50]]),
       act: (t, f) => {
         f.world.hill({ t: t + 3, storm: 1, rain: 0.6, smoke: V(-0.2, 1.4, 0) });
         f.world.rain(0.4, t);
         f.put('otto', V(-0.2, 0, 0), { face: t < W.survive - 0.35 ? 'worried' : 'laugh', arms: t < W.survive - 0.35 ? 'down' : 'shrug', boots: RED, ...STRUCK, look: 0.6 });
         f.world.sheep({ pos: G(0.7, 0.55), mood: 'shock', size: 0.8, rz: 0.03 * Math.sin(t * 20) });
         f.world.label({ text: '9 IN 10 LIVE', pos: V(0.1, 2.5, 0.4), k: LBL(t, W.survive - 0.25), size: 0.2 });
+      },
+    },
+    // ------------------------------------------------ the early ask (the user, 2026-12-26: near the start): the board, before the next bolt
+    {
+      id: 'hill: ask, before the next bolt', a: N.ask, b: N.pan, look: STORM_L, lookFn: (t) => mixL(STORM_L, FLASH_L, 0.7 * flashK(t, W.hits, 0.6)), hand: 0.8,
+      cam: (t) => shake(path(HILL, [[N.ask, [0.25, 1.45, 5.5], [0.05, 1.3, 0], 50], [N.pan, [0.05, 1.4, 5.25], [0.0, 1.3, 0], 50]])(t), t, W.hits, 0.06, 5),
+      act: (t, f) => {
+        const up = remap(t, N.ask - 0.12, W.ask + 0.2), press = t > W.sub0 - 0.05 && t < W.next0 - 0.2, scared = t > W.next0;
+        f.world.hill({ t, storm: 1, rain: 0.7, far: 0, hit: t > W.hits ? 1 : 0, smoke: V(-0.74, 1.4, 0), board: { pos: V(0.42, 1.72, 0.32), k: 0.8 * easeOutCubic(up) * (press ? 1 + 0.06 * Math.sin((t - W.sub0) * 14) : 1) } });
+        f.world.rain(0.5, t);
+        f.put('otto', V(-0.74, 0, 0), { face: scared ? 'shock' : 'smirk', arms: 'point', boots: RED, ...STRUCK, look: 1, turn: 0.35, shake: scared ? 3 * Math.sin(t * 55) : 0 });
+        f.world.sheep({ pos: G(0.5, 1.9), mood: scared ? 'shock' : 'calm', size: 0.62, rz: (scared ? 0.05 : 0.02) * Math.sin(t * (scared ? 34 : 5)) });
       },
     },
     // ------------------------------------------------ no time to cook you: the giant pan

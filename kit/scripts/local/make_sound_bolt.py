@@ -733,6 +733,8 @@ events = [
     E('boom', 'Lightning+0.12', -9, 0.5, [0, 2.2]),  # the hook: struck
     E('fireball', 'five+0.35', -18, 0.3),       # the bolt beside the Sun
     E('boing', 'survive+0.0', -16),             # he's fine
+    E('pop', 'Like+0.0', -13),                  # the early ask
+    E('boom', 'hits#1+0.02', -13, 0.5, [0, 1.6]),    # the next bolt hits the board
     E('tick', 'split+0.0', -15),                # the stopwatch
     E('hiss', 'cook+0.0', -19, 0.3),            # the pan
     E('whoosh', 'kite+0.0', -15),               # the kite
@@ -751,7 +753,7 @@ events = [
     E('boom', 'The#2-0.1', -11, 0.5, [0, 2.0]),      # the car is struck
     E('squelch', 'Your+0.4', -16),              # the sheep in the boots
     E('pop', 'like+0.0', -13),                  # like
-    E('bell', 'subscribe+0.05', -19, 0.3),      # subscribe
+    E('bell', 'subscribe#1+0.05', -19, 0.3),    # subscribe
 ]
 sound = {
     '_about': 'The mix for scripts/mix.py (made by scripts/local/make_sound_bolt.py: edit there and re-run). Each event: [file in public/<film>/sfx/, when its peak lands (a word, so a new take moves it), the peak\'s offset in the file, gain dB, trim, fade-out s].',
