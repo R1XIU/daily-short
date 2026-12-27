@@ -242,7 +242,7 @@ function shots(): Shot[] {
     },
     {
       id: 'mouth: the switches', a: N.sw, b: N.msg, look: MOUTH_L, hand: 0.8,
-      cam: path(MOUTH, [[N.sw, [0.9, 1.9, 5.4], [0.0, 1.2, -0.6], 50], [W.switches, [-0.1, 1.85, 5.0], [0.0, 1.2, -0.6], 50], [N.msg, [0.0, 1.9, 4.7], [0.0, 1.22, -0.6], 50]]),
+      cam: path(MOUTH, [[N.sw, [0.9, 1.9, 5.4], [0.0, 1.2, -0.6], 50], [W.switches, [-0.1, 1.85, 5.0], [0.0, 1.2, -0.6], 50], [N.msg, [0.0, 1.9, 4.87], [0.0, 1.22, -0.6], 50]]),
       act: (t, f) => {
         const n = remap(t, W.switches - 0.35, W.heat + 0.1) * 4.6;
         f.world.mouth({ t, on: n });
