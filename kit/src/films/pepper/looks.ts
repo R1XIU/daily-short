@@ -44,9 +44,9 @@ export const BRAIN_J: Look = { ...BRAIN_L, hemiSky: '#fff0c8', hemiGround: '#f0a
 export const VOLC_L: Look = { ...EVE_L, hemiSky: '#ffe8d8', hemiGround: '#d89a80', shadow: [1600, -2, 9, 1], fog: '#f4b8a0', clear: '#f4b8a0', fogDensity: 0.004, sky: { ...SKY, top: '#7a70c8', bottom: '#ffc890' } };
 export const WARD_L: Look = { ...BOARD_L, hemiSky: '#c4d0fc', hemiGround: '#8a80c0', hemi: 1.0, key: 1.0, keyColor: '#d4dcff', keyDir: dir(-0.4, 0.75, 0.8), shadow: [2000, -0.5, 6, 2], grade: { ...BASE.grade, exposure: 0.74 } };
 export const JUNGLE_L: Look = { ...DAY_L, hemiSky: '#e4fce0', hemiGround: '#8ab88c', keyColor: '#fff4c4', shadow: [2400, -1, 8, 1], fog: '#c4ecd0', fogDensity: 0.03, clear: '#c4ecd0', sky: { ...SKY, top: '#8cd4c0', bottom: '#f4fcd4' }, snow: 0.4 };
-export const VALLEY_L: Look = { ...DAY_L, shadow: [2800, 0, 8, 1], sky: { ...SKY, top: '#58a4dc', bottom: '#fbeccc' } };
+export const VALLEY_L: Look = { ...DAY_L, grade: { ...BASE.grade, exposure: 0.5 }, shadow: [2800, 0, 8, 1], sky: { ...SKY, top: '#58a4dc', bottom: '#fbeccc' } };
 /** The film-wide trim (the tunnel film's, already measured against the references). */
-export const TRIM: Partial<Grade> = { exposure: 0.71, gamma: 2.35, lift: 0.108, contrast: 1.35, sat: 0.86, gain: 0.94 };
+export const TRIM: Partial<Grade> = { exposure: 0.70, gamma: 2.35, lift: 0.108, contrast: 1.35, sat: 0.84, gain: 0.98 };
 
 /** The image-based light, one map per kind (soft fill and gloss). */
 export function skyLight(renderer: THREE.WebGLRenderer): Record<EnvKind, THREE.Texture> {

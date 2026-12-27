@@ -330,7 +330,7 @@ function shots(): Shot[] {
         f.put('otto', V(-0.1, 0, 0), { face: 'shock', arms: 'flail', phase: t * 1.4, skin: HOTSKIN, shake: 7 * Math.sin(t * 66), frizz: 1, tilt: -0.1 });
         f.put('mabel', V(0.92, 0, -0.4), { face: 'shock', arms: 'up', look: -1 });
         f.world.bird({ pos: V(-0.95, 0, 0.5), mood: 'calm', size: 0.8 });
-        f.world.label({ text: 'BOOM!', pos: V(0.66, 2.3, 0.7), k: LBL(t, W.boom), size: 0.26 });
+        f.world.label({ text: 'BOOM!', pos: V(0.62, 2.3, 0.7), k: LBL(t, W.boom), size: 0.21 });
       },
     },
     // ------------------------------------------------ the sprinklers
@@ -389,7 +389,7 @@ function shots(): Shot[] {
       cam: path(MOUTH, [[N.spread, [-0.6, 2.3, 4.9], [0.0, 1.2, -0.5], 50], [N.milk, [0.1, 2.3, 4.7], [0.0, 1.2, -0.5], 50]]),
       act: (t, f) => {
         const lv = 0.98 * smoothstep(N.spread - 0.5, W.spreads, t); f.world.mouth({ t, on: 1 + 3.6 * remap(t, W.just, N.milk - 0.1), water: lv, pourW: true });
-        [[-0.2, 0.2], [0.15, 0.5], [0.0, -0.1], [-0.3, 0.7], [0.3, 0.1], [0.05, 0.9]].forEach(([x, z], i) => { const k = easeInOutSine(remap(t, W.cap1 + 0.7, W.spreads + 0.7)), X = lerp(x, [-1.35, 1.3, 0.0, -0.75, 0.72, 0.1][i], k), Z = lerp(z, [0.3, 0.5, -0.1, 1.0, 1.15, 0.8][i], k); f.world.imp(i, { pos: P(MOUTH, X, lv - 0.13 + 0.05 * Math.sin(t * 4 + i * 1.7), Z), mood: 'ring', size: 0.66, rz: 0.1 * Math.sin(t * 3 + i) }); });
+        [[-0.5, -0.1], [0.2, 0.05], [0.0, -0.25], [-0.3, 0.3], [0.5, -0.1], [0.05, 0.35]].forEach(([x, z], i) => { const k = easeInOutSine(remap(t, W.cap1 + 0.7, W.spreads + 0.7)), X = lerp(x, [-1.35, 1.3, 0.0, -0.75, 0.72, 0.1][i], k), Z = lerp(z, [0.3, 0.5, -0.1, 1.0, 1.15, 0.8][i], k); f.world.imp(i, { pos: P(MOUTH, X, Math.max(tongueY(X, Z), lv - 0.13 + 0.05 * Math.sin(t * 4 + i * 1.7)), Z), mood: 'ring', size: 0.66, rz: 0.1 * Math.sin(t * 3 + i) }); });
       },
     },
     {
@@ -410,7 +410,7 @@ function shots(): Shot[] {
         f.put('mabel', V(0.42, 0, 0.35), { face: 'angry', arms: 'cross', talk: talk(t), look: 0 });
         f.put('otto', V(-0.6, 0, -0.2), { face: 'worried', arms: 'down', skin: blush(0.85), look: 0.8 });
         f.world.bird({ pos: V(1.02, 1.03, -0.95), mood: 'calm', size: 0.6, flip: true });
-        f.world.label({ text: "DON'T TRY THIS", pos: V(0.05, 2.35, 0.5), k: LBL(t, W.but + 0.25), size: 0.165 });
+        f.world.label({ text: "DON'T TRY THIS", pos: V(0.05, 2.2, 0.5), k: LBL(t, W.but + 0.25), size: 0.165 });
       },
     },
     {
@@ -429,7 +429,7 @@ function shots(): Shot[] {
         const go = t > W.pain - 0.15; f.world.brain({ t, mode: go ? 'joy' : 'temp', joy: Math.max(0.01, remap(t, W.pain - 0.1, W.endo + 0.6)) });
         f.world.op({ pos: P(BRAIN, -0.62, 0.98 + (go ? 0.08 * Math.abs(Math.sin(t * 8)) : 0), -0.38), mood: go ? 'happy' : 'look', size: 1.4, rz: wag(t, 6, 0.05) });
         f.world.cat({ pos: P(BRAIN, -1.6, 0, 0.35), mood: 'sleep', size: 0.8, sy: 1 + 0.03 * Math.sin(t * 3) });
-        f.world.label({ text: 'ENDORPHINS', pos: P(BRAIN, 0.0, 4.6, 0.0), k: LBL(t, W.endo), size: 0.27 });
+        f.world.label({ text: 'ENDORPHINS', pos: P(BRAIN, 0.0, 4.2, 1.0), k: LBL(t, W.endo), size: 0.2, dim: 0.6 });
       },
     },
     {
@@ -438,7 +438,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.world.stall({ t, empty: 1, dome: 0, plates: 6, hearts: remap(t, N.love, N.love + 0.3) });
         f.put('otto', V(-0.35, 0, 0), { face: 'laugh', arms: 'up', skin: blush(0.5), tilt: 0.12 * Math.sin(t * 5), lean: 0.05 * Math.sin(t * 5), look: 0 });
-        f.put('mabel', V(0.68, 0, -0.1), { face: 'shock', arms: 'shrug', look: -1 });
+        f.world.bird({ pos: V(0.32, 1.03, -0.85), mood: Math.floor(t * 4) % 2 ? 'eat' : 'calm', size: 0.95 });
       },
     },
     // ------------------------------------------------ the parrot
@@ -447,8 +447,9 @@ function shots(): Shot[] {
       cam: path(STALL, [[N.parrot, [0.65, 1.7, 2.2], [0.5, 1.42, -0.95], 50], [N.jungle, [0.6, 1.65, 1.6], [0.5, 1.4, -0.95], 50]]),
       act: (t, f) => {
         f.world.stall({ t, empty: 1, dome: 0, plates: 7, jug: false });
+        f.put('otto', V(-0.35, 0, 0), { face: 'laugh', arms: 'up', skin: blush(0.5), tilt: 0.12 * Math.sin(t * 5), lean: 0.05 * Math.sin(t * 5) });
         f.world.bird({ pos: V(0.32, 1.03, -0.85), mood: t < W.feels ? (Math.floor(t * 4) % 2 ? 'eat' : 'calm') : (t * 0.9) % 1 < 0.15 ? 'blink' : 'calm', size: 0.95 });
-        f.world.label({ text: 'FEELS NOTHING', pos: V(0.5, 2.15, -0.6), k: LBL(t, W.nothing1), size: 0.13 });
+        f.world.label({ text: 'FEELS NOTHING', pos: V(0.5, 2.15, -0.6), k: LBL(t, W.nothing1), size: 0.108 });
       },
     },
     {
@@ -466,7 +467,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         const x = -1.9 + (3.8 * (t - N.valley + 0.2)) / 2.1, hit = (X: number) => N.valley - 0.2 + (2.1 * (X + 1.9)) / 3.8;
         f.world.valley({ t, drop: [-1.05, -0.35, 0.42, 1.1].map((X) => Math.max(0, (t - hit(X)) / 0.6)) });
-        f.world.bird({ pos: P(VALLEY, x, 2.75 + 0.1 * Math.sin(t * 9), 0.3), mood: Math.floor(t * 7) % 2 ? 'flyA' : 'flyB', size: 1.35 });
+        f.world.bird({ pos: P(VALLEY, x < 0.35 ? x : 0.35 + 0.4 * (1 - Math.exp(-(x - 0.35) * 2.5)), 2.75 + 0.1 * Math.sin(t * 9), 0.3), mood: Math.floor(t * 7) % 2 ? 'flyA' : 'flyB', size: 1.35 });
         f.world.label({ text: 'SEEDS', pos: P(VALLEY, -0.45, 1.65, 1.2), k: LBL(t, W.seeds) * (1 - remap(t, W.far, W.far + 0.2)), size: 0.2 });
       },
     },
@@ -486,10 +487,11 @@ function shots(): Shot[] {
       cam: path(STALL, [[N.truck, [0.0, 1.65, 5.6], [0.1, 1.55, 0], 50], [W.dept, [0.35, 1.7, 6.1], [0.12, 1.6, 0], 50], [N.more, [0.1, 1.65, 5.7], [0.1, 1.5, 0], 50]]),
       act: (t, f) => {
         const wet = remap(t, W.dept - 0.2, W.dept + 0.15), out = t > W.dept + 0.3, calm = t > W.nothing2 - 0.15;
-        f.world.stall({ t, empty: 1, dome: 0, plates: 7, truck: easeOutCubic(remap(t, N.truck, W.dept - 0.1)), glow: out ? 0 : 1 });
+        f.world.stall({ t, empty: 1, dome: 0, plates: 7, truck: easeOutCubic(remap(t, N.truck, W.dept - 0.1)), glow: out ? 0 : 0.35 });
+        if (t < N.truck + 0.5) f.put('mabel', V(lerp(0.9, 2.3, easeInOutSine(remap(t, N.truck - 0.25, N.truck + 0.4))), 0, 0.35), { face: 'shock', arms: 'flail', phase: t, look: 1, turn: 0.4 });
         if (!out) f.world.fire(V(-0.42, 1.4, 0.25), V(0.97, 0.24, 0).normalize(), 1.5, 0.9 * (1 - wet), t);
         f.put('otto', V(-0.72, 0, 0.05), { face: calm ? 'neutral' : 'shock', arms: calm ? 'down' : 'flail', phase: t * 1.2, skin: blush(out ? 1 - 0.75 * remap(t, W.dept + 0.3, W.nothing2) : 1), look: 0.8, turn: 0.4, shake: calm ? 0 : 4 * Math.sin(t * 55) });
-        f.world.op({ pos: V(0.86, 0, 0.1), mood: 'hose', size: 1.6, flip: true, rz: calm ? 0 : wag(t, 20, 0.025) });
+        f.world.op({ pos: V(lerp(2.6, 0.86, easeOutCubic(remap(t, N.truck + 0.35, W.calls + 0.35))), 0, 0.1), mood: 'hose', size: 1.6, flip: true, rz: calm ? 0 : wag(t, 20, 0.025) });
         if (wet > 0) f.world.drops(0, 70, t, 2.0, (u, i) => { const a = (i * 0.7549) % 1 - 0.5; return [V(0.42 - 1.05 * u, 0.62 + 1.75 * u - 0.75 * u * u + 0.6 * a * u, 0.25 + 0.2 * Math.sin(i)), (calm && u < remap(t, W.nothing2 - 0.15, W.nothing2 + 0.3) ? 0 : 1.15) * wet, 0.9 + 0.9 * u]; });
         f.world.bird({ pos: V(0.15, 0, 0.95), mood: 'calm', size: 0.62 });
       },
