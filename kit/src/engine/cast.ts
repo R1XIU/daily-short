@@ -88,7 +88,7 @@ export interface Pose {
   skinK?: number;
   nose?: string;
   hands?: string;
-  grip?: 'carrot' | 'carrots' | 'flash' | 'phone' | 'spool' | 'spatula';
+  grip?: 'carrot' | 'carrots' | 'flash' | 'phone' | 'spool' | 'spatula' | 'chili' | 'marsh';
   /** the lightning remake: coloured boots, or 'none' for bare feet; hair standing on end (0..1) */
   boots?: string;
   frizz?: number;
@@ -1291,6 +1291,20 @@ export class Actor {
     c.strokeStyle = INK;
     c.lineJoin = c.lineCap = 'round';
     c.lineWidth = 8;
+    if (kind === 'chili' || kind === 'marsh') {
+      // the pepper film: Pepper X, squat and lumpy, at the mouth or held up; a marshmallow on a stick
+      if (kind === 'marsh') {
+        c.rotate(-0.06); c.lineWidth = 16; c.beginPath(); c.moveTo(0, 24); c.lineTo(0, -150); c.stroke(); c.lineWidth = 7; c.strokeStyle = '#c98f5c'; c.stroke();
+        c.strokeStyle = INK; c.lineWidth = 8; c.fillStyle = '#fff6ec'; c.beginPath(); c.roundRect(-30, -196, 60, 62, 16); c.fill(); c.stroke(); c.fillStyle = '#e0a060'; c.beginPath(); c.roundRect(-24, -190, 48, 18, 9); c.fill();
+      } else {
+        c.rotate(eat ? -2.0 : side * 0.3); if (eat) c.translate(0, -34);
+        c.fillStyle = '#dcc63c'; c.beginPath(); c.moveTo(-34, -40); c.bezierCurveTo(-52, -6, -30, 10, -40, 34); c.bezierCurveTo(-34, 74, -8, 80, 8, 108); c.bezierCurveTo(16, 84, 40, 70, 38, 34); c.bezierCurveTo(30, 8, 52, -8, 34, -40); c.closePath(); c.fill(); c.stroke();
+        c.lineWidth = 5; c.strokeStyle = 'rgba(110,84,20,0.6)'; for (const [x, y] of [[-14, -8], [14, 14], [-12, 38], [14, 56]]) { c.beginPath(); c.arc(x, y, 9, 0.3, 2.8); c.stroke(); }
+        c.strokeStyle = INK; c.lineWidth = 20; c.beginPath(); c.moveTo(0, -44); c.lineTo(10, -78); c.stroke(); c.strokeStyle = '#6fae58'; c.lineWidth = 9; c.stroke(); c.strokeStyle = INK; c.lineWidth = 7; c.fillStyle = '#6fae58'; c.beginPath(); c.moveTo(-38, -36); c.quadraticCurveTo(0, -66, 38, -36); c.lineTo(16, -26); c.lineTo(0, -36); c.lineTo(-16, -26); c.closePath(); c.fill(); c.stroke();
+      }
+      c.restore();
+      return;
+    }
     if (kind === 'phone' || kind === 'spool' || kind === 'spatula') {
       if (kind === 'phone') { c.rotate(0.25); c.fillStyle = '#5a6ab0'; c.beginPath(); c.roundRect(-20, -52, 40, 84, 10); c.fill(); c.stroke(); c.fillStyle = '#d8f0ff'; c.fillRect(-12, -42, 24, 54); }
       else if (kind === 'spool') { c.fillStyle = '#f5dc8a'; c.beginPath(); c.roundRect(-16, -44, 32, 88, 8); c.fill(); c.stroke(); c.fillStyle = '#ef7a6a'; for (const y of [-48, 48]) { c.beginPath(); c.roundRect(-30, y - 9, 60, 18, 8); c.fill(); c.stroke(); } }
