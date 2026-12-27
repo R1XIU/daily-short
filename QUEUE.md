@@ -13,7 +13,7 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 | 2026-12-25 | 16 gum | film-gum | posted 12:32 UTC, same word: g4J3BT-JiU8 |
 | 2026-12-26 | 18 carrots | film-carrots | posted by the user 05:51 UTC, public: BRLqqEhIn4g |
 | 2026-12-27 | 19 lightning (remake of 07) | film-lightning | posted 06:00 UTC, went public by itself on schedule: zP2UORDn7Xs (v3; the older private copy xjukg8YkPZ4 stays private, never publish it) |
-| 2026-12-28 | 20 pepper | film-pepper | ready (v3) |
+| 2026-12-28 | 20 pepper | film-pepper | private on YouTube, public at 15:00: JfcUlq4WD-Y (v3) |
 
 If a film isn't ready on its day, the next ready one takes its place.
 
