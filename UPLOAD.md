@@ -56,3 +56,5 @@ days, branches and YouTube ids are in `QUEUE.md`, the only place that says what 
 
 Upload it once from its film branch as `public` straight away (steps 4a to 4c), and record it in `QUEUE.md`. Before 17:00
 KST it may be refused: then send them the file with the title and description, and try again at 17:04.
+
+Checked 2026-12-27: a private upload with publishAt went public by itself 28 seconds after 15:00 KST, so no 15:00 wake-up is needed.
