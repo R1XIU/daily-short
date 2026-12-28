@@ -157,7 +157,7 @@ const WORDS = words as Word[];
 const at = (s: string, n = 0) => { const k = WORDS.filter((x) => x.w.replace(/[^\w'-]/g, '') === s)[n]; if (!k) throw new Error(`lift: no word "${s}" ${n}`); return k.s; };
 const W = {
   snaps: at('snaps'), nowhere: at('nowhere'), so0: at('So'), long: at('long'), drop: at('drop'), like: at('Like'), sub: at('subscribe'), before: at('before'), close: at('close'), see: at('See'), one0: at('one'), hangs: at('hangs'), several: at('several'), each: at('each'), hold: at('hold'), so1: at('So', 1), snip1: at('snips'), noth: at('Nothing'), he0: at('He'), snip2: at('snips', 1), still: at('Still'), mabel: at('Mabel'), stairs: at('stairs'), then: at('Then'), cuts: at('cuts'), all: at('all', 1),
-  now: at('Now'), falls: at('falls'), for0: at('For'), because: at('Because'), wheel: at('wheel'), watching: at('watching'), too: at('Too'), yanks: at('yanks'), steel: at('steel'), bite: at('bite'), in0: at('In'), stood: at('stood'), had: at('had'), cut0: at('cut'), he1: at('He', 1), inches: at('inches'), but: at('But'), fail: at('fail'), surely: at('Surely'), jump: at('jump'), nope: at('Nope'), floor: at('floor'),
+  now: at('Now'), falls: at('falls'), for0: at('For'), because: at('Because'), wheel: at('wheel'), watching: at('watching'), too: at('Too'), yanks: at('yanks'), steel: at('steel'), bite: at('bite'), in0: at('In'), stood: at('stood'), had: at('had'), cut0: at('cut'), cut1: at('cut', 1), he1: at('He', 1), inches: at('inches'), but: at('But'), fail: at('fail'), surely: at('Surely'), jump: at('jump'), nope: at('Nope'), floor: at('floor'),
   in1: at('In', 1), york: at('York'), it1: at('It', 1), fell: at('fell'), floors: at('floors'), the: at('The'), lived: at('lived'), the1: at('The', 1), piled: at('piled'), spring: at('spring'), and: at('And'), strange: at('strange'), an: at('An'), weighs: at('weighs'), counter: at('counterweight'), so2: at('So', 2), brakes: at('brakes'), up: at('up', 1), so3: at('So', 3), snaps2: at('snaps', 1), other: at('The', 2), hold2: at('hold', 1), jaws: at('jaws', 2), catch: at('catch'), and2: at('and', 5), lunch: at('lunch'),
   end: WORDS[WORDS.length - 1].e + 0.55,
 };
@@ -198,14 +198,14 @@ function shots(): Shot[] {
     },
     {
       id: 'shaft: one snaps, nothing moves', a: N.snap, b: N.movie, look: SHAFT_L, hand: 0.8,
-      cam: (t) => shake(path(O, [[N.snap, [0.45, 3.6, 4.5], [0.0, 2.75, -0.1], 52], [W.snaps + 0.45, [0.3, 3.0, 4.8], [0.0, 2.2, -0.1], 52], [W.nowhere, [0.05, 1.75, 5.4], [-0.1, 1.5, 0], 52], [N.movie, [0.0, 1.65, 4.9], [-0.1, 1.45, 0], 52]])(t), t, W.snaps, 0.12, 4),
+      cam: (t) => shake(path(O, [[N.snap, [0.45, 2.9, 5.5], [-0.05, 2.15, -0.1], 52], [W.snaps + 0.45, [0.3, 2.6, 5.4], [-0.05, 2.0, -0.1], 52], [W.nowhere, [0.05, 1.75, 5.4], [-0.1, 1.5, 0], 52], [N.movie, [0.0, 1.65, 4.9], [-0.1, 1.45, 0], 52]])(t), t, W.snaps, 0.12, 4),
       act: (t, f) => {
         const sn = t > W.snaps - 0.02;
         f.world.shaft({ t, scroll: 6, cables: sn ? 4 : 5, snapT: W.snaps - 0.02, y: sn ? -0.05 * Math.exp(-(t - W.snaps) * 5) * Math.cos((t - W.snaps) * 26) : 0 });
         f.put('otto', V(-0.08, 0.02, 0.1), { face: t < W.nowhere - 0.2 ? 'shock' : t < W.nowhere + 0.5 ? 'worried' : 'neutral', arms: t < W.nowhere - 0.2 ? 'up' : 'down', armsFrom: 'up', armsK: remap(t, W.nowhere - 0.2, W.nowhere + 0.1), look: t < W.nowhere ? 0 : Math.sin(t * 4) });
         climb(f, 0.6 + 0.25 * (t - N.snap), t);
         if (sn) grit(f, W.snaps + (t - W.snaps) * 0.35, V(-0.36, 3.2, 0), clamp01(1.2 - (t - W.snaps) * 2), 1);
-        f.world.label({ text: 'SNAP!', pos: V(0.45, 3.5, 0.3), k: LBL(t, W.snaps, 0.05, 0.15) * (1 - remap(t, W.nowhere - 0.25, W.nowhere)), size: 0.2 });
+        f.world.label({ text: 'SNAP!', pos: V(0.55, 3.75, 0.3), k: LBL(t, W.snaps, 0.05, 0.15) * (1 - remap(t, W.nowhere - 0.25, W.nowhere)), size: 0.2 });
       },
     },
     // ------------------------------------------------ as films show it
@@ -330,7 +330,7 @@ function shots(): Shot[] {
     },
     {
       id: 'expo: the rope is cut', a: N.axe, b: N.gums, look: EXPO_L, hand: 0.9,
-      cam: (t) => shake(path(EXPO, [[N.axe, [0.3, 4.9, 4.9], [-0.25, 4.85, -0.7], 52], [W.cut0, [0.15, 4.8, 4.6], [-0.2, 4.75, -0.7], 52], [W.he1 + 0.1, [0.3, 3.7, 4.6], [0.0, 3.2, -0.7], 52], [N.gums, [0.1, 3.6, 4.5], [0.0, 3.2, -0.7], 52]])(t), t, W.cut0 + 0.34, 0.12, 5),
+      cam: (t) => shake(path(EXPO, [[N.axe, [0.3, 4.6, 5.1], [-0.15, 4.4, -0.7], 52], [W.cut0, [0.15, 4.3, 5.0], [-0.12, 4.05, -0.7], 52], [W.he1 + 0.1, [0.3, 3.7, 4.6], [0.0, 3.2, -0.7], 52], [N.gums, [0.1, 3.6, 4.5], [0.0, 3.2, -0.7], 52]])(t), t, W.cut0 + 0.34, 0.12, 5),
       act: (t, f) => {
         const c = t > W.cut0 + 0.05, u = Math.max(0, t - W.cut0 - 0.05), y = EXY - 0.26 * Math.min(1, (u / 0.26) ** 2) - (u > 0.26 ? 0.03 * Math.exp(-(u - 0.26) * 8) * Math.cos((u - 0.26) * 34) : 0); f.world.expo({ t, y, cut: c });
         f.world.gent(0, { pos: P(EXPO, 0.05, y + (u > 0 && u < 0.3 ? 0.08 : 0), -0.5), mood: c && t < W.inches - 0.25 ? 'wobble' : 'wave', size: 1.75, rz: c ? 0.06 * Math.sin(u * 14) * Math.exp(-u * 2) : 0 }); f.world.gent(1, { pos: P(EXPO, -0.86, 4.52, -0.35), mood: t > W.cut0 - 0.08 ? 'chop' : 'axe', size: 1.45, rz: t < W.cut0 - 0.08 ? 0.12 * remap(t, N.axe, W.cut0 - 0.1) : 0 });
@@ -363,12 +363,12 @@ function shots(): Shot[] {
     {
       id: 'city: 1945', a: N.city, b: N.tower, look: CITY_L, hand: 0.8,
       cam: path(CITY, [[N.city, [-3.4, 2.2, 11.5], [-0.4, 4.6, -1], 54], [W.york, [-1.4, 6.5, 10.0], [0.0, 8.4, -1], 54], [N.tower, [-0.3, 9.6, 7.0], [0.0, 9.9, -1], 54]]),
-      act: (t, f) => { f.world.city({ t, y: 9.7 }); f.world.label({ text: '1945', pos: P(CITY, 0.1, 11.45, 1.2), k: LBL(t, W.york - 0.5) * (1 - remap(t, N.tower - 0.35, N.tower - 0.15)), size: 0.34 }); },
+      act: (t, f) => { { const u = t - W.cut1; f.world.city({ t, y: 9.7 - (u > 0 ? 0.14 * (1 - Math.exp(-u * 6) * Math.cos(u * 22)) : 0) }); if (u > 0) grit(f, W.cut1 + u * 0.5, P(CITY, 0, 10.7, -0.3), clamp01(1.3 - u * 2.2) * 0.9, 1); } f.world.label({ text: '1945', pos: P(CITY, 0.1, 11.45, 1.2), k: LBL(t, W.york - 0.5) * (1 - remap(t, N.tower - 0.35, N.tower - 0.15)), size: 0.34 }); },
     },
     {
       id: 'city: it fell', a: N.tower, b: N.pit, look: CITY_L, hand: 0.9,
       cam: path(CITY, [[N.tower, [-0.3, 9.6, 7.0], [0.0, 9.9, -1], 54], [W.fell + 0.35, [-0.2, 8.4, 6.6], [0.0, 7.6, -1], 54], [W.floors, [0.3, 3.6, 7.2], [0.0, 3.0, -1], 54], [N.pit, [0.4, 3.0, 7.4], [0.0, 2.6, -1], 54]]),
-      act: (t, f) => { const u = remap(t, W.fell - 0.05, W.floors + 0.1); f.world.city({ t, y: lerp(9.7, 1.3, u * u * 0.45 + u * 0.55), drop: u > 0 }); f.world.label({ text: '75 FLOORS', pos: P(CITY, 0.0, 5.35, 1.0), k: LBL(t, W.floors - 0.1), size: 0.27 }); },
+      act: (t, f) => { const u = remap(t, W.fell - 0.05, W.floors + 0.1); f.world.city({ t, y: lerp(9.56, 1.3, u * u * 0.45 + u * 0.55), drop: u > 0 }); f.world.label({ text: '75 FLOORS', pos: P(CITY, 0.0, 5.35, 1.0), k: LBL(t, W.floors - 0.1), size: 0.27 }); },
     },
     {
       id: 'pit: she lived', a: N.pit, b: N.coil, look: PIT_L, hand: 0.7,
@@ -379,7 +379,8 @@ function shots(): Shot[] {
       id: 'pit: the giant spring', a: N.coil, b: N.wink, look: PIT_L, hand: 0.7,
       cam: path(PIT, [[N.coil, [0.1, 1.9, 5.1], [0.2, 1.45, 0], 50], [W.piled, [0.4, 2.2, 5.0], [0.0, 1.55, -0.6], 50], [N.wink, [-0.2, 2.0, 5.3], [0.0, 1.55, -0.6], 50]]),
       act: (t, f) => {
-        const u = Math.max(0, t - W.spring + 0.25); f.world.pit({ t, squash: u > 0 ? 0.38 * Math.abs(Math.sin(u * 7)) * Math.exp(-u * 1.6) : 0 }); const o = easeInOutSine(remap(t, N.coil - 0.1, W.piled - 0.1)); if (o < 0.98) { f.world.two(0, P(PIT, 0.75 + 2.6 * o, 0.85, 1.05), 1); f.world.two(1, P(PIT, -0.68 + 2.9 * o, 0.79, 0.95), 1); }
+        const u = Math.max(0, t - W.spring + 0.25); f.world.pit({ t, squash: u > 0 ? 0.38 * Math.abs(Math.sin(u * 7)) * Math.exp(-u * 1.6) : 0 }); const o = easeInOutSine(remap(t, N.coil - 0.1, W.piled - 0.1)); if (o < 0.98) { f.world.two(0, P(PIT, 0.75 + 2.6 * o, 0.85, 1.05), 1); f.world.two(1, P(PIT, -0.52 + 2.9 * o, 0.79, 0.95), 1); }
+        f.world.snail({ pos: P(PIT, lerp(-1.7, 0.1, remap(t, W.the1, N.wink + 0.3)), 0.3 * Math.abs(Math.sin(u * 7)) * Math.exp(-u * 1.6), 1.15), mood: u > 0 ? 'wide' : 'crawl', size: 0.72, sy: 1 + 0.06 * Math.sin(t * 8) });
       },
     },
     // ------------------------------------------------ the strange part
@@ -418,7 +419,7 @@ function shots(): Shot[] {
     },
     {
       id: 'shaft: the others hold', a: N.hold, b: N.catch, look: SHAFT_L, hand: 0.8,
-      cam: path(O, [[N.hold, [0.0, 2.4, 6.4], [0.1, 2.1, 0], 54], [N.catch, [0.1, 2.9, 4.4], [0.0, 2.45, 0], 54]]),
+      cam: path(O, [[N.hold, [0.0, 2.4, 6.4], [0.1, 2.1, 0], 54], [N.catch, [0.1, 2.5, 4.6], [0.0, 2.0, 0], 54]]),
       act: (t, f) => { f.world.shaft({ t, scroll: 9 - 2.2 * (W.snaps2 - N.recap), cables: 4, snapT: W.snaps2, cw: 5.5 }); f.world.cw({ pos: V(1.72, 3.5, -0.7), mood: 'wink', size: 0.95 }); f.put('otto', V(-0.1, 0.02, 0.1), { face: 'laugh', arms: 'up', armsFrom: 'up', look: 0 }); },
     },
     {
@@ -438,6 +439,8 @@ function shots(): Shot[] {
       },
     },
   ];
+  joinAt(S, 'roof: one', N.snip2, 0.3);
+  joinAt(S, 'expo: above', N.axe, 0.4);
   joinAt(S, 'machine room: the little', N.fast, 0.24);
   joinAt(S, 'city: 1945', N.tower, 0.3);
   joinAt(S, 'pit: she', N.coil, 0.3);
