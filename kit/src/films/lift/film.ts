@@ -330,7 +330,7 @@ function shots(): Shot[] {
     },
     {
       id: 'expo: the rope is cut', a: N.axe, b: N.gums, look: EXPO_L, hand: 0.9,
-      cam: (t) => shake(path(EXPO, [[N.axe, [0.3, 4.6, 5.1], [-0.15, 4.4, -0.7], 52], [W.cut0, [0.15, 4.3, 5.0], [-0.12, 4.05, -0.7], 52], [W.he1 + 0.1, [0.3, 3.7, 4.6], [0.0, 3.2, -0.7], 52], [N.gums, [0.1, 3.6, 4.5], [0.0, 3.2, -0.7], 52]])(t), t, W.cut0 + 0.34, 0.12, 5),
+      cam: (t) => shake(path(EXPO, [[N.axe, [0.3, 4.2, 5.2], [-0.15, 3.92, -0.7], 52], [W.cut0, [0.15, 4.1, 5.0], [-0.12, 3.8, -0.7], 52], [W.he1 + 0.1, [0.3, 3.7, 4.6], [0.0, 3.2, -0.7], 52], [N.gums, [0.1, 3.6, 4.5], [0.0, 3.2, -0.7], 52]])(t), t, W.cut0 + 0.34, 0.12, 5),
       act: (t, f) => {
         const c = t > W.cut0 + 0.05, u = Math.max(0, t - W.cut0 - 0.05), y = EXY - 0.26 * Math.min(1, (u / 0.26) ** 2) - (u > 0.26 ? 0.03 * Math.exp(-(u - 0.26) * 8) * Math.cos((u - 0.26) * 34) : 0); f.world.expo({ t, y, cut: c });
         f.world.gent(0, { pos: P(EXPO, 0.05, y + (u > 0 && u < 0.3 ? 0.08 : 0), -0.5), mood: c && t < W.inches - 0.25 ? 'wobble' : 'wave', size: 1.75, rz: c ? 0.06 * Math.sin(u * 14) * Math.exp(-u * 2) : 0 }); f.world.gent(1, { pos: P(EXPO, -0.86, 4.52, -0.35), mood: t > W.cut0 - 0.08 ? 'chop' : 'axe', size: 1.45, rz: t < W.cut0 - 0.08 ? 0.12 * remap(t, N.axe, W.cut0 - 0.1) : 0 });
@@ -410,7 +410,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ so
     {
       id: 'shaft: so it snaps', a: N.recap, b: N.hold, look: SHAFT_L, hand: 0.9,
-      cam: (t) => shake(path(O, [[N.recap, [-0.7, 2.6, 7.4], [0.2, 2.1, 0], 54], [N.hold, [0.0, 2.4, 6.4], [0.1, 2.1, 0], 54]])(t), t, W.snaps2, 0.1, 4),
+      cam: (t) => shake(path(O, [[N.recap, [0.1, 2.6, 6.9], [0.3, 2.1, 0], 54], [N.hold, [0.0, 2.4, 6.4], [0.1, 2.1, 0], 54]])(t), t, W.snaps2, 0.1, 4),
       act: (t, f) => {
         const sn = t > W.snaps2; f.world.shaft({ t, scroll: 9 - 2.2 * Math.min(t - N.recap, W.snaps2 - N.recap), cables: sn ? 4 : 5, snapT: W.snaps2, cw: 5.5 }); f.world.cw({ pos: V(1.72, 3.5, -0.7), mood: 'calm', size: 0.95 });
         f.put('otto', V(-0.1, 0.02, 0.1), { face: sn ? 'shock' : 'smug', arms: sn ? 'up' : 'hips', look: 0.3 });
