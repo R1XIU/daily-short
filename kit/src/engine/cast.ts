@@ -88,7 +88,7 @@ export interface Pose {
   skinK?: number;
   nose?: string;
   hands?: string;
-  grip?: 'carrot' | 'carrots' | 'flash' | 'phone' | 'spool' | 'spatula' | 'chili' | 'marsh';
+  grip?: 'carrot' | 'carrots' | 'flash' | 'phone' | 'spool' | 'spatula' | 'chili' | 'marsh' | 'cutter';
   /** the lightning remake: coloured boots, or 'none' for bare feet; hair standing on end (0..1) */
   boots?: string;
   frizz?: number;
@@ -1302,6 +1302,14 @@ export class Actor {
         c.lineWidth = 5; c.strokeStyle = 'rgba(110,84,20,0.6)'; for (const [x, y] of [[-14, -8], [14, 14], [-12, 38], [14, 56]]) { c.beginPath(); c.arc(x, y, 9, 0.3, 2.8); c.stroke(); }
         c.strokeStyle = INK; c.lineWidth = 20; c.beginPath(); c.moveTo(0, -44); c.lineTo(10, -78); c.stroke(); c.strokeStyle = '#6fae58'; c.lineWidth = 9; c.stroke(); c.strokeStyle = INK; c.lineWidth = 7; c.fillStyle = '#6fae58'; c.beginPath(); c.moveTo(-38, -36); c.quadraticCurveTo(0, -66, 38, -36); c.lineTo(16, -26); c.lineTo(0, -36); c.lineTo(-16, -26); c.closePath(); c.fill(); c.stroke();
       }
+      c.restore();
+      return;
+    }
+    if (kind === 'cutter') {
+      // the lift film: big red bolt cutters, their steel beak up; eat = the beak closed
+      c.rotate(side * 0.95); c.scale(1.45, 1.45);
+      for (const d of [-1, 1]) { const w = eat ? 8 : 26; c.strokeStyle = INK; c.lineWidth = 26; c.beginPath(); c.moveTo(d * w * 0.9, 44); c.lineTo(0, -70); c.stroke(); c.strokeStyle = '#e8503f'; c.lineWidth = 12; c.stroke(); c.strokeStyle = INK; c.lineWidth = 7; c.fillStyle = '#d4d8e8'; c.beginPath(); c.moveTo(0, -62); c.lineTo(d * 34, -84); c.quadraticCurveTo(d * (eat ? 34 : 50), -122, d * (eat ? 3 : 22), -148); c.quadraticCurveTo(d * 12, -110, 0, -92); c.closePath(); c.fill(); c.stroke(); }
+      c.fillStyle = '#f5dc8a'; c.beginPath(); c.arc(0, -72, 11, 0, 7); c.fill(); c.stroke();
       c.restore();
       return;
     }
