@@ -24,7 +24,7 @@ export class Sprite<K extends string> {
 
 
 // ---------------------------------------------------------------- the goat (faces +x): it is after the marshmallows
-export type Goat = 'stand' | 'blink' | 'wide' | 'chew' | 'bag' | 'press';
+export type Goat = 'stand' | 'blink' | 'wide' | 'chew' | 'bag' | 'munch' | 'press';
 const goat = (k: Goat): Draw => (c, W) => {
   base(c, W); const F = '#ece2d2', D = '#c9b498';
   for (const [x, y] of [[120, 0], [176, 4], [262, 4], [316, 0]]) { c.strokeStyle = INK; line(c, 36, x, 360, x + (k === 'press' && x > 300 ? 60 : 0), 470 + y); c.strokeStyle = D; line(c, 16, x, 360, x + (k === 'press' && x > 300 ? 60 : 0), 462 + y); c.strokeStyle = INK; }
@@ -35,11 +35,11 @@ const goat = (k: Goat): Draw => (c, W) => {
   c.beginPath(); c.moveTo(300, 120); c.quadraticCurveTo(240, 110, 214, 156); c.quadraticCurveTo(262, 182, 306, 162); c.closePath(); fs(c, '#e8b0a8');
   c.beginPath(); c.moveTo(384, 276); c.quadraticCurveTo(388, 340, 360, 366); c.quadraticCurveTo(424, 350, 430, 270); c.closePath(); fs(c, D);
   c.beginPath(); c.moveTo(292, 128); c.bezierCurveTo(320, 78, 400, 84, 424, 142); c.bezierCurveTo(480, 170, 494, 200, 484, 244); c.bezierCurveTo(470, 292, 400, 294, 366, 262); c.bezierCurveTo(312, 240, 284, 190, 292, 128); c.closePath(); fs(c, F);
-  for (const [x, r] of [[352, 28], [408, 26]]) { const R = k === 'wide' ? r + 8 : r; el(c, x, 156, R, R * 1.1); c.lineWidth = 10; fs(c, '#f4f0e8'); if (k === 'blink' || k === 'chew') line(c, 10, x - 20, 158, x + 20, 158); else { c.fillStyle = INK; c.beginPath(); c.roundRect(x - 8, 150, 26, 13, 6); c.fill(); } }
+  for (const [x, r] of [[352, 28], [408, 26]]) { const R = k === 'wide' ? r + 8 : r; el(c, x, 156, R, R * 1.1); c.lineWidth = 10; fs(c, '#f4f0e8'); if (k === 'blink' || k === 'chew' || k === 'munch') line(c, 10, x - 20, 158, x + 20, 158); else { c.fillStyle = INK; c.beginPath(); c.roundRect(x - 8, 150, 26, 13, 6); c.fill(); } }
   c.fillStyle = INK; el(c, 462, 206, 9, 7); c.fill(); c.lineWidth = 9; if (k === 'wide') { el(c, 440, 252, 14, 17); fs(c, '#6a1c28'); } else if (k === 'chew') { el(c, 436, 250, 30, 20); fs(c, '#fbeee4'); line(c, 7, 412, 250, 460, 250); } else { c.beginPath(); c.arc(436, 230, 26, 0.3, 2.3); c.stroke(); }
-  if (k === 'bag') { c.lineWidth = 12; c.beginPath(); c.moveTo(276, 60); c.lineTo(444, 50); c.lineTo(500, 250); c.quadraticCurveTo(430, 300, 330, 280); c.closePath(); fs(c, '#7ab8dc'); c.save(); c.translate(388, 170); c.rotate(0.1); text(c, 'MARSH', 0, -24, 46, '#f0ead8', 130); text(c, 'MALLOWS', 0, 26, 40, '#f0ead8', 146); c.restore(); }
+  if (k === 'bag' || k === 'munch') { c.lineWidth = 12; c.beginPath(); c.moveTo(276, 60); c.lineTo(444, 50); c.lineTo(500, 250); c.quadraticCurveTo(430, 300, 330, 280); c.closePath(); fs(c, '#7ab8dc'); c.save(); c.translate(388, 170); c.rotate(0.1); text(c, 'MARSH', 0, -24, 46, '#f0ead8', 130); text(c, 'MALLOWS', 0, 26, 40, '#f0ead8', 146); c.restore(); }
 };
-export const newGoat = (p: P3) => new Sprite<Goat>(p, ['stand', 'blink', 'wide', 'chew', 'bag', 'press'], goat, 1, 1, 560, 0.08);
+export const newGoat = (p: P3) => new Sprite<Goat>(p, ['stand', 'blink', 'wide', 'chew', 'bag', 'munch', 'press'], goat, 1, 1, 560, 0.08);
 
 // ---------------------------------------------------------------- the thing that lives in the lava: a bubble with eyes
 export type Blob = 'calm' | 'grin' | 'burp' | 'wink' | 'down';
@@ -61,7 +61,7 @@ const stone = (k: Stone): Draw => (c, W) => {
 export const newStone = (p: P3) => new Sprite<Stone>(p, ['cold', 'warm', 'melt'], stone, 1, 1, 520, 0.1);
 
 // ---------------------------------------------------------------- the people of the volcano: round figures of our own, no real person
-export type Sci = 'walk' | 'oops' | 'stuck' | 'pull' | 'mend' | 'no' | 'shrug' | 'chef';
+export type Sci = 'walk' | 'oops' | 'stuck' | 'pull' | 'mend' | 'no' | 'shrug' | 'cheer' | 'chef';
 const sci = (k: Sci, hue: number): Draw => (c, W) => {
   base(c, W, 512); c.translate(0, 170); const lab = k === 'no' || k === 'shrug', chef = k === 'chef', coat = chef || lab ? '#e4ddd0' : ['#7ab8dc', '#e0a050'][hue], hair = ['#7a4a34', '#3a2620'][hue];
   const arm = (...p: number[]) => { c.strokeStyle = INK; line(c, 26, ...p); el(c, p[p.length - 2], p[p.length - 1], 20, 20); c.fillStyle = INK; c.fill(); };
@@ -70,10 +70,10 @@ const sci = (k: Sci, hue: number): Draw => (c, W) => {
   if (k === 'walk') { arm(190, 352, 130, 420, 150, 480); arm(322, 352, 390, 410, 440, 380); } else if (k === 'oops' || k === 'stuck') { arm(190, 352, 90, 300, 60, 200); arm(322, 352, 422, 300, 452, 200); } else if (k === 'pull') { arm(190, 352, 120, 390, 60, 380); arm(322, 360, 200, 420, 70, 420); } else if (k === 'mend') { arm(190, 352, 130, 430, 180, 480); arm(322, 352, 420, 350, 440, 250); line(c, 20, 440, 246, 440, 206); } else if (k === 'no') { arm(190, 356, 140, 440, 300, 430); arm(322, 356, 372, 440, 212, 450); } else { arm(190, 352, 90, 420, 50, 350); arm(322, 352, 422, 420, 462, 350); }
   c.strokeStyle = INK; c.lineWidth = 13; el(c, 256, 210, 118, 114); fs(c, '#e8e0d4'); c.lineWidth = 9; const big = k === 'oops' || k === 'stuck'; if (big) eyes(c, 256, 200, 44, 34, 0.38); else { c.fillStyle = INK; for (const d of [-1, 1]) { el(c, 256 + d * 42, 202, 15, 20); c.fill(); } if (lab) for (const d of [-1, 1]) { el(c, 256 + d * 42, 202, 36, 36); c.lineWidth = 8; c.stroke(); } }
   c.lineWidth = 10; c.beginPath(); if (big) { el(c, 256, 270, 18, 22); fs(c, '#6a1c28'); } else if (k === 'no') { c.arc(256, 290, 24, 3.5, 5.9); c.stroke(); } else { c.arc(256, 246, 28, 0.35, 2.79); c.stroke(); } if (chef) { c.beginPath(); c.moveTo(196, 246); c.quadraticCurveTo(226, 222, 256, 242); c.quadraticCurveTo(286, 222, 316, 246); c.quadraticCurveTo(286, 262, 256, 250); c.quadraticCurveTo(226, 262, 196, 246); c.closePath(); fs(c, hair); }
-  c.lineWidth = 13; if (chef) { rr(c, 170, 60, 172, 70, 10); fs(c, '#ece6da'); for (const [x, y, r] of [[190, 30, 52], [322, 30, 52], [256, 4, 64]]) { el(c, x, y, r, r); fs(c, '#ece6da'); } c.fillStyle = '#ece6da'; c.fillRect(182, 40, 148, 60); } else if (lab) { c.beginPath(); c.moveTo(138, 200); c.quadraticCurveTo(130, 78, 256, 84); c.quadraticCurveTo(382, 78, 374, 200); c.quadraticCurveTo(340, 130, 256, 136); c.quadraticCurveTo(172, 130, 138, 200); c.closePath(); fs(c, hair); } else { c.beginPath(); c.moveTo(122, 164); c.quadraticCurveTo(130, 62, 256, 58); c.quadraticCurveTo(382, 62, 390, 164); c.closePath(); fs(c, k === 'pull' ? '#e8e0d0' : '#e8c040'); rr(c, 106, 150, 300, 26, 12); fs(c, k === 'pull' ? '#e8e0d0' : '#e8c040'); }
+  c.lineWidth = 13; if (chef) { rr(c, 170, 60, 172, 70, 10); fs(c, '#ece6da'); for (const [x, y, r] of [[190, 30, 52], [322, 30, 52], [256, 4, 64]]) { el(c, x, y, r, r); fs(c, '#ece6da'); } c.fillStyle = '#ece6da'; c.fillRect(182, 40, 148, 60); } else if (lab) { c.beginPath(); c.moveTo(138, 200); c.quadraticCurveTo(130, 78, 256, 84); c.quadraticCurveTo(382, 78, 374, 200); c.quadraticCurveTo(340, 130, 256, 136); c.quadraticCurveTo(172, 130, 138, 200); c.closePath(); fs(c, hair); } else { c.beginPath(); c.moveTo(122, 164); c.quadraticCurveTo(130, 62, 256, 58); c.quadraticCurveTo(382, 62, 390, 164); c.closePath(); fs(c, hue ? '#e8e0d0' : '#e8c040'); rr(c, 106, 150, 300, 26, 12); fs(c, hue ? '#e8e0d0' : '#e8c040'); }
   if (k === 'mend') { c.save(); c.translate(310, 240); c.rotate(-0.5); rr(c, -30, -11, 60, 22, 9); c.lineWidth = 6; fs(c, '#e8c8a0'); c.restore(); }
 };
-export const newSci = (p: P3, hue: number) => new Sprite<Sci>(p, ['walk', 'oops', 'stuck', 'pull', 'mend', 'no', 'shrug', 'chef'], (k) => sci(k, hue), 0.6, 1, 460, 0.08);
+export const newSci = (p: P3, hue: number) => new Sprite<Sci>(p, ['walk', 'oops', 'stuck', 'pull', 'mend', 'no', 'shrug', 'cheer', 'chef'], (k) => sci(k, hue), 0.6, 1, 460, 0.08);
 
 // ---------------------------------------------------------------- small pictures
 export const duckPic: Draw = (c, W) => { base(c, W); const Y = '#f0c840'; c.lineWidth = 14; c.beginPath(); c.moveTo(50, 300); c.quadraticCurveTo(30, 230, 80, 220); c.quadraticCurveTo(140, 270, 230, 262); c.lineTo(400, 262); c.quadraticCurveTo(470, 300, 440, 390); c.quadraticCurveTo(390, 470, 250, 466); c.quadraticCurveTo(80, 460, 50, 300); c.closePath(); fs(c, Y); el(c, 330, 170, 108, 104); fs(c, Y); c.beginPath(); c.moveTo(424, 150); c.quadraticCurveTo(500, 150, 498, 184); c.quadraticCurveTo(480, 214, 424, 206); c.closePath(); fs(c, '#e8803c'); el(c, 360, 146, 24, 27); c.lineWidth = 9; fs(c, '#f4f0e8'); c.fillStyle = INK; el(c, 367, 148, 11, 13); c.fill(); c.lineWidth = 11; c.beginPath(); c.moveTo(150, 330); c.quadraticCurveTo(230, 300, 300, 350); c.quadraticCurveTo(230, 420, 150, 330); c.closePath(); fs(c, '#e0b030'); };

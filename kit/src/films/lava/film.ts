@@ -195,17 +195,17 @@ function shots(): Shot[] {
       cam: path(O, [[0, [0.4, 4.1, 5.9], [0.0, 3.6, -0.6], 54], [N.flop, [0.2, 2.6, 5.7], [0.1, 1.9, -0.6], 54]]),
       act: (t, f) => {
         f.world.crater({ t }); f.put('otto', P(O, 0.35 + 0.1 * Math.sin(t * 3), lerp(3.7, 1.5, (t / N.flop) ** 1.2), 0), { face: 'shock', arms: 'flail', phase: t * 1.3, frizz: 1, tilt: 0.1 * Math.sin(t * 6) }, false, { blob: false, roll: 0.25 * Math.sin(t * 3 + 0.4), pivot: 0.9 });
-        f.world.goat({ pos: P(O, -1.6, LEDGE, -0.9), mood: 'wide', size: 1.05 }); f.world.blob(0, { pos: P(O, 1.6, -0.1, -1.3), mood: 'calm', size: 0.8, rz: wag(t, 4) });
+        f.world.goat({ pos: P(O, -1.3, LEDGE, -0.9), mood: 'wide', size: 1.05 }); f.world.blob(0, { pos: P(O, 1.6, -0.1, -1.3), mood: 'calm', size: 0.8, rz: wag(t, 4) });
       },
     },
     {
       id: 'crater: flop, not sink', a: N.flop, b: N.movie, look: LAKE_L, hand: 0.9,
-      cam: (t) => shake(path(O, [[N.flop, [0.4, 2.4, 6.0], [0.0, 1.05, -0.2], 52], [W.wont, [0.2, 2.2, 5.6], [0.0, 0.4, -0.2], 52], [N.movie, [0.0, 1.9, 5.0], [0.05, 0.35, -0.2], 52]])(t), t, W.wont - 0.4, 0.13, 4),
+      cam: (t) => shake(path(O, [[N.flop, [2.3, 1.3, 4.3], [0.1, 1.35, -0.1], 52], [W.wont, [2.0, 1.4, 4.6], [0.1, 0.45, -0.1], 52], [N.movie, [1.5, 1.5, 4.5], [0.15, 0.4, -0.1], 52]])(t), t, W.wont - 0.4, 0.13, 4),
       act: (t, f) => {
         const h = W.wont - 0.4, u = t - h; f.world.crater({ t, splash: { t0: h, x: 0.1, z: 0.0, k: 1.1 } });
         if (u < 0) f.put('otto', P(O, 0.1, lerp(2.4, 0.3, (remap(t, N.flop, h)) ** 1.4), 0), { face: 'shock', arms: 'flail', phase: t * 1.3, frizz: 1 }, false, { blob: false, roll: Math.PI / 2 * remap(t, N.flop, h), pivot: 0.85 });
         else { lie(f, t, 0.1, 0, { face: t < W.sink ? 'shock' : 'neutral', arms: 'up', frizz: 1, soot: 0.12 }, 0.16 * Math.exp(-u * 4) * Math.cos(u * 14)); steam(f, t, P(O, 0.1, 0.45, -0.35), 0.7, 0, 8, 0.9, 1.2); }
-        f.world.blob(0, { pos: P(O, 1.45, lerp(-0.7, -0.08, easeOutCubic(remap(t, h, h + 0.35))), -0.9), mood: t > W.sink - 0.1 ? 'grin' : 'burp', size: 0.95, rz: wag(t, 5) }); f.world.goat({ pos: P(O, -1.55, LEDGE, -0.95), mood: 'stand', size: 1.0 });
+        f.world.blob(0, { pos: P(O, 0.5, lerp(-0.7, -0.08, easeOutCubic(remap(t, h, h + 0.35))), -1.6), mood: t > W.sink - 0.1 ? 'grin' : 'burp', size: 0.95, rz: wag(t, 5) }); f.world.goat({ pos: P(O, -1.25, LEDGE, -0.8), mood: 'wide', size: 1.0 });
       },
     },
     // ------------------------------------------------ as films show it
@@ -228,7 +228,7 @@ function shots(): Shot[] {
       id: 'lab: melted rock', a: N.see, b: N.scale, look: LAB_L, hand: 0.8,
       cam: path(LAB, [[N.see, [-2.0, 2.4, 5.0], [-2.5, 2.05, -0.5], 50], [N.scale, [-2.3, 2.35, 4.5], [-2.5, 2.0, -0.5], 50]]),
       act: (t, f) => {
-        const m = t > W.melted + 0.1; f.world.lab({ t, tip: 0, lampX: -2.2 }); f.world.stone({ pos: P(LAB, -2.6, 1.68, -0.3), mood: m ? 'melt' : t > W.see + 0.25 ? 'warm' : 'cold', size: m ? 0.98 : 0.9, sy: m ? 0.75 + 0.25 * Math.exp(-(t - W.melted) * 3) : 1, rz: m ? 0 : wag(t, 26, 0.025) }); f.put('otto', P(LAB, -3.45, 0.35, -1.2), { face: m ? 'laugh' : 'neutral', arms: 'point', grip: 'spatula', look: 0.9, turn: 0.4 }); steam(f, t, P(LAB, -2.6, 2.3, -0.3), 0.4, 0, 4, 0.35, 0.35);
+        const m = t > W.melted + 0.1; f.world.lab({ t, tip: 0, lampX: -2.2 }); f.world.stone({ pos: P(LAB, -2.6, 1.68, -0.3), mood: m ? 'melt' : t > W.see + 0.25 ? 'warm' : 'cold', size: m ? 0.98 : 0.9, sy: m ? 0.75 + 0.25 * Math.exp(-(t - W.melted) * 3) : 1, rz: m ? 0 : wag(t, 26, 0.025) }); f.put('otto', P(LAB, -3.45, 0.35, -1.2), { face: m ? 'laugh' : 'neutral', arms: 'point', grip: 'spatula', look: 0.9, turn: 0.4 });
         f.world.goat({ pos: P(LAB, -1.55, 0.6, -1.25), mood: m ? 'wide' : 'stand', size: 1.3, flip: true });
       },
     },
@@ -271,7 +271,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         const h = W.flop + 0.05, k = remap(t, N.onTop, h), u = t - h; f.world.crater({ t, splash: { t0: h, x: 0.3, z: 0, k: 1.1 } });
         if (u < 0) f.put('otto', P(O, lerp(-0.7, 0.3, k), lerp(LEDGE + 1.0, 0.3, k * k) + 0.7 * k * (1 - k), 0), { face: 'shock', arms: 'flail', phase: t * 1.3 }, false, { blob: false, roll: (Math.PI / 2) * k, pivot: 0.85 }); else { lie(f, t, 0.3, 0, { face: 'worried', arms: 'up', frizz: 0.7, soot: 0.12 }, 0.14 * Math.exp(-u * 4) * Math.cos(u * 14)); steam(f, t, P(O, 0.3, 0.45, -0.35), 0.6, 0, 6, 0.8, 1.0); }
-        f.world.goat({ pos: P(O, -1.55, LEDGE, -0.9), mood: u > 0 ? 'wide' : 'press', size: 1.05 }); f.world.blob(0, { pos: P(O, 1.45, -0.08, -1.1), mood: u > 0 ? 'wink' : 'calm', size: 0.9, rz: wag(t, 5) });
+        f.world.goat({ pos: P(O, -1.25, LEDGE, -0.9), mood: u > 0 ? 'wide' : 'press', size: 1.05 }); f.world.blob(0, { pos: P(O, 1.45, -0.08, -1.1), mood: u > 0 ? 'wink' : 'calm', size: 0.9, rz: wag(t, 5) });
       },
     },
     {
@@ -284,7 +284,7 @@ function shots(): Shot[] {
       id: 'pizza: twice as hot', a: N.oven, b: N.gas, look: PIZZA_L, hand: 0.8,
       cam: (t) => shake(path(PIZZA, [[N.oven, [-0.9, 1.9, 5.8], [-0.35, 1.85, -0.8], 50], [W.lava, [-0.5, 2.2, 6.6], [-0.1, 2.05, -0.8], 50], [W.twice + 0.3, [0.4, 2.3, 6.9], [0.1, 2.15, -0.8], 50], [N.gas, [0.3, 2.3, 6.6], [0.1, 2.12, -0.8], 50]])(t), t, W.twice + 0.35, 0.05, 4),
       act: (t, f) => {
-        const b = easeInOutCubic(remap(t, W.lava, W.twice + 0.35)); f.world.pizza({ t, a: easeOutCubic(remap(t, W.but + 0.4, W.lava - 0.1)), b }); f.put('otto', P(PIZZA, 0.2, 0, 0.1), { face: t < W.lava ? 'laugh' : b > 0.6 ? 'shock' : 'worried', arms: t < W.lava ? 'hips' : b > 0.6 ? 'ears' : 'down', look: 1, turn: 0.4, soot: 0.15 }); f.world.goat({ pos: P(PIZZA, 1.2, 0, 0.6), mood: b > 0.6 ? 'wide' : 'stand', size: 1.0, flip: true });
+        const b = easeInOutCubic(remap(t, W.lava, W.twice + 0.35)); f.world.pizza({ t, a: easeOutCubic(remap(t, W.but + 0.4, W.lava - 0.1)), b }); f.put('otto', P(PIZZA, 0.2, 0, 0.1), { face: t < W.lava ? 'laugh' : b > 0.6 ? 'shock' : 'worried', arms: t < W.lava ? 'hips' : b > 0.6 ? 'ears' : 'down', look: 1, turn: 0.4, soot: 0.15 }); f.world.goat({ pos: P(PIZZA, 1.0, 0, 0.6), mood: b > 0.6 ? 'wide' : 'stand', size: 1.0, flip: true });
         steam(f, t, P(PIZZA, 1.1, 1.9, -0.6), 0.5, 0, 5, 0.3, 0.8); f.world.label({ text: '1,200 C', pos: P(PIZZA, 0.95, 4.35, -0.5), k: LBL(t, W.twice + 0.35), size: 0.19 }); f.world.label({ text: '450 C', pos: P(PIZZA, -0.75, 4.75, -0.3), k: LBL(t, W.pizza), size: 0.17 }, 1);
       },
     },
@@ -307,12 +307,12 @@ function shots(): Shot[] {
     {
       id: 'field: 1985', a: N.field, b: N.crack, look: FIELD_L, hand: 0.8,
       cam: path(FIELD, [[N.field, [-0.9, 2.1, 6.6], [0.0, 1.5, -0.4], 54], [N.crack, [-0.1, 2.0, 5.4], [0.15, 1.25, -0.3], 52]]),
-      act: (t, f) => { const u = remap(t, N.field, N.crack); f.world.field({ t }); f.world.sci(0, { pos: P(FIELD, lerp(-1.1, 0.1, u), 0.03 * Math.abs(Math.sin(t * 9)), 0.1), mood: 'walk', size: 1.7, rz: wag(t, 9, 0.04) }); f.world.sci(1, { pos: P(FIELD, 1.4, 0, -0.9), mood: 'shrug', size: 1.6, flip: true, rz: wag(t, 3) }); f.world.label({ text: '1985', pos: P(FIELD, 0.1, 2.9, 0), k: LBL(t, W.in0 + 0.5), size: 0.24 }); },
+      act: (t, f) => { const u = remap(t, N.field, N.crack); f.world.field({ t }); f.world.sci(0, { pos: P(FIELD, lerp(-1.1, 0.1, u), 0.03 * Math.abs(Math.sin(t * 9)), 0.1), mood: 'walk', size: 1.7, rz: wag(t, 9, 0.04) }); f.world.sci(1, { pos: P(FIELD, 1.4, 0, -0.9), mood: 'cheer', size: 1.6, flip: true, rz: wag(t, 3) }); f.world.label({ text: '1985', pos: P(FIELD, 0.1, 2.9, 0), k: LBL(t, W.in0 + 0.5), size: 0.24 }); },
     },
     {
       id: 'field: through the crust', a: N.crack, b: N.pull, look: FIELD_L, hand: 1.0,
       cam: (t) => shake(path(FIELD, [[N.crack, [-0.1, 2.0, 5.4], [0.15, 1.25, -0.3], 52], [W.crust, [0.2, 2.0, 4.7], [0.2, 0.5, -0.1], 52], [N.pull, [0.1, 1.9, 4.6], [0.3, 0.5, -0.1], 52]])(t), t, W.broke, 0.12, 4),
-      act: (t, f) => { const k = easeInOutCubic(remap(t, W.broke, W.broke + 0.22)), s = remap(t, W.broke, W.broke + 0.3); f.world.field({ t, open: k }); f.world.sci(0, { pos: P(FIELD, 0.15, -0.42 * s, 0.12), mood: k > 0.1 ? 'stuck' : 'walk', size: 1.7, rz: k > 0.1 ? wag(t, 15, 0.05) : 0 }); f.world.sci(1, { pos: P(FIELD, 1.4, 0, -0.9), mood: k > 0.4 ? 'oops' : 'shrug', size: 1.6, flip: true }); if (k > 0.1) steam(f, t, P(FIELD, 0.15, 0.2, -0.45), 0.6, 0, 7, 0.7, 1.3); burst(f, t, W.broke, P(FIELD, 0.15, 0.4, 0.4), 1.2); },
+      act: (t, f) => { const k = easeInOutCubic(remap(t, W.broke, W.broke + 0.22)), s = remap(t, W.broke, W.broke + 0.3); f.world.field({ t, open: k }); f.world.sci(0, { pos: P(FIELD, 0.15, -0.42 * s, 0.12), mood: k > 0.1 ? 'stuck' : 'walk', size: 1.7, rz: k > 0.1 ? wag(t, 15, 0.05) : 0 }); f.world.sci(1, { pos: P(FIELD, 1.4 - 0.2 * remap(t, W.lava1, N.pull), 0.05 * Math.abs(Math.sin(t * 11)) * remap(t, W.lava1, W.lava1 + 0.1), lerp(-0.9, 0.3, easeInOutSine(remap(t, W.lava1, N.pull)))), mood: k > 0.4 ? 'oops' : 'cheer', size: 1.6, flip: true }); if (k > 0.1) steam(f, t, P(FIELD, 0.15, 0.2, -0.45), 0.6, 0, 7, 0.7, 1.3); burst(f, t, W.broke, P(FIELD, 0.15, 0.4, 0.4), 1.2); },
     },
     {
       id: 'field: pulled straight out', a: N.pull, b: N.mend, look: FIELD_L, hand: 0.9,
@@ -322,18 +322,18 @@ function shots(): Shot[] {
     {
       id: 'field: he lived', a: N.mend, b: N.map, look: FIELD_L, hand: 0.7,
       cam: path(FIELD, [[N.mend, [1.3, 1.75, 5.4], [1.05, 1.15, -0.1], 50], [N.map, [1.0, 1.7, 4.9], [1.1, 1.15, -0.1], 50]]),
-      act: (t, f) => { f.world.field({ t, open: 1 }); f.world.sci(0, { pos: P(FIELD, 0.72, 0, 0.4), mood: 'mend', size: 1.7, rz: wag(t, 3) }); f.world.sci(1, { pos: P(FIELD, 1.68, 0, 0.1), mood: 'shrug', size: 1.7, flip: true, rz: wag(t, 4) }); if (t < W.burned + 0.5) steam(f, t, P(FIELD, 0.72, 0.6, 0.1), 0.4, 0, 5, 0.2, 0.9); f.world.label({ text: 'HE LIVED', pos: P(FIELD, 1.15, 2.3, 0.2), k: LBL(t, W.lived1), size: 0.17 }); burst(f, t, W.lived1, P(FIELD, 1.15, 2.3, 0.1), 1.0, 14, 1.2); },
+      act: (t, f) => { f.world.field({ t, open: 1 }); f.world.sci(0, { pos: P(FIELD, 0.72, 0, 0.4), mood: 'mend', size: 1.7, rz: wag(t, 3) }); f.world.sci(1, { pos: P(FIELD, 1.68, 0, 0.1), mood: 'cheer', size: 1.7, flip: true, rz: wag(t, 4) }); if (t < W.burned + 0.5) steam(f, t, P(FIELD, 0.72, 0.6, 0.1), 0.4, 0, 5, 0.2, 0.9); f.world.label({ text: 'HE LIVED', pos: P(FIELD, 1.15, 2.3, 0.2), k: LBL(t, W.lived1), size: 0.17 }); burst(f, t, W.lived1, P(FIELD, 1.15, 2.3, 0.1), 1.0, 14, 1.2); },
     },
     // ------------------------------------------------ the strange part
     {
       id: 'map: no lake at all', a: N.map, b: N.only, look: MAP_L, hand: 0.8,
       cam: path(MAP, [[N.map, [-0.4, 2.4, 6.0], [0.0, 2.15, -1.4], 52], [N.only, [0.1, 2.5, 5.4], [0.0, 2.2, -1.4], 52]]),
-      act: (t, f) => { const k = remap(t, W.most, W.only - 0.2); f.world.map({ t, plug: k }); f.put('mabel', P(MAP, -0.95, 0, -0.1), { face: 'determined', arms: 'point', look: 0.7, turn: 0.3 }); f.world.goat({ pos: P(MAP, 0.55, 0.97, -1.0), mood: 'stand', size: 0.7, flip: true }); f.world.label({ text: 'NO LAKE', pos: P(MAP, 0.35, 1.78, -1.7), k: LBL(t, W.no), size: 0.17 }); },
+      act: (t, f) => { const k = remap(t, W.most, W.only - 0.2); f.world.map({ t, plug: k }); f.put('mabel', P(MAP, -0.95, 0, -0.1), { face: 'determined', arms: 'point', look: 0.7, turn: 0.3 }); f.world.goat({ pos: P(MAP, 0.72, 0.97, -1.0), mood: 'stand', size: 0.62, flip: true }); f.world.label({ text: 'NO LAKE', pos: P(MAP, 0.35, 1.78, -1.7), k: LBL(t, W.no), size: 0.17 }); },
     },
     {
       id: 'map: a handful', a: N.only, b: N.rocks, look: MAP_L, hand: 0.8,
       cam: path(MAP, [[N.only, [0.1, 2.5, 5.4], [0.0, 2.2, -1.4], 52], [N.rocks, [0.0, 2.8, 3.8], [0.0, 2.55, -2.0], 52]]),
-      act: (t, f) => { f.world.map({ t, plug: 1, hot: remap(t, W.only, W.handful + 0.3) }); f.world.sparks(0, 8, 0, 0, (_, i) => { const u = remap(t, W.handful + i * 0.05, W.handful + 0.45 + i * 0.05); return [mapPin(i).add(MAP).add(V(0, 0.25 * u, 0.1)), 0.8 * Math.sin(Math.PI * u), i + 2 * u]; }); f.world.goat({ pos: P(MAP, 0.55, 0.97, -1.0), mood: 'wide', size: 0.7, flip: true }); },
+      act: (t, f) => { f.world.map({ t, plug: 1, hot: remap(t, W.only, W.handful + 0.3) }); f.world.sparks(0, 8, 0, 0, (_, i) => { const u = remap(t, W.handful + i * 0.05, W.handful + 0.45 + i * 0.05); return [mapPin(i).add(MAP).add(V(0, 0.25 * u, 0.1)), 0.8 * Math.sin(Math.PI * u), i + 2 * u]; }); f.world.goat({ pos: P(MAP, 0.72, 0.97, -1.0), mood: 'wide', size: 0.62, flip: true }); },
     },
     // ------------------------------------------------ rocks
     {
@@ -349,7 +349,7 @@ function shots(): Shot[] {
     {
       id: 'crater: at least a marshmallow', a: N.toast, b: N.office, look: LAKE_L, hand: 0.8,
       cam: path(O, [[N.toast, [-0.9, 3.2, 4.5], [-0.95, 2.95, -1.0], 50], [N.office, [-0.6, 3.15, 3.8], [-0.85, 2.9, -1.0], 50]]),
-      act: (t, f) => { f.world.crater({ t }); f.put('otto', P(O, -1.3, LEDGE, -0.75), { face: 'laugh', arms: 'lever', phase: 0.15, grip: 'marsh', look: 0.8, turn: 0.3, soot: 0.1 }); f.world.goat({ pos: P(O, -2.3, LEDGE, -1.0), mood: t > W.marsh ? 'chew' : 'wide', size: 1.0 }); f.world.blob(0, { pos: P(O, 0.15, lerp(0.4, 1.4, easeOutCubic(remap(t, N.toast, W.marsh))), -1.6), mood: t > W.marsh ? 'burp' : 'grin', size: 1.5, rz: wag(t, 5) }); steam(f, t, P(O, 0.2, 1.4, -0.6), 0.45, 0, 6, 0.7, 1.7); },
+      act: (t, f) => { f.world.crater({ t }); f.put('otto', P(O, -1.3, LEDGE, -0.75), { face: 'laugh', arms: 'lever', phase: 0.15, grip: 'marsh', look: 0.8, turn: 0.3, soot: 0.1 }); f.world.goat({ pos: P(O, -2.05, LEDGE, -1.15), mood: t > W.marsh ? 'chew' : 'wide', size: 1.0 }); f.world.blob(0, { pos: P(O, 0.15, lerp(0.4, 1.4, easeOutCubic(remap(t, N.toast, W.marsh))), -1.6), mood: t > W.marsh ? 'burp' : 'grin', size: 1.5, rz: wag(t, 5) }); steam(f, t, P(O, 0.2, 1.4, -0.6), 0.45, 0, 6, 0.7, 1.7); },
     },
     {
       id: 'office: somebody asked', a: N.office, b: N.no, look: OFFICE_L, hand: 0.8,
@@ -370,12 +370,12 @@ function shots(): Shot[] {
     {
       id: 'crater: so you fall', a: N.recap, b: N.last, look: LAKE_L, hand: 1.1,
       cam: path(O, [[N.recap, [-0.5, 4.3, 5.8], [-0.3, 4.0, -0.7], 54], [W.volcano2 - 0.35, [0.0, 3.3, 5.8], [0.0, 2.3, -0.6], 54], [W.volcano2 + 0.4, [0.15, 2.5, 5.8], [0.0, 0.8, -0.4], 54], [N.last, [0.2, 2.2, 5.7], [0.0, 0.6, -0.4], 54]]),
-      act: (t, f) => { const h = W.volcano2 + 0.45, k = remap(t, N.recap, h), u = t - h; f.world.crater({ t, splash: { t0: h, x: 0.2, z: 0, k: 1.1 } }); if (u < 0) f.put('otto', P(O, 0.2, lerp(4.6, 0.3, k ** 1.5), 0), { face: 'shock', arms: 'flail', phase: t * 1.3, frizz: 1 }, false, { blob: false, roll: (Math.PI / 2) * k + 0.2 * Math.sin(t * 5) * (1 - k), pivot: 0.85 }); else lie(f, t, 0.2, 0, { face: 'shock', arms: 'up', frizz: 1, soot: 0.15 }, 0.14 * Math.exp(-u * 4) * Math.cos(u * 14)); f.world.goat({ pos: P(O, -1.55, LEDGE, -0.9), mood: 'bag', size: 1.05, rz: wag(t, 6) }); f.world.blob(0, { pos: P(O, 1.4, -0.08, -1.1), mood: u > 0 ? 'burp' : 'calm', size: 0.95, rz: wag(t, 4) }); },
+      act: (t, f) => { const h = W.volcano2 + 0.45, k = remap(t, N.recap, h), u = t - h; f.world.crater({ t, splash: { t0: h, x: 0.2, z: 0, k: 1.1 } }); if (u < 0) f.put('otto', P(O, 0.2, lerp(4.6, 0.3, k ** 1.5), 0), { face: 'shock', arms: 'flail', phase: t * 1.3, frizz: 1 }, false, { blob: false, roll: (Math.PI / 2) * k + 0.2 * Math.sin(t * 5) * (1 - k), pivot: 0.85 }); else lie(f, t, 0.2, 0, { face: 'shock', arms: 'up', frizz: 1, soot: 0.15 }, 0.14 * Math.exp(-u * 4) * Math.cos(u * 14)); f.world.goat({ pos: P(O, -1.2, LEDGE, -0.8), mood: 'bag', size: 1.05, rz: wag(t, 6) }); f.world.blob(0, { pos: P(O, 1.4, -0.08, -1.1), mood: u > 0 ? 'burp' : 'calm', size: 0.95, rz: wag(t, 4) }); },
     },
     {
       id: 'crater: nobody gets a snack', a: N.last, b: W.end, look: LAKE_L, hand: 0.7,
       cam: path(O, [[N.last, [0.2, 2.2, 5.7], [0.0, 0.6, -0.4], 54], [W.and4, [0.0, 2.5, 5.9], [-0.1, 0.75, -0.4], 54], [W.end, [-0.1, 2.5, 5.6], [-0.15, 0.75, -0.4], 54]]),
-      act: (t, f) => { f.world.crater({ t }); const z = t > W.sizzle; lie(f, t, 0.35, 0, { face: t > W.and4 ? 'angry' : z ? 'worried' : 'neutral', arms: t > W.and4 ? 'cross' : 'up', frizz: 1, soot: 0.15 + 0.35 * remap(t, W.sizzle, W.sizzle + 0.4) }); steam(f, t, P(O, 0.35, 0.45, -0.35), z ? 0.95 : 0.4, 0, 12, 0.9, 1.5); f.world.goat({ pos: P(O, -1.5, LEDGE, -0.9), mood: t > W.snack - 0.1 && (t * 3) % 1 < 0.5 ? 'chew' : 'bag', size: 1.15, rz: wag(t, 8, 0.04) }); f.world.blob(0, { pos: P(O, 1.4, -0.08, -1.1), mood: t > W.snack ? 'wink' : t > W.and4 ? 'down' : 'grin', size: 1.0, rz: wag(t, 4) }); },
+      act: (t, f) => { f.world.crater({ t }); const z = t > W.sizzle; lie(f, t, 0.35, 0, { face: t > W.and4 ? 'angry' : z ? 'worried' : 'neutral', arms: t > W.and4 ? 'cross' : 'up', frizz: 1, soot: 0.15 + 0.35 * remap(t, W.sizzle, W.sizzle + 0.4) }); steam(f, t, P(O, 0.35, 0.45, -0.35), z ? 0.95 : 0.4, 0, 12, 0.9, 1.5); f.world.goat({ pos: P(O, -1.2, LEDGE, -0.8), mood: t > W.and4 && (t * 3) % 1 < 0.5 ? 'munch' : 'bag', size: 1.2, rz: wag(t, 8, 0.04) }); f.world.blob(0, { pos: P(O, 1.4, -0.08, -1.1), mood: t > W.snack ? 'wink' : t > W.and4 ? 'down' : 'grin', size: 1.0, rz: wag(t, 4) }); },
     },
   ];
   joinAt(S, 'lab: melted', N.scale, 0.4);

@@ -41,12 +41,12 @@ export const LAB_L: Look = { ...IN, hemiSky: '#eef4ff', shadow: [1200, -0.5, 8, 
 export const DINER_L: Look = { ...IN, shadow: [1600, -0.5, 8, 1.5], keyDir: dir(0.3, 0.75, 0.85) };
 export const PIZZA_L: Look = { ...IN, shadow: [2000, -0.5, 7, 1.5], keyColor: '#ffe8c8' };
 export const CAMP_L: Look = { ...IN, hemiSky: '#fff0d0', hemiGround: '#c8a0b0', key: 1.5, keyColor: '#ffe8c0', shadow: [2400, -1, 8, 1.5], fog: '#ecd4b8', fogDensity: 0.012, clear: '#ecd4b8', sky: { ...SKY, top: '#88a4d8', bottom: '#f8d8b0' }, snow: 0.4, snowSpeed: -0.4, snowColor: '#f4e4a0', snowSize: 0.6, grade: { ...BASE.grade, exposure: 0.57 } };
-export const FIELD_L: Look = { ...IN, hemiSky: '#d0d0fc', hemiGround: '#c890a8', hemi: 1.0, key: 1.25, keyColor: '#ffdcc0', keyDir: dir(0.4, 0.7, 0.8), shadow: [2800, -1, 8, 1], fog: '#a8a8dc', fogDensity: 0.01, clear: '#a8a8dc', sky: { ...SKY, top: '#4a5cac', bottom: '#f4b8a8', stars: 0.7 }, snow: 0.4, snowSpeed: -0.5, snowColor: '#ffc890', grade: { ...BASE.grade, exposure: 0.66 } };
+export const FIELD_L: Look = { ...IN, hemiSky: '#d0d0fc', hemiGround: '#c890a8', hemi: 1.0, key: 1.25, keyColor: '#ffdcc0', keyDir: dir(0.4, 0.7, 0.8), shadow: [2800, -1, 8, 1], fog: '#a8a8dc', fogDensity: 0.01, clear: '#a8a8dc', sky: { ...SKY, top: '#4a5cac', bottom: '#f4b8a8', stars: 0.7 }, snow: 0.4, snowSpeed: -0.5, snowColor: '#ffc890', grade: { ...BASE.grade, exposure: 0.78 } };
 export const MAP_L: Look = { ...IN, shadow: [3200, -0.5, 7, 2] };
 export const ROCKS_L: Look = { ...IN, hemiSky: '#eaf4ff', hemiGround: '#e0c4a8', key: 1.7, keyColor: '#fff2dc', shadow: [3600, -1, 9, 1.5], sky: { ...SKY, top: '#58a4dc', bottom: '#fbeccc' }, grade: { ...BASE.grade, exposure: 0.54 } };
 export const OFFICE_L: Look = { ...IN, shadow: [4000, -0.5, 7, 1.5] };
 /** The film-wide trim (the tunnel film's, already measured against the references). */
-export const TRIM: Partial<Grade> = { exposure: 0.70, gamma: 2.35, lift: 0.096, contrast: 1.35, sat: 0.84, gain: 1.05 };
+export const TRIM: Partial<Grade> = { exposure: 0.70, gamma: 2.35, lift: 0.07, contrast: 1.35, sat: 0.84, gain: 1.15 };
 
 /** The image-based light, one map per kind (soft fill and gloss). */
 export function skyLight(renderer: THREE.WebGLRenderer): Record<EnvKind, THREE.Texture> {

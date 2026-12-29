@@ -745,7 +745,6 @@ events = [
     E('squelch', 'flop+0.05', -8),              # flop
     E('boing', 'bug+0.1', -16),
     E('ratchet', 'twice+0.2', -17),             # the thermometer
-    E('hiss', 'gas+0.1', -17, 0.3),
     E('flick', 'Somebody+0.0', -13),            # the paper
     E('crunch', 'broke+0.05', -8),              # the crust
     E('suck', 'pulled+0.1', -12),
@@ -753,7 +752,6 @@ events = [
     E('pops', 'handful+0.05', -17),             # the few with a lake
     E('thud', 'land+0.3', -8),                  # rocks
     E('bell', 'asked-0.4', -20, 0.3),           # the phone
-    E('squeal', 'horrible+0.0', -23, 0.3),
     E('hiss', 'sizzle+0.05', -14, 0.4),
     E('munch', 'snack+0.0', -13),               # the goat
 ]
