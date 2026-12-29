@@ -10,17 +10,16 @@ unattended: nobody answers questions during the run. Reply to the user in Korean
 | 10:20 | the scheduled task "daily film (this session)" wakes the setup session (it holds push access to this repository and the Zapier connector) |
 | 10:20–17:00 | make **tomorrow's** film, version 1 to version 5 at most, if the queue doesn't have it |
 | by 17:00 | the film is on its own branch `film-<name>` (`video.mp4` + `post.json`), and its row in `QUEUE.md` says ready |
-| 17:12 | "daily upload (this session)" wakes the same session, which uploads it as private with tomorrow's 15:00 as its publish time (`UPLOAD.md`) |
-| 15:00 the next day | YouTube makes it public by itself |
+| 14:58 the next day | "daily upload (this session)" wakes the same session, which uploads the film straight as public, never scheduled (`UPLOAD.md`); refused with a 429: again at 17:04 |
 
-A film that isn't done by 17:12 is uploaded the moment it is, by 23:00 KST. If it is 22:00 KST and the viewer fix (3a) isn't
+A film that isn't done by its own day's 14:58 is uploaded the moment it is. If it is 22:00 KST and the viewer fix (3a) isn't
 done, stop the loop and take the best finished version. A late film is better than none,
 but never publish a version that hasn't been rendered and checked in full.
 
 ## The queue comes first
 
 Films made ahead (`BATCH.md`) wait on branches `film-<folder>`, with their order and days in `QUEUE.md`. If
-`QUEUE.md` has tomorrow's film as `ready` or `private on YouTube`, don't make a new one: stop there. Make a new film only
+`QUEUE.md` has tomorrow's film as `ready`, don't make a new one: stop there. Make a new film only
 when nothing in the queue is ready for tomorrow.
 
 ## 0. Set up (about 1 minute)
@@ -198,7 +197,7 @@ look at the frames, fix the single biggest gap against `kit/STYLE.md`, log it, r
 
 - No paid services (ElevenLabs, Higgsfield, Krea, anything with credits) and no new accounts.
 - Never use or propose the host `us.aws.cdn.hf.co`.
-- Don't upload to YouTube before 17:00 KST: the 17:12 wake-up does that, once, following `UPLOAD.md`.
+- Don't upload tomorrow's film to YouTube: the 14:58 wake-up on its own day does that, once, as public, following `UPLOAD.md`.
 - Stop only processes this session started.
 - Keep the user's personal details out of commits, files and requests to outside services.
 

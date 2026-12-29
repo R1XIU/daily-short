@@ -1,6 +1,6 @@
 # QUEUE.md — films made ahead, one a day at 15:00 KST
 
-The user's rule is one film a day at 15:00 KST. State: making, ready (checked by the setup session), private on YouTube (uploaded the evening before, goes public by itself at 15:00), posted. How: `UPLOAD.md`.
+The user's rule is one film a day at 15:00 KST. State: making, ready (checked by the setup session), posted (uploaded straight as public on its own day; no scheduling since 2026-12-29). How: `UPLOAD.md`.
 
 | Day (KST) | Film | Branch | State |
 |---|---|---|---|
@@ -15,8 +15,8 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 | 2026-12-27 | 19 lightning (remake of 07) | film-lightning | posted 06:00 UTC, went public by itself on schedule: zP2UORDn7Xs (v3; the older private copy xjukg8YkPZ4 stays private, never publish it) |
 | 2026-12-28 | 20 pepper | film-pepper | posted 06:00 UTC, went public by itself on schedule: JfcUlq4WD-Y (v3) |
 | 2026-12-29 | 21 lift | film-lift | posted 06:00 UTC, went public by itself on schedule: gZ14Chvmu_Q (v3) |
-| 2026-12-30 | 22 lava | film-lava | private on YouTube, public at 15:00: 5fCVV2SfaHU (v3) |
+| 2026-12-30 | 22 lava | film-lava | ready (v3): upload it fresh as public on the day (the old private copy 5fCVV2SfaHU has its schedule removed and stays private) |
 
 If a film isn't ready on its day, the next ready one takes its place.
 
-At 10:20 KST: if tomorrow's film is `ready` or `private on YouTube`, there is nothing to make.
+At 10:20 KST: if tomorrow's film is `ready`, there is nothing to make.
