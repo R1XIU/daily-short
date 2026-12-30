@@ -239,12 +239,12 @@ function shots(): Shot[] {
     {
       id: 'last: baker', a: N.last, b: N.nobody, look: NIGHT_L(1600), hand: 0.8,
       cam: path(LAST, [[N.last, [0.9, 2.2, 6.8], [0.1, 1.9, -0.8], 52], [N.nobody, [0.6, 2.0, 6.2], [0.25, 1.8, -0.8], 52]]),
-      act: (t, f) => { f.world.lastI({ t }); f.world.label({ text: 'LAST!', pos: P(LAST, -0.55, 2.6, 0.0), k: LBL(t, W.last + 0.25), size: 0.24 }); [[-1.25, -0.5, 1.0], [0.75, -0.6, 0.95]].forEach(([x, z, s], i) => f.world.bird(i, { pos: P(LAST, x, 0.2, z), mood: 'look', size: s, flip: i === 1, rz: wag(t + i, 4) })); },
+      act: (t, f) => { f.world.lastI({ t }); f.world.label({ text: 'LAST!', pos: P(LAST, -0.55, 2.6, 0.0), k: LBL(t, W.last + 0.25), size: 0.24 }); [[-0.95, -0.5, 1.1], [0.72, -0.6, 1.05]].forEach(([x, z, s], i) => f.world.bird(i, { pos: P(LAST, x, 0.2, z), mood: 'look', size: s, flip: i === 1, rz: wag(t + i, 4) })); },
     },
     {
       id: 'last: birds', a: N.nobody, b: N.tokyo, look: NIGHT_L(1600), hand: 0.8,
       cam: path(LAST, [[N.nobody, [-0.6, 1.7, 4.9], [0.0, 1.45, -0.5], 52], [N.tokyo, [-0.3, 1.6, 4.6], [0.05, 1.45, -0.5], 52]]),
-      act: (t, f) => { f.world.lastI({ t }); const b = t > W.birds - 0.05; [[-1.0, -0.2, 1.25], [0.0, -0.8, 1.15], [0.95, -0.2, 1.2]].forEach(([x, z, s], i) => f.world.bird(i, { pos: P(LAST, x, 0.2 + (b ? 0.12 * Math.abs(Math.sin(t * 9 + i)) : 0), z), mood: b ? 'blow' : t > W.nobody + 0.2 ? 'wide' : 'stand', size: s, flip: i === 2, rz: wag(t + i, b ? 9 : 4, 0.05) })); },
+      act: (t, f) => { f.world.lastI({ t }); const b = t > W.birds - 0.05; [[-0.82, -0.2, 1.2], [0.05, -0.8, 1.1], [0.88, -0.2, 1.15]].forEach(([x, z, s], i) => f.world.bird(i, { pos: P(LAST, x, 0.2 + (b ? 0.12 * Math.abs(Math.sin(t * 9 + i)) : 0), z), mood: b ? 'blow' : t > W.nobody + 0.2 ? 'wide' : 'stand', size: s, flip: i === 2, rz: wag(t + i, b ? 9 : 4, 0.05) })); },
     },
     // ------------------------------------------------ Tokyo, the airport, the sky, the cabin, the beach
     {
@@ -291,12 +291,12 @@ function shots(): Shot[] {
     },
     {
       id: 'airport: promised', a: N.flight, b: N.late, look: AIRPORT_L, hand: 0.8,
-      cam: path(AIRPORT, [[N.flight, [-0.5, 2.3, 6.6], [-0.5, 2.6, -1.4], 52], [N.late, [0.3, 2.3, 6.3], [0.25, 2.5, -1.4], 52]]),
+      cam: path(AIRPORT, [[N.flight, [-0.3, 2.2, 6.9], [0.0, 2.2, -1.4], 52], [N.late, [0.2, 2.2, 6.5], [0.12, 2.15, -1.4], 52]]),
       act: (t, f) => { f.world.airport({ t }); f.put('otto', P(AIRPORT, -0.55, 0.05 * Math.abs(Math.sin(t * 7)), 0.2), { face: 'laugh', arms: t > W.promised ? 'cups' : 'up', phase: t }); f.put('mabel', P(AIRPORT, 0.6, 0.05 * Math.abs(Math.sin(t * 7 + 1)), 0.0), { face: 'laugh', arms: 'up', phase: t }); },
     },
     {
       id: 'airport: late', a: N.late, b: N.better, look: AIRPORT_L, hand: 0.8,
-      cam: path(AIRPORT, [[N.late, [0.6, 2.2, 6.2], [0.55, 2.3, -1.4], 52], [N.better, [0.5, 2.1, 5.7], [0.5, 2.2, -1.4], 52]]),
+      cam: path(AIRPORT, [[N.late, [0.5, 2.2, 6.5], [0.3, 2.15, -1.4], 52], [N.better, [0.2, 2.1, 6.2], [0.22, 2.1, -1.4], 52]]),
       act: (t, f) => { const w = t > W.wrong - 0.1; f.world.airport({ t, late: true, hours: 0.2 + 7 * remap(t, N.late, W.landed) }); f.put('otto', P(AIRPORT, 0.0, 0, 0.2), { face: w ? 'shock' : 'sleepy', arms: w ? 'grope' : 'down', tilt: w ? 0 : 0.15 * Math.sin(t * 2) }); f.put('mabel', P(AIRPORT, 1.1, 0, 0.0), { face: w ? 'angry' : 'worried', arms: 'cross', look: -0.8 }); f.world.label({ text: 'WRONG YEAR', pos: P(AIRPORT, 0.45, 2.55, 0.5), k: LBL(t, W.wrong), size: 0.22 }); late(f, t, AIRPORT, -2.2, -0.75, N.late, W.landed, 0, 0.8, 0.95, 'happy'); },
     },
     // ------------------------------------------------ sixteen times: the station
@@ -333,8 +333,8 @@ function shots(): Shot[] {
     },
     {
       id: 'dates: birthday', a: N.was, b: N.young, look: DATES_L, hand: 0.8,
-      cam: path(DATES, [[N.was, [0.5, 2.0, 5.4], [0.5, 2.0, -1.0], 52], [N.young, [0.6, 1.9, 4.8], [0.55, 1.95, -1.0], 52]]),
-      act: (t, f) => { f.world.dates({ t, gone: 1 }); const b = t > W.too - 0.1; f.put('mabel', P(DATES, -0.2, 0, -0.1), { face: b ? 'shock' : 'laugh', arms: b ? 'grope' : 'up', look: 0.6, phase: t }); late(f, t, DATES, 2.6, 1.25, N.was, W.too - 0.1, 0, 0.5, 1.05, 'sad'); },
+      cam: path(DATES, [[N.was, [0.2, 2.0, 6.0], [0.22, 2.1, -1.0], 52], [N.young, [0.35, 1.9, 5.5], [0.3, 2.05, -1.0], 52]]),
+      act: (t, f) => { f.world.dates({ t, gone: 1 }); const b = t > W.too - 0.1; f.put('mabel', P(DATES, -0.35, 0, -0.1), { face: b ? 'shock' : 'laugh', arms: b ? 'grope' : 'up', look: 0.6, phase: t }); late(f, t, DATES, 2.4, 1.0, N.was, W.too - 0.1, 0, 0.5, 1.05, 'sad'); },
     },
     // ------------------------------------------------ a day younger? nope
     {
@@ -356,12 +356,12 @@ function shots(): Shot[] {
     {
       id: 'living: two cakes', a: N.two, b: N.nap, look: LIVING_L, hand: 0.8,
       cam: path(LIVING, [[N.two, [0.5, 2.2, 5.9], [0.35, 1.9, -0.6], 52], [N.nap, [0.4, 2.1, 5.7], [0.3, 1.75, -0.6], 52]]),
-      act: (t, f) => { f.world.living({ t, table: true, paper: 1 }); f.put('otto', P(LIVING, -0.25, 0.06 * Math.abs(Math.sin(t * 7)), 0.2), { face: t > W.cakes - 0.1 ? 'laugh' : 'neutral', arms: 'up', phase: t }); burst(f, t, W.cakes, P(LIVING, 0.9, 1.4, 0.8), 1, 12, 0.8); },
+      act: (t, f) => { f.world.living({ t, table: true, paper: 1 }); f.put('otto', P(LIVING, -0.25, 0.06 * Math.abs(Math.sin(t * 7)), 0.2), { face: 'laugh', arms: 'up', phase: t }); burst(f, t, W.cakes, P(LIVING, 0.9, 1.4, 0.8), 1, 12, 0.8); },
     },
     {
       id: 'living: the nap', a: N.nap, b: W.end + 0.01, look: LIVING_L, hand: 0.8,
       cam: path(LIVING, [[N.nap, [0.3, 2.1, 6.1], [0.12, 1.6, -0.6], 54], [W.end, [0.2, 1.9, 5.7], [0.1, 1.55, -0.4], 54]]),
-      act: (t, f) => { const e = t > W.nap - 0.35; f.world.living({ t, table: true, ate: e ? 1 : 0 }); f.put('otto', P(LIVING, -0.45, 1.08, -0.35), { face: 'sleepy', arms: 'belly' }, false, { blob: false, roll: Math.PI / 2 - 0.04 + 0.02 * Math.sin(t * 2.4), pivot: 0.9 }); f.world.label({ text: 'zzz', pos: P(LIVING, -1.0, 2.3 + 0.06 * Math.sin(t * 3), 0.0), k: LBL(t, N.nap + 0.35), size: 0.18 }); if (e) f.world.turtle({ pos: P(LIVING, 0.98, 0.62, 0.75), mood: (t * 6) % 1 < 0.5 ? 'eat' : 'eatB', size: 0.95, flip: true, rz: wag(t, 9) }); else late(f, t, LIVING, 2.4, 1.35, N.nap - 0.1, W.nap - 0.35, 0, 1.4, 0.95, 'wide'); },
+      act: (t, f) => { const h0 = W.nap - 0.5, e = t > h0 + 0.25; f.world.living({ t, table: true, ate: e ? 1 : 0 }); f.put('otto', P(LIVING, -0.45, 1.08, -0.35), { face: 'sleepy', arms: 'belly' }, false, { blob: false, roll: Math.PI / 2 - 0.04 + 0.02 * Math.sin(t * 2.4), pivot: 0.9 }); f.world.label({ text: 'zzz', pos: P(LIVING, -1.0, 2.3 + 0.06 * Math.sin(t * 3), 0.0), k: LBL(t, N.nap + 0.35), size: 0.18 }); if (e) f.world.turtle({ pos: P(LIVING, 0.98, 0.62, 0.75), mood: (t * 6) % 1 < 0.5 ? 'eat' : 'eatB', size: 0.95, flip: true, rz: wag(t, 9) }); else if (t > h0) { const u = (t - h0) / 0.25; f.world.turtle({ pos: P(LIVING, lerp(1.25, 0.98, u), 0.62 * u + 1.6 * u * (1 - u), lerp(1.4, 0.75, u)), mood: 'wide', size: 0.95, flip: true, rz: 0.3 * Math.sin(u * 3.14) }); } else late(f, t, LIVING, 1.9, 1.25, N.nap - 0.25, h0, 0, 1.4, 0.95, 'wide'); },
     },
   ];
   joinAt(S, 'globe: not', N.hours, 0.4);
