@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { clamp01, rng } from './util';
 
 export type Face = 'neutral' | 'smug' | 'determined' | 'angry' | 'laugh' | 'shock' | 'worried' | 'blow' | 'smirk' | 'sleepy';
-export type Hat = 'flatcap' | 'tophat' | 'cap' | 'beanie' | 'santa' | 'elf' | 'none';
+export type Hat = 'flatcap' | 'tophat' | 'cap' | 'beanie' | 'santa' | 'elf' | 'party' | 'none';
 export type Arms = 'down' | 'hips' | 'point' | 'up' | 'lantern' | 'cross' | 'hammer' | 'blow' | 'belly' | 'flail' | 'coin' | 'shrug' | 'grope' | 'fan' | 'cough' | 'raise' | 'hang' | 'match' | 'knock'
   // the brain film: both hands digging into his own ribs; one finger up, wiggling; a hand out on a lever; a prop held to his ribs
   | 'tickle' | 'wiggle' | 'lever' | 'prop'
@@ -1578,6 +1578,21 @@ export class Actor {
           c.roundRect(-HEAD_R + 2, -84, HEAD_R * 2 - 4, 44, 16);
         };
         tone(s.hatColor, -HEAD_R, -84, HEAD_R, -40, fold, 0.2);
+        break;
+      }
+      case 'party': {
+        // the New Year film: a striped paper cone with a pompom, worn a little to one side
+        c.save();
+        c.translate(turn * 14, -130);
+        c.rotate(0.1);
+        const cone = () => { c.beginPath(); c.moveTo(-70, 12); c.quadraticCurveTo(0, 36, 70, 12); c.lineTo(4, -146); c.closePath(); };
+        cone(); c.fillStyle = s.hatColor; c.fill();
+        c.save(); cone(); c.clip(); c.strokeStyle = s.hatStripes ?? '#fbf3e4'; c.lineWidth = 20;
+        for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-90, 16 - i * 52); c.lineTo(90, -22 - i * 52); c.stroke(); }
+        c.restore();
+        cone(); c.strokeStyle = INK; c.lineWidth = 9; c.lineJoin = 'round'; c.stroke();
+        c.beginPath(); c.arc(4, -150, 21, 0, 7); c.fillStyle = '#f5dc8a'; c.fill(); c.lineWidth = 8; c.stroke();
+        c.restore();
         break;
       }
       case 'santa':
