@@ -286,7 +286,7 @@ function shots(): Shot[] {
     // ------------------------------------------------ the flight that was late
     {
       id: 'airport: careful', a: N.careful, b: N.flight, look: AIRPORT_L, hand: 0.8,
-      cam: path(AIRPORT, [[N.careful, [0.6, 1.9, 4.8], [0.3, 1.85, -0.6], 50], [N.flight, [0.4, 1.9, 4.4], [0.3, 1.85, -0.6], 50]]),
+      cam: path(AIRPORT, [[N.careful, [0.5, 1.75, 5.6], [0.3, 1.62, -0.6], 52], [N.flight, [0.42, 1.75, 5.3], [0.34, 1.62, -0.6], 52]]),
       act: (t, f) => { f.world.airport({ t }); f.put('mabel', P(AIRPORT, 0.3, 0, 0.3), { face: 'worried', arms: 'raise', talk: talk(t), phase: t }); },
     },
     {
@@ -333,7 +333,7 @@ function shots(): Shot[] {
     },
     {
       id: 'dates: birthday', a: N.was, b: N.young, look: DATES_L, hand: 0.8,
-      cam: path(DATES, [[N.was, [0.2, 2.0, 6.0], [0.22, 2.1, -1.0], 52], [N.young, [0.35, 1.9, 5.5], [0.3, 2.05, -1.0], 52]]),
+      cam: path(DATES, [[N.was, [0.08, 2.0, 6.2], [0.05, 2.1, -1.0], 52], [N.young, [0.12, 1.95, 5.95], [0.05, 2.08, -1.0], 52]]),
       act: (t, f) => { f.world.dates({ t, gone: 1 }); const b = t > W.too - 0.1; f.put('mabel', P(DATES, -0.35, 0, -0.1), { face: b ? 'shock' : 'laugh', arms: b ? 'grope' : 'up', look: 0.6, phase: t }); late(f, t, DATES, 2.4, 1.0, N.was, W.too - 0.1, 0, 0.5, 1.05, 'sad'); },
     },
     // ------------------------------------------------ a day younger? nope
