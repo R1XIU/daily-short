@@ -16,6 +16,7 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 | 2026-12-28 | 20 pepper | film-pepper | posted 06:00 UTC, went public by itself on schedule: JfcUlq4WD-Y (v3) |
 | 2026-12-29 | 21 lift | film-lift | posted 06:00 UTC, went public by itself on schedule: gZ14Chvmu_Q (v3) |
 | 2026-12-30 | 22 lava | film-lava | ready (v3): upload it fresh as public on the day (the old private copy 5fCVV2SfaHU has its schedule removed and stays private) |
+| 2026-12-31 | 23 newyear | film-newyear | ready (v3) |
 
 If a film isn't ready on its day, the next ready one takes its place.
 
