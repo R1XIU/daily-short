@@ -269,7 +269,7 @@ function shots(): Shot[] {
       cam: path(PARK, [[N.park, [-0.5, 2.3, 6.2], [0.0, 2.3, -1.0], 52], [W.walk, [0.0, 1.8, 5.4], [0.1, 1.7, -1.0], 52], [N.wake, [0.3, 1.7, 5.3], [0.1, 1.65, -1.0], 52]]),
       act: (t, f) => {
         f.world.park({ t }); const l = W.fall + 0.55, u = remap(t, N.park, l);
-        if (t < l) kite(f, t, PARK, -0.3 + 0.25 * Math.sin(t * 2.2), lerp(4.9, 1.2, u), 0.3, 1.25); else { const w = t > W.walk - 0.1; f.world.squirrel({ pos: P(PARK, w ? -0.3 + 0.9 * (t - W.walk + 0.1) : -0.3, 0.4 * Math.exp(-(t - l) * 5) * Math.abs(Math.sin((t - l) * 9)), 0.4), mood: w ? ((t * 5) % 1 < 0.5 ? 'walkA' : 'walkB') : 'happy', size: 1.3, sy: 1 - 0.25 * Math.exp(-(t - l) * 7), rz: wag(t, 8) }); burst(f, t, l, P(PARK, -0.3, 0.3, 0.5), 0.8, 10, 0.9); }
+        if (t < l) kite(f, t, PARK, -0.3 + 0.25 * Math.sin(t * 2.2), lerp(4.9, 0.75, u), lerp(0.3, 1.5, u), lerp(1.25, 0.92, u)); else { const w = t > W.walk - 0.1; f.world.squirrel({ pos: P(PARK, w ? -0.3 + 0.5 * (t - W.walk + 0.1) : -0.3, 0.3 * Math.exp(-(t - l) * 5) * Math.abs(Math.sin((t - l) * 9)), 1.5), mood: w ? ((t * 5) % 1 < 0.5 ? 'walkA' : 'walkB') : 'happy', size: 0.92, sy: 1 - 0.25 * Math.exp(-(t - l) * 7), rz: wag(t, 8) }); burst(f, t, l, P(PARK, -0.3, 0.2, 1.6), 0.6, 10, 0.9); }
       },
     },
     // ------------------------------------------------ he wakes; water?
