@@ -348,12 +348,12 @@ function shots(): Shot[] {
     {
       id: 'sky: check', a: N.check, b: N.who, look: SKY2_L, hand: 0.9,
       cam: path(SKY, [[N.check, [0.4, 3.0, 5.0], [0.05, 2.6, 0], 52], [N.who, [0.1, 3.0, 5.0], [0.05, 2.75, 0], 52]]),
-      act: (t, f) => { f.world.sky({ t, alt: 12, v: 9, streaks: 0.6, extras: 2 }); air(f, t, 'otto', SKY, -0.5, 2.4, 0, 0.1, { face: t > W.your ? 'shock' : 'worried', arms: 'grope', look: t > W.your ? 0.9 : 0, turn: t > W.your ? 0.5 : 0, walk: t * 1.5 }); kite(f, t, SKY, 0.95, 3.0, 0.1, 1.2); },
+      act: (t, f) => { f.world.sky({ t, alt: 12, v: 9, streaks: 0.6, extras: 2 }); air(f, t, 'otto', SKY, -0.5, 2.4, 0, 0.1, { face: t > W.your ? 'shock' : 'worried', arms: 'grope', look: t > W.your ? 0.9 : 0, turn: t > W.your ? 0.5 : 0, walk: t * 1.5 }); kite(f, t, SKY, 0.8, 2.95, 0.1, t > W.your ? 1.4 : 1.2, t > W.your ? 'wide' : 'fly'); },
     },
     {
       id: 'sky: who is wearing it', a: N.who, b: W.end + 0.01, look: SKY2_L, hand: 0.7,
       cam: path(SKY, [[N.who, [0.1, 3.0, 5.0], [0.05, 2.75, 0], 52], [N.who + 0.55, [0.2, 3.3, 7.0], [0.0, 3.3, 0], 52], [W.end, [-0.2, 3.3, 6.7], [0.0, 3.25, 0], 52]]),
-      act: (t, f) => { const o = N.who + 0.25, k = easeOutCubic(remap(t, o, o + 0.45)), s = 0.09 * Math.sin(t * 2.2); f.world.sky({ t: t, alt: 11, v: 3, streaks: 0.2, extras: 2, chute: { pos: V(0 + s, 4.7, 0), k, rz: s * 0.6 } }); if (k < 0.05) { air(f, t, 'otto', SKY, -0.5, 2.4, 0, 0.1, { face: 'shock', arms: 'grope', look: 0.9, turn: 0.5, walk: t * 1.5 }); kite(f, t, SKY, 0.95, 3.0, 0.1, 1.2); } else { f.world.squirrel({ pos: P(SKY, s * 0.8, 2.72, 0.12), mood: 'hang', size: 1.05, rz: s }); f.put('otto', P(SKY, s * 0.5, 1.15, 0.05), { face: t > W.whos + 0.3 ? 'smirk' : 'laugh', arms: 'up', walk: undefined, phase: 0 }, false, { blob: false, sx: 0.85, sy: 0.85, roll: s * 1.4 }); burst(f, t, o + 0.05, P(SKY, 0, 4.6, 0.6), 1, 14, 1.7); } },
+      act: (t, f) => { const o = N.who + 0.25, k = easeOutCubic(remap(t, o, o + 0.45)), s = 0.09 * Math.sin(t * 2.2); f.world.sky({ t: t, alt: 11, v: 3, streaks: 0.2, extras: 2, chute: { pos: V(0 + s, 4.7, 0), k, rz: s * 0.6 } }); if (k < 0.05) { air(f, t, 'otto', SKY, -0.5, 2.4, 0, 0.1, { face: 'shock', arms: 'grope', look: 0.9, turn: 0.5, walk: t * 1.5 }); kite(f, t, SKY, 0.8, 2.95, 0.1, t > W.your ? 1.4 : 1.2, t > W.your ? 'wide' : 'fly'); } else { f.world.squirrel({ pos: P(SKY, s * 0.8, 2.72, 0.12), mood: 'hang', size: 1.05, rz: s }); f.put('otto', P(SKY, s * 0.5, 1.15, 0.05), { face: t > W.whos + 0.3 ? 'smirk' : 'laugh', arms: 'up', walk: undefined, phase: 0 }, false, { blob: false, sx: 0.85, sy: 0.85, roll: s * 1.4 }); burst(f, t, o + 0.05, P(SKY, 0, 4.6, 0.6), 1, 14, 1.7); } },
     },
   ];
   joinAt(S, 'sky: push', N.stop, 0.4);
