@@ -771,7 +771,6 @@ wavfile.write(pub / 'music.wav', SR, (m * 32767).astype(np.int16))
 E = lambda name, when, gain, fade=0.1, trim=None: [f'{name}.wav', when, round(peaks[name], 3), gain, trim, fade]
 events = [
     E('whoosh', 'planes-0.7', -14),             # he falls past
-    E('squeak', 'parachute-0.1', -17),          # the squirrel has a pack on
     E('dive', 'lived+0.1', -14, 0.3),           # out of the door
     E('pop', 'Like+0.0', -13),                  # the early ask
     E('bell', 'subscribe+0.05', -19, 0.3),
@@ -779,12 +778,10 @@ events = [
     E('snore', 'passes+0.5', -13, 0.3),
     E('whoosh', 'faster+0.1', -14),
     E('whoosh', 'faster#1+0.1', -12),
-    E('tick', 'after+0.0', -14),
     E('bell', 'twelve+0.2', -18, 0.3),          # the stopwatch
     E('pop', 'air#1+0.1', -14),                 # up
     E('pop', 'gravity+0.05', -14),              # down
     E('bloop', 'two+0.0', -14),
-    E('flick', 'skyscraper-0.6', -13),
     E('sparkle', 'squirrel+0.1', -17),
     E('squeak', 'walk+0.0', -14),               # it walks away
     E('boing', 'wakes+0.05', -14),

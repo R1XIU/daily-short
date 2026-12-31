@@ -219,7 +219,7 @@ function shots(): Shot[] {
     {
       id: 'scale: ten km', a: N.scale, b: N.out, look: SCALE_L, hand: 0.7,
       cam: path(SCALE, [[N.scale, [0.4, 3.1, 7.6], [0.02, 2.75, -0.8], 50], [N.out, [0.05, 3.5, 6.9], [0.02, 3.2, -0.8], 50]]),
-      act: (t, f) => { f.world.scale({ t, px: -0.5 + 0.42 * (t - N.scale) }); const u = remap(t, W.ten, N.out + 0.4); air(f, t, 'otto', SCALE, 0.0, 4.3 - 1.0 * u * u - 0.25 * u, -0.45, 0.9 + 1.2 * u, { face: 'worried', arms: 'flail', phase: t, walk: t * 2 }, 0.44); },
+      act: (t, f) => { f.world.scale({ t, px: -0.5 + 0.42 * (t - N.scale) }); const u = remap(t, W.ten, N.out + 0.4); air(f, t, 'otto', SCALE, 0.0, 4.3 - 1.0 * u * u - 0.25 * u, -0.45, 0.9 + 1.2 * u, { face: 'worried', arms: 'flail', phase: t, walk: t * 2 }, 0.44); f.world.label({ text: 'THIN AIR', pos: P(SCALE, 0.35, 5.1, -0.3), k: LBL(t, W.thin), size: 0.22 }); },
     },
     {
       id: 'sky: out cold', a: N.out, b: N.fast, look: SKY_L, hand: 0.8,
@@ -262,14 +262,14 @@ function shots(): Shot[] {
     {
       id: 'sky: squirrel', a: N.sq, b: N.park, look: SKY2_L, hand: 0.9,
       cam: path(SKY, [[N.sq, [0.5, 2.9, 4.4], [0.0, 2.75, 0], 50], [N.park, [-0.1, 2.8, 3.9], [0.0, 2.7, 0], 50]]),
-      act: (t, f) => { f.world.sky({ t, alt: 34, v: 4, streaks: 0.3, geese: 5 }); kite(f, t, SKY, 0, 2.85, 0, 1.75); },
+      act: (t, f) => { f.world.sky({ t, alt: 34, v: 4, streaks: 0.3, geese: 5, extras: 4 }); kite(f, t, SKY, 0, 2.85, 0, 1.75); },
     },
     {
       id: 'park: it lands', a: N.park, b: N.wake, look: PARK_L, hand: 0.8,
       cam: path(PARK, [[N.park, [-0.5, 2.3, 6.2], [0.0, 2.3, -1.0], 52], [W.walk, [0.0, 1.8, 5.4], [0.1, 1.7, -1.0], 52], [N.wake, [0.3, 1.7, 5.3], [0.1, 1.65, -1.0], 52]]),
       act: (t, f) => {
         f.world.park({ t }); const l = W.fall + 0.55, u = remap(t, N.park, l);
-        if (t < l) kite(f, t, PARK, 0.35 * Math.sin(t * 2.2), lerp(4.9, 1.2, u), 0.3, 1.25); else { const w = t > W.walk - 0.1; f.world.squirrel({ pos: P(PARK, w ? 0.1 + 0.75 * (t - W.walk + 0.1) : 0.1, 0.4 * Math.exp(-(t - l) * 5) * Math.abs(Math.sin((t - l) * 9)), 0.4), mood: w ? ((t * 5) % 1 < 0.5 ? 'walkA' : 'walkB') : 'happy', size: 1.3, sy: 1 - 0.25 * Math.exp(-(t - l) * 7), rz: wag(t, 8) }); burst(f, t, l, P(PARK, 0.1, 0.3, 0.5), 0.8, 10, 0.9); }
+        if (t < l) kite(f, t, PARK, -0.3 + 0.25 * Math.sin(t * 2.2), lerp(4.9, 1.2, u), 0.3, 1.25); else { const w = t > W.walk - 0.1; f.world.squirrel({ pos: P(PARK, w ? -0.3 + 0.9 * (t - W.walk + 0.1) : -0.3, 0.4 * Math.exp(-(t - l) * 5) * Math.abs(Math.sin((t - l) * 9)), 0.4), mood: w ? ((t * 5) % 1 < 0.5 ? 'walkA' : 'walkB') : 'happy', size: 1.3, sy: 1 - 0.25 * Math.exp(-(t - l) * 7), rz: wag(t, 8) }); burst(f, t, l, P(PARK, -0.3, 0.3, 0.5), 0.8, 10, 0.9); }
       },
     },
     // ------------------------------------------------ he wakes; water?
@@ -309,7 +309,7 @@ function shots(): Shot[] {
       id: 'sky: the bomber', a: N.bomb, b: N.pine, look: NIGHT_L(0), hand: 1.0,
       cam: path(SKY, [[N.bomb, [-0.6, 2.6, 7.2], [0.1, 3.4, -1.0], 52], [W.jumped, [-0.2, 2.8, 6.4], [0.1, 3.2, -1.0], 52], [N.pine, [0.3, 3.2, 5.6], [0.05, 2.6, 0], 52]]),
       act: (t, f) => {
-        const u = t - N.bomb, j = W.jumped - 0.05, bx = -0.35 + 0.2 * u; f.world.sky({ t, alt: 60, v: 5, streaks: 0.35, clouds: 0.7, bomber: { pos: V(bx, 4.4 + 0.25 * Math.max(0, t - j), -1.2), rz: -0.06 + 0.03 * Math.sin(t * 3) } }); f.world.label({ text: '1944', pos: P(SKY, 0.0, 5.5 - 0.1 * u, -0.6), k: LBL(t, N.bomb + 0.3) * (1 - remap(t, W.five - 0.4, W.five - 0.1)), size: 0.3 });
+        const u = t - N.bomb, j = W.jumped - 0.05, bx = -0.35 + 0.2 * u; f.world.sky({ t, alt: 60, v: 5, streaks: 0.35, clouds: 0.8, extras: 0, bomber: { pos: V(bx, 4.4 + 0.25 * Math.max(0, t - j), -1.2), rz: -0.06 + 0.03 * Math.sin(t * 3) } }); f.world.label({ text: '1944', pos: P(SKY, 0.0, 5.5 - 0.1 * u, -0.6), k: LBL(t, N.bomb + 0.3) * (1 - remap(t, W.five - 0.4, W.five - 0.1)), size: 0.3 });
         if (t > j) { const k = Math.min(1, (t - j) / 1.4); f.world.airman({ pos: P(SKY, lerp(-0.35, 0.1, k), lerp(4.1, 2.45, k * k) + 0.06 * Math.sin(t * 3), 0.1), mood: (t * 6) % 1 < 0.5 ? 'fall' : 'fallB', size: lerp(0.8, 1.6, k), rz: -0.5 + 0.35 * Math.sin(t * 2.4), mid: true }); }
       },
     },
@@ -321,18 +321,18 @@ function shots(): Shot[] {
     {
       id: 'woods: his leg', a: N.leg, b: N.diver, look: WNIGHT_L, hand: 0.7,
       cam: path(WOODS, [[N.leg, [0.1, 1.9, 5.0], [0.05, 1.3, -0.6], 54], [N.diver, [-0.2, 1.8, 4.7], [0.05, 1.22, -0.4], 54]]),
-      act: (t, f) => { f.world.woods({ t, night: true }); f.world.airman({ pos: P(WOODS, 0.1, 0.2 + (t > W.thats ? 0.04 * Math.abs(Math.sin(t * 8)) : 0), 0.62), mood: 'sit', size: 1.45, rz: wag(t, 4) }); f.world.label({ text: 'OW', pos: P(WOODS, 0.75, 1.75, 0.6), k: LBL(t, W.leg), size: 0.24 }); },
+      act: (t, f) => { f.world.woods({ t, night: true }); f.world.airman({ pos: P(WOODS, 0.1, 0.2 + (t > W.thats ? 0.04 * Math.abs(Math.sin(t * 8)) : 0), 0.62), mood: 'sit', size: 1.45, rz: wag(t, 4) }); f.world.label({ text: 'OW', pos: P(WOODS, -0.72, 1.85, 0.6), k: LBL(t, W.leg), size: 0.24 }); },
     },
     // ------------------------------------------------ 2016, on purpose
     {
       id: 'sky: on purpose', a: N.diver, b: N.net, look: SKY2_L, hand: 1.0,
       cam: path(SKY, [[N.diver, [0.6, 3.3, 5.4], [0.05, 2.75, 0], 52], [N.net, [0.1, 3.1, 4.7], [0.0, 2.65, 0], 52]]),
-      act: (t, f) => { f.world.sky({ t, alt: 40, v: 11, streaks: 0.8, plane: { pos: V(-1.4 + 0.55 * (t - N.diver), 5.1, -3.5), rz: 0.04 } }); const b = t > W.purpose - 0.1; f.world.diver({ pos: P(SKY, 0.02 + 0.08 * Math.sin(t * 2), 2.65 + 0.07 * Math.sin(t * 3), 0.1), mood: b ? 'cheer' : (t * 6) % 1 < 0.5 ? 'fall' : 'fallB', size: 1.75, rz: 0.25 * Math.sin(t * 2.2), mid: true }); f.world.label({ text: '2016', pos: P(SKY, 0.78, 3.95, 0), k: LBL(t, N.diver + 0.3), size: 0.26 }); },
+      act: (t, f) => { f.world.sky({ t, alt: 40, v: 11, streaks: 0.8, plane: { pos: V(-1.4 + 0.55 * (t - N.diver), 5.1, -3.5), rz: 0.04 } }); const b = t > W.purpose - 0.1; f.world.diver({ pos: P(SKY, 0.02 + 0.08 * Math.sin(t * 2), 2.65 + 0.07 * Math.sin(t * 3), 0.1), mood: b ? 'cheer' : (t * 6) % 1 < 0.5 ? 'fall' : 'fallB', size: 1.75, rz: 0.25 * Math.sin(t * 2.2), mid: true }); f.world.label({ text: '2016', pos: P(SKY, 0.66, 3.95, 0), k: LBL(t, N.diver + 0.3), size: 0.26 }); },
     },
     {
       id: 'net: caught', a: N.net, b: N.recap, look: NET_L, hand: 0.8,
       cam: (t) => shake(path(NET, [[N.net, [0.5, 3.4, 6.2], [0.0, 2.35, -1.2], 54], [N.recap, [0.1, 3.0, 5.6], [0.0, 2.05, -1.2], 54]])(t), t, W.net - 0.1, 0.08, 3),
-      act: (t, f) => { const l = W.net - 0.1, e = t - l, sag = e > 0 ? 0.35 + 0.75 * Math.exp(-e * 2.6) * Math.cos(e * 9) : 0; f.world.net({ t, sag }); const y = e < 0 ? lerp(5.4, 1.75, remap(t, N.net, l) ** 1.6) : 1.5 - sag + 0.05; f.world.diver({ pos: P(NET, 0, y, -1.45), mood: e < 0 ? 'fall' : 'cheer', size: 1.45, rz: e < 0 ? 0.3 : wag(t, 5, 0.05) }); burst(f, t, l, P(NET, 0, 2.0, -0.6), 1, 14, 1.4); },
+      act: (t, f) => { const l = W.net - 0.1, e = t - l, sag = e > 0 ? 0.35 + 0.75 * Math.exp(-e * 2.6) * Math.cos(e * 9) : 0; f.world.net({ t, sag }); const y = e < 0 ? lerp(4.7, 1.75, remap(t, N.net, l) ** 1.6) : 1.5 - sag + 0.05; f.world.diver({ pos: P(NET, 0, y, -1.45), mood: e < 0 ? 'fall' : 'cheer', size: 1.45, rz: e < 0 ? 0.3 : wag(t, 5, 0.05) }); burst(f, t, l, P(NET, 0, 1.75, -1.0), 1, 16, 2.4); },
     },
     // ------------------------------------------------ so: the ground wins; the backpack
     {
@@ -348,12 +348,12 @@ function shots(): Shot[] {
     {
       id: 'sky: check', a: N.check, b: N.who, look: SKY2_L, hand: 0.9,
       cam: path(SKY, [[N.check, [0.4, 3.0, 5.0], [0.05, 2.6, 0], 52], [N.who, [0.1, 3.0, 5.0], [0.05, 2.75, 0], 52]]),
-      act: (t, f) => { f.world.sky({ t, alt: 12, v: 9, streaks: 0.6 }); air(f, t, 'otto', SKY, -0.5, 2.4, 0, 0.1, { face: t > W.your ? 'shock' : 'worried', arms: 'grope', look: t > W.your ? 0.9 : 0, turn: t > W.your ? 0.5 : 0, walk: t * 1.5 }); kite(f, t, SKY, 0.95, 3.0, 0.1, 1.2); },
+      act: (t, f) => { f.world.sky({ t, alt: 12, v: 9, streaks: 0.6, extras: 2 }); air(f, t, 'otto', SKY, -0.5, 2.4, 0, 0.1, { face: t > W.your ? 'shock' : 'worried', arms: 'grope', look: t > W.your ? 0.9 : 0, turn: t > W.your ? 0.5 : 0, walk: t * 1.5 }); kite(f, t, SKY, 0.95, 3.0, 0.1, 1.2); },
     },
     {
       id: 'sky: who is wearing it', a: N.who, b: W.end + 0.01, look: SKY2_L, hand: 0.7,
       cam: path(SKY, [[N.who, [0.1, 3.0, 5.0], [0.05, 2.75, 0], 52], [N.who + 0.55, [0.2, 3.3, 7.0], [0.0, 3.3, 0], 52], [W.end, [-0.2, 3.3, 6.7], [0.0, 3.25, 0], 52]]),
-      act: (t, f) => { const o = N.who + 0.25, k = easeOutCubic(remap(t, o, o + 0.45)), s = 0.09 * Math.sin(t * 2.2); f.world.sky({ t: t, alt: 11, v: 3, streaks: 0.2, chute: { pos: V(0 + s, 4.7, 0), k, rz: s * 0.6 } }); if (k < 0.05) { air(f, t, 'otto', SKY, -0.5, 2.4, 0, 0.1, { face: 'shock', arms: 'grope', look: 0.9, turn: 0.5, walk: t * 1.5 }); kite(f, t, SKY, 0.95, 3.0, 0.1, 1.2); } else { f.world.squirrel({ pos: P(SKY, s * 0.8, 2.72, 0.12), mood: 'hang', size: 1.05, rz: s }); f.put('otto', P(SKY, s * 0.5, 1.15, 0.05), { face: t > W.whos + 0.3 ? 'smirk' : 'laugh', arms: 'up', walk: undefined, phase: 0 }, false, { blob: false, sx: 0.85, sy: 0.85, roll: s * 1.4 }); burst(f, t, o + 0.05, P(SKY, 0, 4.6, 0.6), 1, 14, 1.7); } },
+      act: (t, f) => { const o = N.who + 0.25, k = easeOutCubic(remap(t, o, o + 0.45)), s = 0.09 * Math.sin(t * 2.2); f.world.sky({ t: t, alt: 11, v: 3, streaks: 0.2, extras: 2, chute: { pos: V(0 + s, 4.7, 0), k, rz: s * 0.6 } }); if (k < 0.05) { air(f, t, 'otto', SKY, -0.5, 2.4, 0, 0.1, { face: 'shock', arms: 'grope', look: 0.9, turn: 0.5, walk: t * 1.5 }); kite(f, t, SKY, 0.95, 3.0, 0.1, 1.2); } else { f.world.squirrel({ pos: P(SKY, s * 0.8, 2.72, 0.12), mood: 'hang', size: 1.05, rz: s }); f.put('otto', P(SKY, s * 0.5, 1.15, 0.05), { face: t > W.whos + 0.3 ? 'smirk' : 'laugh', arms: 'up', walk: undefined, phase: 0 }, false, { blob: false, sx: 0.85, sy: 0.85, roll: s * 1.4 }); burst(f, t, o + 0.05, P(SKY, 0, 4.6, 0.6), 1, 14, 1.7); } },
     },
   ];
   joinAt(S, 'sky: push', N.stop, 0.4);

@@ -8,7 +8,7 @@ import { SpaceSky } from './sky';
 export * from './places';
 
 export interface Label { text: string; pos: THREE.Vector3; k: number; size?: number; dim?: number }
-const LABELS: [string, string][] = [['zzz', PAL.mint], ['FROM A PLANE', PAL.butter], ['SAME SPEED', PAL.coral], ['1944', PAL.butter], ['OW', PAL.coral], ['2016', PAL.mint], ['CONCRETE-ISH', PAL.butter]];
+const LABELS: [string, string][] = [['zzz', PAL.mint], ['FROM A PLANE', PAL.butter], ['SAME SPEED', PAL.coral], ['1944', PAL.butter], ['OW', PAL.coral], ['THIN AIR', PAL.mint], ['2016', PAL.mint], ['CONCRETE-ISH', PAL.butter]];
 const labelW = (s: string) => s.length * 0.66 + 1.0;
 
 export function buildWorld(scene: THREE.Scene) {

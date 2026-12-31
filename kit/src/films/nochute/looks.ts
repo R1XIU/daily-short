@@ -33,18 +33,18 @@ const BASE: Look = {
   snow: 0.8, snowSpeed: 0.5, snowColor: '#f4f8ff', snowSize: 0.7,
 };
 const IN: Look = { ...BASE, hemiSky: '#fff2e4', hemiGround: '#d8a890', hemi: 0.95, envKind: 'glow', env: 0.6, key: 1.6, keyColor: '#fff0d4', keyDir: dir(-0.35, 0.75, 0.85), fog: '#cfe4f8', fogDensity: 0, clear: '#cfe4f8', tint: [1.0, 0.98, 0.95], grade: { ...BASE.grade, exposure: 0.6 }, shadow: [0, -0.5, 7, 1.5], snow: 0.06, snowSpeed: 0.05, snowColor: '#fff0c8', snowSize: 0.3, sky: SKY };
-const AIR: Look = { ...IN, hemiSky: '#eaf4ff', hemiGround: '#d0d0dc', key: 1.65, keyColor: '#fff2dc', fog: '#a8cce8', fogDensity: 0.0042, clear: '#a8cce8', sky: { ...SKY, top: '#3c7cc8', bottom: '#d8e8f0' }, grade: { ...BASE.grade, exposure: 0.55 } };
-export const SKY_L: Look = { ...AIR, shadow: [0, 0, 8, 1.5], sky: { ...AIR.sky, top: '#3468b8', bottom: '#c0dcf0' } };
-export const SKY2_L: Look = { ...AIR, shadow: [0, 0, 8, 1.5], fogDensity: 0.005, fog: '#d0d8e0', clear: '#d0d8e0', keyColor: '#ffe8c8', sky: { ...AIR.sky, top: '#5ca0dc', bottom: '#f4e4cc' } };
+const AIR: Look = { ...IN, hemiSky: '#eaf4ff', hemiGround: '#d0d0dc', key: 1.65, keyColor: '#fff2dc', fog: '#a8cce8', fogDensity: 0.0022, clear: '#a8cce8', sky: { ...SKY, top: '#3c7cc8', bottom: '#d8e8f0' }, grade: { ...BASE.grade, exposure: 0.48 } };
+export const SKY_L: Look = { ...AIR, shadow: [0, 0, 8, 1.5], sky: { ...AIR.sky, top: '#2c60b8', bottom: '#8cc4ec' } };
+export const SKY2_L: Look = { ...AIR, shadow: [0, 0, 8, 1.5], fogDensity: 0.0026, fog: '#b8d4e4', clear: '#b8d4e4', keyColor: '#ffe8c8', sky: { ...AIR.sky, top: '#3c88d8', bottom: '#f4dcb8' } };
 export const NIGHT_L = (x: number): Look => ({ ...IN, hemiSky: '#c8ccfc', hemiGround: '#a890b8', hemi: 1.0, key: 1.35, keyColor: '#ffdcc0', fog: '#6870b0', fogDensity: 0.007, clear: '#6870b0', shadow: [x, -1, 8, 1.5], sky: { ...SKY, top: '#38449c', bottom: '#a090cc', stars: 0.8 }, grade: { ...BASE.grade, exposure: 0.74 } });
 export const CABIN_L: Look = { ...IN, shadow: [700, -0.5, 7, 1.5] };
 export const SCALE_L: Look = { ...AIR, shadow: [1100, -0.5, 7, 1.5], fogDensity: 0.002, sky: { ...AIR.sky, top: '#3464b4', bottom: '#e4ecec' } };
 export const TOWER_L: Look = { ...AIR, shadow: [1500, 0, 8, 1.5], fogDensity: 0.012, fog: '#e4d4d4', clear: '#e4d4d4', keyColor: '#ffe4c0', sky: { ...AIR.sky, top: '#6c9cd8', bottom: '#f8d8c0' } };
 export const PARK_L: Look = { ...AIR, shadow: [1900, -1, 8, 1.5], keyColor: '#ffeccc', fogDensity: 0.004 };
 export const LAKE_L: Look = { ...AIR, shadow: [2300, -1, 8, 1.5], sky: { ...AIR.sky, top: '#6ca4d8', bottom: '#fce4d0' } };
-export const WOODS_L: Look = { ...AIR, hemiGround: '#c8d0ec', shadow: [2700, -1, 8, 1.5], key: 1.45, fog: '#ccd8ec', fogDensity: 0.012, clear: '#ccd8ec', sky: { ...AIR.sky, top: '#8cb0d8', bottom: '#e8e4ec' }, grade: { ...BASE.grade, exposure: 0.52 } };
-export const WNIGHT_L: Look = { ...NIGHT_L(2700), hemiGround: '#a8a8d8', fogDensity: 0.012 };
-export const NET_L: Look = { ...AIR, hemiGround: '#e8b498', keyColor: '#ffe4bc', shadow: [3100, -1, 8, 1.5], fog: '#f0d0b0', fogDensity: 0.004, clear: '#f0d0b0', sky: { ...AIR.sky, top: '#5c98d4', bottom: '#fcdcb4' }, grade: { ...BASE.grade, exposure: 0.54 } };
+export const WOODS_L: Look = { ...AIR, hemiGround: '#c8d0ec', shadow: [2700, -1, 8, 1.5], key: 1.45, fog: '#ccd8ec', fogDensity: 0.012, clear: '#ccd8ec', sky: { ...AIR.sky, top: '#8cb0d8', bottom: '#e8e4ec' }, grade: { ...BASE.grade, exposure: 0.46 } };
+export const WNIGHT_L: Look = { ...NIGHT_L(2700), hemiGround: '#8c90cc', hemi: 0.75, key: 0.95, fogDensity: 0.012, grade: { ...BASE.grade, exposure: 0.62 } };
+export const NET_L: Look = { ...AIR, hemiGround: '#e8b498', keyColor: '#ffe4bc', shadow: [3100, -1, 8, 1.5], fog: '#f0d0b0', fogDensity: 0.004, clear: '#f0d0b0', sky: { ...AIR.sky, top: '#5c98d4', bottom: '#fcdcb4' }, grade: { ...BASE.grade, exposure: 0.48 } };
 /** The film-wide trim (the tunnel film's, already measured against the references). */
 export const TRIM: Partial<Grade> = { exposure: 0.70, gamma: 2.35, lift: 0.07, contrast: 1.35, sat: 0.84, gain: 1.15 };
 
