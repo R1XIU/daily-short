@@ -8,7 +8,9 @@ FILM=${FILM:-jupiter}; ID=${ID:-Jupiter}
 export REMOTION_GL=${REMOTION_GL:-swangle}
 export REMOTION_BROWSER=${REMOTION_BROWSER:-/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell}
 cd "$(dirname "$0")/../.."
-N=$(FILM=$FILM node -e "const w=require('./src/films/'+process.env.FILM+'/words.json');console.log(Math.round((w[w.length-1].e+0.45)*30))")
+# the film's own length (a payoff can run on after the last word); the words' end only if that can't be read
+N=$(FILM=$FILM node scripts/local/cutlist.mjs 2>/dev/null | sed -n 's/^live: \([0-9]*\) frames.*/\1/p')
+[ -n "$N" ] || N=$(FILM=$FILM node -e "const w=require('./src/films/'+process.env.FILM+'/words.json');console.log(Math.round((w[w.length-1].e+0.45)*30))")
 mkdir -p out/$FILM/parts_$NAME
 : > out/$FILM/parts_$NAME/list.txt
 for ((a=0; a<N; a+=300)); do
