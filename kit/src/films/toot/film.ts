@@ -159,7 +159,7 @@ const W = {
   fart: at('fart'), you1: at('you', 1), breathe: at('breathe'), poor: at('Poor'), holds: at('holds'), like: at('Like'), sub: at('subscribe'), loses: at('loses'), see: at('See'), liter: at('liter'), some: at('Some'), the0: at('The'), dinner: at('dinner'), nearly: at('Nearly'), smell: at('smell'), the1: at('The', 1), stink: at('stink'), less: at('less'),
   so0: at('So'), go0: at('go'), first: at('First'), waits: at('waits'), your: at('Your'), swells: at('swells'), hurts: at('hurts'), then: at('Then'), leaks: at('leaks'), it0: at('It'), rides: at('rides'), and1: at('and', 2), breathe1: at('breathe', 1), docs: at('Doctors'), they: at('They'), test: at('test'), to: at('to', 1), surely: at('Surely'), forever: at('forever'),
   nope: at('Nope'), when: at('When'), asleep: at('asleep'), relax: at('relax'), and2: at('And'), goes: at('goes'), its: at("It's"), plane: at('plane'), the2: at('The', 2), drops: at('drops'), grows: at('grows'), third: at('third'), sci: at('Scientists'), advice: at('advice'), just: at('Just'), go1: at('go', 1), and3: at('And', 1), fed: at('fed'), measured: at('measured'),
-  they1: at('They', 1), fire: at('fire'), so1: at('So', 1), fart1: at('fart', 1), you5: at('You'), sore: at('sore'), gets: at('gets'), so2: at('So', 2), outside: at('outside'), let2: at('let', 1), go3: at('go', 3), and4: at('And', 2), dog: at('dog'), end: WORDS[WORDS.length - 1].e + 1.0,
+  they1: at('They', 1), fire: at('fire'), so1: at('So', 1), fart1: at('fart', 1), you5: at('You'), sore: at('sore'), gets: at('gets'), so2: at('So', 2), outside: at('outside'), let2: at('let', 1), go3: at('go', 3), and4: at('And', 2), dog: at('dog'), end: WORDS[WORDS.length - 1].e + 1.75,
 };
 export const DURATION = W.end;
 const L = 0.08; // a cut lands this long before its word
@@ -199,7 +199,7 @@ function shots(): Shot[] {
     {
       id: 'lib: out of his mouth', a: N.out, b: N.poor, look: LIB_L, hand: 0.9,
       cam: path(LIB, [[N.out, [-0.3, 1.7, 3.6], [0.0, 1.62, 0], 50], [N.poor, [0.0, 1.7, 3.3], [0.0, 1.62, 0], 50]]),
-      act: (t, f) => { f.world.lib({ t }); f.put('otto', P(LIB, -0.38, 0, 0.1), { face: 'blow', arms: 'down', look: 0.8, turn: 0.4 }); puffOut(f, t, W.breathe - 0.3, 0, P(LIB, -0.05, 1.32, 0.3), P(LIB, 0.42, 1.82, 0.35), 0.6, 0.7); puffOut(f, t, W.breathe + 0.05, 1, P(LIB, -0.05, 1.32, 0.25), P(LIB, 0.22, 2.35, 0.1), 0.6, 0.4, 'wink'); },
+      act: (t, f) => { f.world.lib({ t }); f.put('otto', P(LIB, -0.38, 0, 0.1), { face: 'neutral', arms: 'down', look: 0.8, turn: 0.4, talk: t > W.breathe - 0.35 ? 4 : undefined }); puffOut(f, t, W.breathe - 0.3, 0, P(LIB, -0.05, 1.32, 0.3), P(LIB, 0.42, 1.82, 0.35), 0.6, 0.7); puffOut(f, t, W.breathe + 0.05, 1, P(LIB, -0.05, 1.32, 0.25), P(LIB, 0.22, 2.35, 0.1), 0.6, 0.4, 'wink'); },
     },
     {
       id: 'lib: poor otto', a: N.poor, b: N.ask, look: LIB_L, hand: 0.7,
@@ -216,7 +216,7 @@ function shots(): Shot[] {
     {
       id: 'clinic: a liter', a: N.liter, b: N.air, look: CLINIC_L, hand: 0.7,
       cam: path(CLINIC, [[N.liter, [0.9, 2.2, 5.4], [0.3, 2.1, -0.4], 52], [N.air, [0.5, 2.1, 4.8], [0.3, 1.95, -0.4], 52]]),
-      act: (t, f) => { f.world.clinic({ t, liter: remap(t, N.liter - 0.1, W.liter + 0.7) }); f.put('mabel', P(CLINIC, -0.55, 0, 0.2), { face: 'neutral', arms: 'point', look: 0.8, talk: talk(t) }); burst(f, t, W.liter + 0.5, P(CLINIC, 0.95, 2.6, 0.1), 0.8, 12, 0.9); },
+      act: (t, f) => { f.world.clinic({ t, liter: remap(t, N.liter - 0.1, W.liter + 0.7) }); f.put('mabel', P(CLINIC, -0.55, 0, 0.2), { face: 'neutral', arms: 'point', look: 0.8, talk: talk(t) }); burst(f, t, W.liter + 0.5, P(CLINIC, 0.95, 2.0, 0.2), 0.8, 12, 0.9); },
     },
     {
       id: 'gut: air', a: N.air, b: N.diner, look: GUT_L, hand: 0.8,
@@ -226,12 +226,12 @@ function shots(): Shot[] {
     {
       id: 'gut: the diner', a: N.diner, b: N.jars, look: GUT_L, hand: 0.7,
       cam: path(GUT, [[N.diner, [0.7, 2.1, 5.4], [0.0, 2.1, -0.4], 52], [W.dinner, [-0.2, 1.9, 4.6], [-0.1, 1.85, -0.4], 52], [N.jars, [-0.4, 2.0, 4.8], [-0.1, 2.1, -0.4], 52]]),
-      act: (t, f) => { f.world.gut({ t, diner: true, cheer: t > W.dinner + 0.5 }); for (let i = 0; i < 4; i++) puffOut(f, t, W.dinner - 0.5 + i * 0.28, i, P(GUT, -1.1 + i * 0.75, 1.75, -0.4), P(GUT, -0.95 + i * 0.62, 2.85 + 0.35 * (i % 2), -0.5), 1.0, 0.5, i % 2 ? 'wide' : 'calm', i === 2 ? 0 : 1); },
+      act: (t, f) => { f.world.gut({ t, diner: true, cheer: t > W.dinner + 0.5 }); for (let i = 0; i < 4; i++) puffOut(f, t, W.dinner - 0.5 + i * 0.28, i, P(GUT, -1.1 + i * 0.75, 1.75, -0.4), P(GUT, -0.95 + i * 0.62, 2.5 + 0.3 * (i % 2), -0.5), 1.0, 0.5, i % 2 ? 'wide' : 'calm', i === 2 ? 0 : 1); },
     },
     {
       id: 'jars: no smell', a: N.jars, b: N.bad, look: JARS_L, hand: 0.7,
       cam: path(JARS, [[N.jars, [-0.6, 3.1, 6.3], [0.0, 3.1, -1.0], 54], [N.bad, [0.0, 3.1, 5.6], [0.1, 3.1, -1.0], 54]]),
-      act: (t, f) => { f.world.jars({ t, big: 0 }); f.put('mabel', P(JARS, -0.75, 0.55, 0.3), { face: 'smug', arms: 'raise', look: 0.5 }, false, { blob: false }); f.world.label({ text: 'NO SMELL', pos: P(JARS, 0.1, 4.5, -0.3), k: LBL(t, W.smell - 0.25), size: 0.26 }); },
+      act: (t, f) => { f.world.jars({ t, big: 0 }); f.put('mabel', P(JARS, -0.72, 0, 0.1), { face: 'smug', arms: 'raise', look: 0.5 }); f.world.label({ text: 'NO SMELL', pos: P(JARS, 0.1, 4.5, -0.3), k: LBL(t, W.smell - 0.25), size: 0.26 }); },
     },
     {
       id: 'jars: the stinker', a: N.bad, b: N.where, look: JARS_L, hand: 0.7,
@@ -258,17 +258,17 @@ function shots(): Shot[] {
     {
       id: 'vein: it leaks', a: N.leak, b: N.ride, look: VEIN_L, hand: 0.8,
       cam: path(VEIN, [[N.leak, [-0.9, 2.6, 5.0], [-0.5, 2.6, -1.4], 52], [N.ride, [-0.2, 2.5, 5.4], [-0.1, 2.3, -1.2], 52]]),
-      act: (t, f) => { const u = easeInOutCubic(remap(t, W.leaks - 0.3, W.leaks + 0.7)); f.world.vein({ t, hole: true, raft: P(V(0, 0, 0), -0.1, 0.75, 0.1) }); f.world.gas(0, 0, { pos: P(VEIN, lerp(-0.95, -0.1, u), lerp(2.75, 1.35, u) + 0.5 * Math.sin(Math.PI * u), lerp(-2.5, 0.15, u)), mood: u < 0.15 ? 'push' : u < 0.95 ? 'wide' : 'grin', size: lerp(0.75, 0.95, u), rz: wag(t, 9, 0.06) }); f.world.gas(1, 1, { pos: P(VEIN, -0.95, 2.75, -2.55), mood: 'wide', size: 0.6 * remap(t, W.leaks + 0.2, W.leaks + 0.5) + 0.01 }); },
+      act: (t, f) => { const u = easeInOutCubic(remap(t, W.leaks - 0.3, W.leaks + 0.7)); f.world.vein({ t, hole: true, raft: P(V(0, 0, 0), -0.1, 1.1, 0.1) }); f.world.gas(0, 0, { pos: P(VEIN, lerp(-1.0, -0.1, u), lerp(3.25, 1.85, u) + 0.5 * Math.sin(Math.PI * u), lerp(-2.5, 0.15, u)), mood: u < 0.15 ? 'push' : u < 0.95 ? 'wide' : 'grin', size: lerp(0.75, 0.95, u), rz: wag(t, 9, 0.06) }); f.world.gas(1, 1, { pos: P(VEIN, -1.0, 3.25, -2.55), mood: 'wide', size: 0.6 * remap(t, W.leaks + 0.2, W.leaks + 0.5) + 0.01 }); },
     },
     {
       id: 'vein: the ride', a: N.ride, b: N.bye, look: VEIN_L, hand: 1.0,
       cam: path(VEIN, [[N.ride, [0.5, 2.3, 5.6], [0.0, 2.3, -0.6], 54], [N.bye, [-0.2, 2.2, 5.0], [0.0, 2.15, -0.6], 54]]),
-      act: (t, f) => { const y = 0.1 * Math.sin(t * 5); f.world.vein({ t, go: 2.2, raft: P(V(0, 0, 0), 0.05, 0.85 + y, 0.2) }); f.world.gas(0, 0, { pos: P(VEIN, -0.02, 1.62 + y, 0.3), mood: 'wink', size: 1.15, rz: wag(t, 5, 0.08) }); f.world.gas(1, 1, { pos: P(VEIN, 0.72, 1.35 + y, 0.1), mood: 'wide', size: 0.7, rz: wag(t, 7, 0.08) }); },
+      act: (t, f) => { const y = 0.1 * Math.sin(t * 5); f.world.vein({ t, go: 2.2, raft: P(V(0, 0, 0), 0.05, 1.12 + y, 0.2) }); f.world.gas(0, 0, { pos: P(VEIN, -0.02, 1.98 + y, 0.3), mood: 'wink', size: 1.15, rz: wag(t, 5, 0.08) }); f.world.gas(1, 1, { pos: P(VEIN, 0.72, 1.72 + y, 0.1), mood: 'wide', size: 0.7, rz: wag(t, 7, 0.08) }); },
     },
     {
       id: 'lib: bye', a: N.bye, b: N.docs, look: LIB_L, hand: 0.8,
       cam: path(LIB, [[N.bye, [0.3, 1.9, 4.2], [0.05, 1.75, 0], 50], [N.docs, [0.0, 1.85, 3.9], [0.05, 1.75, 0], 50]]),
-      act: (t, f) => { f.world.lib({ t }); readers(f, t, 'read'); f.put('otto', P(LIB, -0.5, 0, 0.1), { face: 'blow', arms: 'belly', look: 0.8, turn: 0.4 }); puffOut(f, t, W.breathe1 - 0.25, 0, P(LIB, -0.15, 1.32, 0.3), P(LIB, 0.38, 1.95, 0.3), 0.6, 0.88, 'case'); f.world.label({ text: 'BYE!', pos: P(LIB, 0.42, 2.62, 0.3), k: LBL(t, W.breathe1 + 0.25), size: 0.2 }); },
+      act: (t, f) => { f.world.lib({ t }); readers(f, t, 'read'); f.put('otto', P(LIB, -0.5, 0, 0.1), { face: 'neutral', arms: 'belly', look: 0.8, turn: 0.4, talk: t > W.breathe1 - 0.3 ? 4 : undefined }); puffOut(f, t, W.breathe1 - 0.25, 0, P(LIB, -0.15, 1.32, 0.3), P(LIB, 0.38, 1.95, 0.3), 0.6, 0.88, 'case'); f.world.label({ text: 'BYE!', pos: P(LIB, 0.42, 2.62, 0.3), k: LBL(t, W.breathe1 + 0.25), size: 0.2 }); },
     },
     // ------------------------------------------------ doctors use it
     {
@@ -278,8 +278,8 @@ function shots(): Shot[] {
     },
     {
       id: 'clinic: the chart', a: N.chart, b: N.surely, look: CLINIC_L, hand: 0.7,
-      cam: path(CLINIC, [[N.chart, [0.4, 2.1, 5.6], [0.25, 1.82, -0.6], 52], [N.chart + 0.7, [-0.5, 2.8, 3.6], [-0.9, 2.85, -2.0], 52], [N.surely, [-0.7, 2.8, 3.0], [-0.95, 2.8, -2.0], 52]]),
-      act: (t, f) => { f.world.clinic({ t, blow: 1, tube: t < N.chart + 0.12 }); f.put('otto', P(CLINIC, -0.4, lerp(0, -1.4, easeInOutCubic(remap(t, N.chart, N.chart + 0.5))), 0.1), { face: 'blow', arms: 'hips', look: 0.6, turn: 0.4 }, false, { blob: false }); f.world.sci({ pos: P(CLINIC, 1.15, 0, 0.55), mood: 'shrug', size: 1.55 }); },
+      cam: path(CLINIC, [[N.chart, [0.4, 2.1, 5.6], [0.25, 1.82, -0.6], 52], [N.chart + 0.7, [-0.5, 2.7, 4.0], [-0.85, 2.55, -2.0], 52], [N.surely, [-0.7, 2.7, 3.7], [-0.88, 2.55, -2.0], 52]]),
+      act: (t, f) => { f.world.clinic({ t, blow: 1 }); f.put('otto', P(CLINIC, -0.4, 0, 0.1), { face: 'blow', arms: 'hips', look: -0.6, turn: 0.4 }); f.world.sci({ pos: P(CLINIC, 1.15, 0, 0.55), mood: 'shrug', size: 1.55 }); },
     },
     // ------------------------------------------------ forever? nope
     {
@@ -306,7 +306,7 @@ function shots(): Shot[] {
     {
       id: 'plane: it grows', a: N.drop, b: N.sci, look: PLANE_L, hand: 0.8,
       cam: path(PLANE, [[N.drop, [-0.5, 2.3, 5.2], [0.0, 1.72, -0.3], 52], [N.sci, [0.0, 2.0, 5.0], [0.0, 1.66, -0.3], 52]]),
-      act: (t, f) => { const g = remap(t, W.drops - 0.5, W.drops + 0.5), k = easeInOutCubic(remap(t, W.grows - 0.3, W.third + 0.2)); f.world.plane({ t, gauge: 1 - g, tray: true, swell: k }); row(f, t, 'bored'); f.put('otto', P(PLANE, -0.05, -0.28, 0.1), { face: k > 0.3 ? 'shock' : 'worried', arms: 'flail', phase: t * (0.4 + k) } as Pose, false, { blob: false }); f.world.belly(P(PLANE, -0.05, 0.5, 0.34), lerp(0.6, 1.05, k) * (1 + 0.02 * Math.sin(t * 15))); f.world.label({ text: '+ 1/3', pos: P(PLANE, 0.72, 2.45, 0.3), k: LBL(t, W.third), size: 0.24 }); },
+      act: (t, f) => { const g = remap(t, W.drops - 0.5, W.drops + 0.5), k = easeInOutCubic(remap(t, W.grows - 0.3, W.third + 0.2)); f.world.plane({ t, gauge: 1 - g, tray: true, swell: k }); row(f, t, 'bored'); f.put('otto', P(PLANE, -0.05, -0.28, 0.1), { face: k > 0.3 ? 'shock' : 'worried', arms: 'flail', phase: t * (0.4 + k) } as Pose, false, { blob: false }); f.world.belly(P(PLANE, -0.05, 0.5, 0.34), lerp(0.6, 1.05, k) * (1 + 0.02 * Math.sin(t * 15))); f.world.label({ text: '+ 1/3', pos: P(PLANE, 0.62, 2.5, 0.3), k: LBL(t, W.third), size: 0.19 }); },
     },
     {
       id: 'plane: advice', a: N.sci, b: N.just, look: PLANE_L, hand: 0.7,
@@ -316,7 +316,7 @@ function shots(): Shot[] {
     {
       id: 'plane: let it go', a: N.just, b: N.y69, look: PLANE_L, hand: 0.9,
       cam: (t) => shake(path(PLANE, [[N.just, [0.2, 2.2, 5.0], [0.0, 1.7, -0.3], 52], [N.y69, [-0.2, 2.2, 5.6], [0.0, 1.9, -0.3], 52]])(t), t, W.go1, 0.06, 3),
-      act: (t, f) => { const g = t > W.go1 - 0.15; f.world.plane({ t }); row(f, t, g ? 'ease' : 'bored', true); f.put('otto', P(PLANE, 0, -0.28, -0.1), { face: g ? 'laugh' : 'worried', arms: g ? 'up' : 'belly' } as Pose, false, { blob: false }); f.world.sci({ pos: P(PLANE, 0.82, 0, 0.45), mood: 'shrug', size: 1.62, rz: wag(t, 4) }); for (let i = 0; i < 6; i++) puffOut(f, t, W.go1 - 0.15 + i * 0.05, i, P(PLANE, -1.3 + i * 0.45, 0.9, 0.2), P(PLANE, -1.15 + i * 0.45, 2.95 + 0.4 * (i % 2), 0.0), 0.55, 0.55, (['grin', 'wink', 'calm'] as const)[i % 3], i % 2); },
+      act: (t, f) => { const g = t > W.go1 - 0.15; f.world.plane({ t, free: g }); row(f, t, g ? 'ease' : 'bored', true); f.put('otto', P(PLANE, 0, -0.28, -0.1), { face: g ? 'laugh' : 'worried', arms: g ? 'up' : 'belly' } as Pose, false, { blob: false }); f.world.sci({ pos: P(PLANE, 0.82, 0, 0.45), mood: 'shrug', size: 1.62, rz: wag(t, 4) }); for (let i = 0; i < 6; i++) puffOut(f, t, W.go1 - 0.15 + i * 0.05, i, P(PLANE, -1.3 + i * 0.45, 0.9, 0.2), P(PLANE, -1.15 + i * 0.45, 2.5 + 0.4 * (i % 2), 0.0), 0.55, 0.55, (['grin', 'wink', 'calm'] as const)[i % 3], i % 2); },
     },
     // ------------------------------------------------ 1969
     {
@@ -344,12 +344,12 @@ function shots(): Shot[] {
     {
       id: 'garden: let it go', a: N.garden, b: N.dog, look: GARDEN_L, hand: 0.8,
       cam: path(GARDEN, [[N.garden, [0.7, 2.1, 5.8], [0.0, 2.1, -0.6], 52], [N.dog, [0.1, 1.9, 5.2], [0.0, 1.95, -0.6], 52]]),
-      act: (t, f) => { const g = W.let2 - 0.05, o = t > g; f.world.garden({ t, wilt: easeInOutCubic(remap(t, g + 0.1, g + 0.8)) }); f.put('otto', P(GARDEN, lerp(-0.9, -0.1, easeOutCubic(remap(t, N.garden, W.outside + 0.4))), 0, 0.2), { face: o ? 'laugh' : 'determined', arms: o ? 'up' : 'belly', walk: t < W.outside + 0.3 ? t * 2.4 : undefined, squash: o ? 1 + 0.03 * Math.sin(t * 20) : 1 } as Pose); for (let i = 0; i < 5; i++) puffOut(f, t, g + i * 0.1, i, P(GARDEN, 0.1, 0.7, 0.0), P(GARDEN, 0.55 + 0.25 * (i % 3), 1.5 + i * 0.5, -0.2), 0.7, 0.62, (['grin', 'wink', 'case', 'calm', 'grin'] as const)[i], i % 2); f.world.dog({ pos: P(GARDEN, 0.95, 0, 0.7), mood: o ? 'peg' : 'sit', size: 0.9, flip: true, rz: wag(t, 5) }); },
+      act: (t, f) => { const g = W.let2 - 0.05, o = t > g; f.world.garden({ t, wilt: easeInOutCubic(remap(t, g + 0.1, g + 0.8)) }); f.put('otto', P(GARDEN, lerp(-0.9, -0.1, easeOutCubic(remap(t, N.garden, W.outside + 0.4))), 0, 0.2), { face: o ? 'laugh' : 'determined', arms: o ? 'up' : 'belly', walk: t < W.outside + 0.3 ? t * 2.4 : undefined, squash: o ? 1 + 0.03 * Math.sin(t * 20) : 1 } as Pose); for (let i = 0; i < 5; i++) puffOut(f, t, g + i * 0.1, i, P(GARDEN, 0.1, 0.7, 0.0), P(GARDEN, [0.45, 0.95, 0.15, 0.75, 1.1][i], [2.15, 2.55, 2.85, 3.3, 1.85][i], -0.2), 0.7, 0.62, (['grin', 'wink', 'case', 'calm', 'grin'] as const)[i], i % 2); f.world.dog({ pos: P(GARDEN, 0.95, 0, 0.7), mood: o ? 'peg' : 'sit', size: 0.9, flip: true, rz: wag(t, 5) }); },
     },
     {
       id: 'garden: the dog', a: N.dog, b: W.end + 0.01, look: GARDEN_L, hand: 0.6,
       cam: path(GARDEN, [[N.dog, [-0.4, 1.9, 5.0], [0.05, 1.45, 0], 50], [W.dog, [0.0, 1.7, 4.7], [0.0, 1.3, 0], 50], [W.end, [0.1, 1.65, 4.5], [0.0, 1.25, 0], 50]]),
-      act: (t, f) => { const g = W.dog + 0.42, u = t - g, o = u > 0; f.world.garden({ t, wilt: o ? easeOutCubic(Math.min(1, u * 2.5)) : 0.0, banner: { pos: P(V(0, 0, 0), 0.5, 1.95, -0.25), rz: 0.05 * Math.sin(t * 3) } }); f.put('otto', P(GARDEN, -0.68, 0, -0.35), { face: o ? 'shock' : 'smirk', arms: o ? 'flail' : 'point', look: 0.8, turn: 0.3, phase: t } as Pose); f.world.dog({ pos: P(GARDEN, 0.28, o ? 0.12 * Math.exp(-u * 6) : 0, 0.6), mood: o ? 'smug' : 'sad', size: 1.3, flip: false, rz: o ? 0.06 * Math.sin(t * 24) * Math.exp(-u * 4) : wag(t, 3) }); if (o) puffOut(f, t, g, 0, P(GARDEN, -0.25, 0.35, 0.65), P(GARDEN, -0.34, 0.98, 0.75), 0.4, 0.52, 'grin'); },
+      act: (t, f) => { const g = W.dog + 0.42, u = t - g, o = u > 0; f.world.garden({ t, wilt: o ? easeOutCubic(Math.min(1, u * 2.5)) : 0.0, banner: { pos: P(V(0, 0, 0), 0.5, 1.95, -0.25), rz: 0.05 * Math.sin(t * 3) } }); f.put('otto', P(GARDEN, -0.68, 0, -0.35), { face: o ? 'shock' : 'smirk', arms: o ? 'flail' : 'point', look: 0.8, turn: 0.3, phase: t } as Pose); f.world.dog({ pos: P(GARDEN, 0.28, o ? 0.12 * Math.exp(-u * 6) : 0, 0.6), mood: o ? 'smug' : 'sad', size: 1.3, flip: false, rz: o ? 0.06 * Math.sin(t * 24) * Math.exp(-u * 4) : wag(t, 3) }); if (o) puffOut(f, t, g, 0, P(GARDEN, -0.25, 0.35, 0.65), P(GARDEN, -0.34, 0.98, 0.75), 0.4, 0.52, 'grin'); puffOut(f, t, g + 0.45, 1, P(GARDEN, -0.25, 0.35, 0.6), P(GARDEN, -0.1, 2.3, 0.3), 0.7, 0.4, 'wink'); puffOut(f, t, g + 0.7, 2, P(GARDEN, -0.25, 0.35, 0.6), P(GARDEN, -0.95, 2.6, 0.2), 0.7, 0.34, 'grin'); },
     },
   ];
   joinAt(S, 'jars: no smell', N.bad, 0.3);

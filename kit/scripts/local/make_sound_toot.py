@@ -25,7 +25,7 @@ pub = ROOT / 'public' / film
 if not TRY_OUT:
     (pub / 'sfx').mkdir(parents=True, exist_ok=True)
 words = json.loads((ROOT / 'src' / 'films' / film / 'words.json').read_text())
-END = words[-1]['e'] + 0.9
+END = words[-1]['e'] + 1.7
 rng = np.random.default_rng(11)
 
 
@@ -822,7 +822,7 @@ events = [
 ]
 sound = {
     '_about': 'The mix for scripts/mix.py (made by scripts/local/make_sound_toot.py: edit there and re-run). Each event: [file in public/<film>/sfx/, when its peak lands (a word, so a new take moves it), the peak\'s offset in the file, gain dB, trim, fade-out s].',
-    'end': 'last+0.9',
+    'end': 'last+1.7',
     'music': 'music.wav',
     'bed_under': 17.5,  # the brain film's level (its round 18)
     'fx_voice_lufs': -24.9,  # the effects' gains are set against a voice at -24.9 LUFS; mix.py moves them with the voice
