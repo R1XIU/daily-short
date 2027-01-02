@@ -270,7 +270,10 @@ function shots(): Shot[] {
     {
       id: 'vein: the ride', a: N.ride, b: N.bye, look: VEIN_L, hand: 1.0,
       cam: orb(VEIN, path(VEIN, [[N.ride, [0.5, 2.3, 5.6], [0.0, 2.3, -0.6], 54], [N.bye, [-0.2, 2.2, 5.0], [0.0, 2.15, -0.6], 54]]), N.ride, N.bye, 38, 54),
-      act: (t, f) => { const y = 0.1 * Math.sin(t * 5); f.world.vein({ t, go: 2.2, raft: P(V(0, 0, 0), 0.05, 1.12 + y, 0.2) }); f.world.gas(0, 0, { pos: P(VEIN, -0.02, 1.98 + y, 0.3), mood: 'wink', size: 1.15, rz: wag(t, 5, 0.08) }); f.world.gas(1, 1, { pos: P(VEIN, 0.72, 1.72 + y, 0.1), mood: 'wide', size: 0.7, rz: wag(t, 7, 0.08) }); },
+      act: (t, f) => { const r = t - N.ride, k = easeInOutCubic(remap(r, 0, 0.35)), h = easeInOutCubic(remap(r, 0.05, 0.5)), y = k * 0.1 * Math.sin(t * 5);
+        f.world.vein({ t, hole: true, ride: r, raft: P(V(0, 0, 0), lerp(-0.1, 0.05, k), 1.1 + 0.02 * k + y, lerp(0.1, 0.2, k)) });
+        f.world.gas(0, 0, { pos: P(VEIN, lerp(-0.1, -0.02, k), lerp(1.85, 1.98, k) + y, lerp(0.15, 0.3, k)), mood: k < 0.5 ? 'grin' : 'wink', size: lerp(0.95, 1.15, k), rz: wag(t, 5, 0.08) });
+        f.world.gas(1, 1, { pos: P(VEIN, lerp(-1.0, 0.72, h), lerp(3.25, 1.72, h) + 0.45 * Math.sin(Math.PI * h) + y, lerp(-2.55, 0.1, h)), mood: 'wide', size: lerp(0.61, 0.7, h), rz: wag(t, 7, 0.08) }); },
     },
     {
       id: 'lib: bye', a: N.bye, b: N.docs, look: LIB_L, hand: 0.8,
