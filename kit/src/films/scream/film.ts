@@ -341,7 +341,7 @@ function shots(): Shot[] {
     {
       id: 'dusk: the echo', a: N.throat, b: N.feet, look: DUSK_L, hand: 0.7,
       cam: orb(SLOPE, path(SLOPE, [[N.throat, [0.4, 1.8, 4.7], [0.05, 1.85, 0], 50], [W.echo - 0.3, [0.1, 1.9, 5.0], [0.05, 2.1, 0], 50], [N.feet, [0.0, 2.2, 5.8], [0.1, 3.0, -1], 52]]), N.throat, N.feet, 16, 4),
-      act: (t, f) => { const e = W.echo - 0.45; f.world.slope({ t, sun: true, shush: false }); peakFace(f, t, 'sleep'); f.put('otto', P(SLOPE, -0.45, 0, 0.2), { face: t < e ? 'worried' : 'laugh', arms: t < e ? 'cough' : 'ears', phase: t * 2, look: 0.7 } as Pose); ([['HELLO!', 0.62, 2.72, 0.19, 0], ['HELLO', 0.92, 3.3, 0.15, 0.25], ['hello', 0.84, 3.78, 0.12, 0.5]] as [string, number, number, number, number][]).forEach(([s, x, y, z, d]) => f.world.label({ text: s, pos: P(SLOPE, x, y + 0.04 * Math.sin(t * 4 + d * 9), 0.0), k: LBL(t, e + d), size: z, rz: -0.06 })); f.world.mar({ pos: P(SLOPE, 0.72, 0, -0.5), mood: 'cross', size: 0.85, rz: wag(t, 5) }); },
+      act: (t, f) => { const e = W.echo - 0.45; f.world.slope({ t, sun: true, shush: false }); peakFace(f, t, 'sleep'); f.put('otto', P(SLOPE, -0.45, 0, 0.2), { face: t < e ? 'worried' : 'laugh', arms: t < e ? 'cough' : 'ears', phase: t * 2, look: 0.7 } as Pose); ([['HELLO!', 0.62, 2.72, 0.19, 0], ['HELLO', 1.04, 3.0, 0.14, 0.25], ['hello', 1.22, 3.26, 0.11, 0.5]] as [string, number, number, number, number][]).forEach(([s, x, y, z, d]) => f.world.label({ text: s, pos: P(SLOPE, x, y + 0.04 * Math.sin(t * 4 + d * 9), 0.0), k: LBL(t, e + d), size: z, rz: -0.06 })); f.world.mar({ pos: P(SLOPE, 0.72, 0, -0.5), mood: 'cross', size: 0.85, rz: wag(t, 5) }); },
     },
     {
       id: 'dusk: it listens', a: N.feet, b: N.all, look: DUSK_L, hand: 0.6,
