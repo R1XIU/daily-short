@@ -19,7 +19,7 @@ The user's rule is one film a day at 15:00 KST. State: making, ready (checked by
 | 2026-12-31 | 23 newyear | film-newyear | posted 05:59 UTC, straight as public: jb4VaoxFl3A (v3) |
 | 2027-01-01 | 24 nochute | film-nochute | posted 05:59 UTC, straight as public: 0Lj5mflPp9k (v3) |
 | 2027-01-03 | 25 toot | film-toot-v4 | ready (v4, rebuilt in real 3D) |
-| 2027-01-04 | 26 scream | film-scream | HOLD, do not upload v3: flat backgrounds, rebuild in 3D first (DAILY.md 3e) |
+| 2027-01-04 | 26 scream | film-scream-v4 | ready (v4, rebuilt in real 3D) |
 
 If a film isn't ready on its day, the next ready one takes its place.
 
