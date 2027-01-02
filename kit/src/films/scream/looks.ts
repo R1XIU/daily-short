@@ -52,6 +52,8 @@ export const LINE_L = at(2000, { hemiSky: '#e8eef4', keyColor: '#ffecd0', grade:
 export const UNDER_L = at(2400, { hemiSky: '#c4d4ff', hemiGround: '#8c98d0', hemi: 0.95, key: 1.0, keyColor: '#dce4ff', shadow: [2400, -0.5, 7, 2], sky: { ...SKY, top: '#8c9ccc', bottom: '#d4d8e8' }, grade: { ...BASE.grade, exposure: 0.6 }, ...SIDE });
 export const STAND_L = out(2800, { sky: { ...SKY, top: '#5c94cc', bottom: '#e8e0dc' }, ...OPEN, keyColor: '#fff8ee', hemiGround: '#ccd6f4' });
 export const SHOP_L = at(3200, { hemiSky: '#f4f4ff', keyColor: '#ffeed8', grade: { ...BASE.grade, exposure: 0.46 }, ...ROOM, hemi: 1.45 });
+// the white dog stands right under the lamp: less light, so its nose keeps its shading
+export const NOSE_L: Look = { ...SHOP_L, key: 1.15, hemi: 1.3, grade: { ...SHOP_L.grade, exposure: 0.44 } };
 export const SEARCH_L = out(3600, { hemiSky: '#c8c4f0', hemiGround: '#9c9cd8', hemi: 0.95, key: 1.05, keyColor: '#ffc8a0', shadow: [3600, -1, 8, 3], fog: '#8c88c0', clear: '#8c88c0', sky: { ...SKY, top: '#5860b4', bottom: '#d8a0a8', stars: 0.5 }, grade: { ...BASE.grade, exposure: 0.58 }, snow: 0.7, ...OPEN });
 /** The film-wide trim (the tunnel film's, already measured against the references). */
 export const TRIM: Partial<Grade> = { exposure: 0.70, gamma: 2.35, lift: 0.07, contrast: 1.35, sat: 0.84, gain: 1.15 };

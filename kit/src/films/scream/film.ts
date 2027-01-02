@@ -8,7 +8,7 @@ import { Snow } from '../../engine/fx2';
 import { clamp01, easeInOutCubic, easeInOutSine, easeOutCubic, lerp, noise1, remap, smoothstep } from '../../engine/util';
 import { Word } from '../../types';
 import { buildWorld, CAKE, CAKEY, FAIR, LINE, onRidge, RIDGE, RUN, SEARCH, SHOP, SLOPE, SPEEDS, STAND, TOP, UNDER, World } from './world';
-import { CAKE_L, DUSK_L, EnvKind, FAIR_L, LINE_L, Look, RIDGE_L, RUN_L, SEARCH_L, SHOP_L, skyLight, SLOPE_L, STAND_L, TRIM, UNDER_L } from './looks';
+import { CAKE_L, DUSK_L, EnvKind, FAIR_L, LINE_L, Look, RIDGE_L, RUN_L, SEARCH_L, SHOP_L, NOSE_L, skyLight, SLOPE_L, STAND_L, TRIM, UNDER_L } from './looks';
 import words from './words.json';
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const D = 9 / 30; // a dissolve: 9 frames
@@ -230,12 +230,12 @@ function shots(): Shot[] {
     // ------------------------------------------------ the fair: how strong is a scream?
     {
       id: 'fair: the scream', a: N.fair, b: N.jet, look: FAIR_L, hand: 0.8,
-      cam: orb(FAIR, path(FAIR, [[N.fair, [-0.6, 2.0, 5.4], [-0.05, 2.0, 0], 52], [W.hundred - 0.3, [-0.3, 2.2, 5.8], [0.0, 2.3, 0], 52], [N.jet, [0.2, 2.5, 7.8], [0.05, 3.2, 0], 52]]), N.fair, N.jet, 16, 4),
+      cam: orb(FAIR, path(FAIR, [[N.fair, [-0.6, 2.0, 5.4], [-0.05, 2.0, 0], 52], [W.hundred - 0.3, [-0.3, 2.1, 5.9], [0.0, 2.05, 0], 52], [N.jet, [0.2, 2.2, 7.9], [0.05, 2.52, 0], 53]]), N.fair, N.jet, 16, 4),
       act: (t, f) => { const on = t > W.a0 + 0.1 && t < W.weak + 0.25; f.world.fair({ t, k: on ? 0.012 + 0.008 * Math.abs(Math.sin(t * 17)) : 0 }); f.put('otto', P(FAIR, -0.82, 0, 0.0), { face: on ? 'determined' : 'shock', arms: on ? 'belly' : 'shrug', look: 0.8, turn: 0.4, talk: on ? 4 : undefined, squash: on ? 1 + 0.03 * Math.sin(t * 25) : 1 } as Pose); shout(f, t, P(FAIR, 0.1, 1.48, 0.45), on ? 1 : 0, 0.65, 0.4); f.world.label({ text: '100 x TOO WEAK', pos: P(FAIR, -0.52, 3.1, 0.4), k: LBL(t, W.hundred), size: 0.19, rz: 0.04 }); f.world.mar({ pos: P(FAIR, -1.15, 0, 1.25), mood: 'plugs', size: 0.75, rz: wag(t, 4) }); },
     },
     {
       id: 'fair: the jet', a: N.jet, b: N.what, look: FAIR_L, hand: 0.9,
-      cam: orb(FAIR, path(FAIR, [[N.jet, [0.2, 2.5, 7.8], [0.05, 3.2, 0], 52], [N.what, [0.0, 2.6, 7.4], [0.05, 3.25, 0], 52]]), N.jet, N.what, 4, -6),
+      cam: orb(FAIR, path(FAIR, [[N.jet, [0.2, 2.2, 7.9], [0.05, 2.52, 0], 53], [N.what, [0.0, 2.2, 7.7], [0.05, 2.5, 0], 53]]), N.jet, N.what, 4, -6),
       act: (t, f) => { const j = remap(t, N.jet + 0.1, N.what + 0.1), k = Math.sin(Math.PI * clamp01(remap(t, W.jet - 0.1, W.cant + 0.9))); f.world.fair({ t, k: 0.1 * k, jet: j }); f.put('otto', P(FAIR, -0.82, 0, 0.0), { face: 'shock', arms: 'ears', look: 0.3, lean: 0.04 * Math.sin(t * 20) } as Pose); f.world.mar({ pos: P(FAIR, -1.15, 0, 1.25), mood: 'cross', size: 0.75, rz: wag(t, 4) }); },
     },
     // ------------------------------------------------ look down
@@ -322,7 +322,7 @@ function shots(): Shot[] {
       act: (t, f) => { const c = (w: number) => easeOutCubic(remap(t, w - 0.2, w + 0.15)); f.world.shop({ t, counter: true, n: c(W.beacon) + c(W.probe) + c(W.shovel) }); f.put('otto', P(SHOP, -0.36, 0.25, -0.75), { face: 'laugh', arms: 'down', look: 0.3 }, false, { blob: false }); f.put('mabel', P(SHOP, 0.36, 0.62, -0.75), { face: 'smug', arms: 'down', look: -0.3 }, false, { blob: false }); ([['BEACON', -0.64, W.beacon], ['PROBE', 0, W.probe], ['SHOVEL', 0.64, W.shovel]] as [string, number, number][]).forEach(([s, x, w]) => f.world.label({ text: s, pos: P(SHOP, x, x ? 2.84 : 3.25, 0.7), k: LBL(t, w), size: 0.11 })); },
     },
     {
-      id: 'shop: the nose', a: N.nose, b: N.dog, look: SHOP_L, hand: 0.8,
+      id: 'shop: the nose', a: N.nose, b: N.dog, look: NOSE_L, hand: 0.8,
       cam: orb(SHOP, path(SHOP, [[N.nose, [-0.4, 1.9, 4.6], [0.0, 1.75, 0.4], 50], [N.dog, [0.1, 1.8, 3.6], [0.15, 1.7, 0.4], 50]]), N.nose, N.dog, -16, 0),
       act: (t, f) => { const u = easeOutCubic(remap(t, N.nose - 0.05, N.nose + 0.3)), h = t > W.nose + 0.1; f.world.shop({ t, counter: true, n: 0 }); f.world.dog({ pos: P(SHOP, lerp(-1.2, 0.0, u), lerp(0.4, 1.02, u) + 0.03 * Math.abs(Math.sin(t * 8)), 0.75), mood: h ? 'happy' : 'sit', size: 1.35, rz: wag(t, 7) }); f.world.label({ text: 'NOSE', pos: P(SHOP, 0.38, 2.62, 1.0), k: LBL(t, W.nose), size: 0.17, rz: 0.05 }); burst(f, t, W.nose, P(SHOP, 0.42, 1.9, 1.0), 0.8, 12, 0.7); },
     },
