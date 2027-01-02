@@ -205,7 +205,7 @@ function shots(): Shot[] {
     },
     {
       id: 'slope: poor otto', a: N.poor, b: N.ask, look: SLOPE_L, hand: 0.7,
-      cam: path(SLOPE, [[N.poor, [0.7, 1.9, 5.6], [0.05, 1.8, 0], 50], [N.ask, [0.3, 1.8, 4.9], [0.05, 1.75, 0], 50]]),
+      cam: path(SLOPE, [[N.poor, [0.7, 1.9, 5.6], [0.05, 1.8, 0], 50], [N.ask, [0.5, 1.85, 5.45], [0.02, 1.8, 0], 50]]),
       act: (t, f) => { f.world.slope({ t }); peakFace(f, t, 'sleep'); f.put('otto', P(SLOPE, 0.0, 0, 0.1), { face: 'worried', arms: t > W.whisper - 0.2 ? 'ears' : 'shrug', look: -0.7, tilt: -0.08, talk: talk(t) ? 1 : undefined, walk: t * 0.9 } as Pose); f.world.mar({ pos: P(HOME, 0, 0.02 + 0.03 * Math.abs(Math.sin(t * 5)), 0), mood: 'shh', size: 0.82, rz: wag(t, 6) }); },
     },
     // ------------------------------------------------ the early ask
@@ -224,7 +224,7 @@ function shots(): Shot[] {
     {
       id: 'fair: the scream', a: N.fair, b: N.jet, look: FAIR_L, hand: 0.8,
       cam: path(FAIR, [[N.fair, [-0.6, 2.0, 5.4], [-0.05, 2.0, 0], 52], [W.hundred - 0.3, [-0.3, 2.2, 5.8], [0.0, 2.3, 0], 52], [N.jet, [0.2, 2.5, 7.8], [0.05, 3.2, 0], 52]]),
-      act: (t, f) => { const on = t > W.a0 + 0.1 && t < W.weak + 0.25; f.world.fair({ t, k: on ? 0.012 + 0.008 * Math.abs(Math.sin(t * 17)) : 0 }); f.put('otto', P(FAIR, -0.82, 0, 0.0), { face: on ? 'determined' : 'shock', arms: on ? 'belly' : 'shrug', look: 0.8, turn: 0.4, talk: on ? 4 : undefined, squash: on ? 1 + 0.03 * Math.sin(t * 25) : 1 } as Pose); shout(f, t, P(FAIR, 0.1, 1.48, 0.45), on ? 1 : 0, 0.65, 0.4); f.world.label({ text: '100 x TOO WEAK', pos: P(FAIR, -0.62, 3.1, 0.4), k: LBL(t, W.hundred), size: 0.19, rz: 0.04 }); f.world.mar({ pos: P(FAIR, -1.15, 0, 1.25), mood: 'plugs', size: 0.75, rz: wag(t, 4) }); },
+      act: (t, f) => { const on = t > W.a0 + 0.1 && t < W.weak + 0.25; f.world.fair({ t, k: on ? 0.012 + 0.008 * Math.abs(Math.sin(t * 17)) : 0 }); f.put('otto', P(FAIR, -0.82, 0, 0.0), { face: on ? 'determined' : 'shock', arms: on ? 'belly' : 'shrug', look: 0.8, turn: 0.4, talk: on ? 4 : undefined, squash: on ? 1 + 0.03 * Math.sin(t * 25) : 1 } as Pose); shout(f, t, P(FAIR, 0.1, 1.48, 0.45), on ? 1 : 0, 0.65, 0.4); f.world.label({ text: '100 x TOO WEAK', pos: P(FAIR, -0.52, 3.1, 0.4), k: LBL(t, W.hundred), size: 0.19, rz: 0.04 }); f.world.mar({ pos: P(FAIR, -1.15, 0, 1.25), mood: 'plugs', size: 0.75, rz: wag(t, 4) }); },
     },
     {
       id: 'fair: the jet', a: N.jet, b: N.what, look: FAIR_L, hand: 0.9,
@@ -239,19 +239,19 @@ function shots(): Shot[] {
     },
     {
       id: 'slope: look down', a: W.look - L, b: N.cake, look: SLOPE_L, hand: 0.7,
-      cam: path(SLOPE, [[W.look - L, [0.3, 1.75, 4.3], [0.05, 1.7, 0], 50], [W.down + 0.15, [0.3, 1.1, 2.9], [0.1, 0.62, 0.1], 48], [N.cake, [0.25, 1.05, 2.6], [0.1, 0.6, 0.1], 48]]),
-      act: (t, f) => { const lift = Math.max(0, Math.sin((t - W.down) * 9)) * 0.1; f.world.slope({ t, shush: false }); peakFace(f, t, 'sleep'); f.put('otto', P(SLOPE, 0.05, 0, 0.2), { face: 'worried', arms: 'down', walk: lift > 0 ? t * 1.6 : undefined } as Pose); f.world.label({ text: 'LOOK DOWN', pos: P(SLOPE, 0.3, 1.02, 0.6), k: LBL(t, W.down), size: 0.078 }); f.world.mar({ pos: HOME, mood: 'wide', size: 0.8, rz: wag(t, 8) }); },
+      cam: path(SLOPE, [[W.look - L, [0.3, 1.75, 4.3], [0.05, 1.7, 0], 50], [W.down + 0.15, [0.3, 1.3, 3.7], [0.1, 0.86, 0.1], 48], [N.cake, [0.25, 1.25, 3.5], [0.1, 0.84, 0.1], 48]]),
+      act: (t, f) => { const lift = Math.max(0, Math.sin((t - W.down) * 9)) * 0.1; f.world.slope({ t, shush: false }); peakFace(f, t, 'sleep'); f.put('otto', P(SLOPE, 0.05, 0, 0.2), { face: 'worried', arms: 'down', walk: lift > 0 ? t * 1.6 : undefined } as Pose); f.world.label({ text: 'LOOK DOWN', pos: P(SLOPE, 0.32, 1.0, 0.6), k: LBL(t, W.down), size: 0.11 }); f.world.mar({ pos: HOME, mood: 'wide', size: 0.8, rz: wag(t, 8) }); },
     },
     // ------------------------------------------------ the snow cake
     {
       id: 'cake: layers', a: N.cake, b: N.sugar, look: CAKE_L, hand: 0.7,
       cam: path(CAKE, [[N.cake, [-0.3, 2.7, 6.3], [0.2, 2.45, 0], 52], [N.sugar, [0.2, 2.4, 5.5], [0.28, 2.2, 0], 52]]),
-      act: (t, f) => { f.world.cake({ t }); f.put('mabel', P(CAKE, -0.88, 0, -0.75), { face: 'laugh', arms: t > W.layers - 0.2 ? 'point' : 'show', look: 0.8, talk: talk(t) }); f.world.mar({ pos: P(CAKE, 1.42, 0.96, -0.1), mood: 'pray', size: 0.8, rz: wag(t, 5) }); burst(f, t, W.cake, P(CAKE, 0.5, 3.1, 0.4), 0.9, 12, 1.0); },
+      act: (t, f) => { f.world.cake({ t }); f.put('mabel', P(CAKE, -0.88, 0, -0.75), { face: 'laugh', arms: t > W.layers - 0.2 ? 'point' : 'show', look: 0.8, talk: talk(t) }); f.world.mar({ pos: P(CAKE, 1.12, 2.93, 0.25), mood: 'pray', size: 0.6, rz: wag(t, 5) }); burst(f, t, W.cake, P(CAKE, 0.5, 3.1, 0.4), 0.9, 12, 1.0); },
     },
     {
       id: 'cake: the weak layer', a: N.sugar, b: N.step, look: CAKE_L, hand: 0.7,
       cam: path(CAKE, [[N.sugar, [0.2, 2.4, 5.5], [0.28, 2.2, 0], 52], [W.weak1, [0.5, 2.15, 4.2], [0.52, 1.98, 0.4], 50], [N.step, [0.55, 2.1, 3.9], [0.56, 1.95, 0.4], 50]]),
-      act: (t, f) => { f.world.cake({ t, crumble: remap(t, W.weak1 - 0.4, W.weak1 + 0.1) }); f.put('mabel', P(CAKE, -0.88, 0, -0.75), { face: 'shock', arms: 'show', look: 0.8 }); f.world.mar({ pos: P(CAKE, 1.42, 0.96, -0.1), mood: 'wide', size: 0.8, rz: wag(t, 5) }); },
+      act: (t, f) => { f.world.cake({ t, crumble: remap(t, W.weak1 - 0.4, W.weak1 + 0.1) }); f.put('mabel', P(CAKE, -0.88, 0, -0.75), { face: 'shock', arms: 'show', look: 0.8 }); f.world.mar({ pos: P(CAKE, 1.12, 2.93, 0.25), mood: 'wide', size: 0.6, rz: wag(t, 5) }); },
     },
     // ------------------------------------------------ one step
     {
@@ -268,7 +268,7 @@ function shots(): Shot[] {
     {
       id: 'line: who', a: N.line, b: N.run, look: LINE_L, hand: 0.6,
       cam: path(LINE, [[N.line, [0.5, 2.4, 6.6], [0.0, 2.25, -0.5], 52], [N.run, [0.0, 2.1, 5.8], [0.0, 2.05, -0.5], 52]]),
-      act: (t, f) => { const v = t > W.victim - 0.1, fr = t > W.friend - 0.25; f.world.line({ t, who: fr ? 1 : v ? 0 : undefined }); f.put('otto', P(LINE, -0.41, 0.5, -0.35), { face: v && !fr ? 'shock' : 'worried', arms: v && !fr ? 'up' : 'down', look: fr ? 0.8 : 0 } as Pose, false, { blob: false }); f.put('mabel', P(LINE, 0.43, 0.5, -0.35), { face: fr ? 'shock' : 'smug', arms: fr ? 'up' : 'hips', look: fr ? 0 : -0.8 }, false, { blob: false }); f.world.mar({ pos: P(LINE, 1.27, 0.5, -0.3), mood: 'cross', size: 0.95, rz: wag(t, 3) }); f.world.label({ text: 'THE VICTIM', pos: P(LINE, -0.5, 2.85, 0.1), k: fr ? 0 : LBL(t, W.victim), size: 0.15 }); f.world.label({ text: 'A FRIEND', pos: P(LINE, 0.45, 2.65, 0.1), k: LBL(t, W.friend), size: 0.15 }, 1); },
+      act: (t, f) => { const v = t > W.victim - 0.1, fr = t > W.friend - 0.25; f.world.line({ t, who: fr ? 1 : v ? 0 : undefined }); f.put('otto', P(LINE, -0.41, 0.5, -0.35), { face: v && !fr ? 'shock' : 'worried', arms: v && !fr ? 'up' : 'down', look: fr ? 0.8 : 0 } as Pose, false, { blob: false }); f.put('mabel', P(LINE, 0.43, 0.5, -0.35), { face: fr ? 'shock' : 'smug', arms: fr ? 'up' : 'hips', look: fr ? 0 : -0.8 }, false, { blob: false }); f.world.mar({ pos: P(LINE, 1.27, 0.5, -0.3), mood: 'cross', size: 0.95, rz: wag(t, 3) }); f.world.label({ text: 'THE VICTIM', pos: P(LINE, -0.5, 2.85, 0.1), k: fr ? 0 : LBL(t, W.victim), size: 0.19 }); f.world.label({ text: 'A FRIEND', pos: P(LINE, 0.45, 2.65, 0.1), k: LBL(t, W.friend), size: 0.19 }, 1); },
     },
     // ------------------------------------------------ outrun it?
     {
@@ -296,12 +296,12 @@ function shots(): Shot[] {
     {
       id: 'stand: ten', a: N.ten, b: W.after - L, look: STAND_L, hand: 0.6,
       cam: path(STAND, [[N.ten, [0.6, 2.9, 7.0], [0.0, 2.75, -0.5], 52], [W.after - L, [0.2, 2.7, 6.4], [0.0, 2.65, -0.5], 52]]),
-      act: (t, f) => { f.world.stand({ t, gone: remap(t, W.nine - 0.25, W.nine + 0.15), min: 10 * easeOutCubic(remap(t, N.ten, W.nine)) }); f.world.mar({ pos: P(STAND, 1.35, 0, 1.0), mood: 'pray', size: 0.8, rz: wag(t, 4) }); f.world.label({ text: '10 MIN', pos: P(STAND, 0, 3.68, 0.2), k: LBL(t, W.found + 0.5), size: 0.24 }); },
+      act: (t, f) => { f.world.stand({ t, gone: remap(t, W.nine - 0.25, W.nine + 0.15), min: 10 * easeOutCubic(remap(t, N.ten, W.nine)) }); f.world.mar({ pos: P(STAND, 1.0, 0, 1.0), mood: 'pray', size: 0.8, rz: wag(t, 4) }); f.world.label({ text: '10 MIN', pos: P(STAND, 0, 3.68, 0.2), k: LBL(t, W.found + 0.5), size: 0.24 }); },
     },
     {
       id: 'stand: three', a: W.after - L, b: N.alone, look: STAND_L, hand: 0.6,
       cam: path(STAND, [[W.after - L, [0.2, 2.7, 6.4], [0.0, 2.65, -0.5], 52], [N.alone, [-0.1, 2.6, 5.8], [0.0, 2.55, -0.5], 52]]),
-      act: (t, f) => { f.world.stand({ t, gone: 1 + 6 * remap(t, W.after + 0.2, W.one + 0.1), min: 10 + 20 * easeInOutCubic(remap(t, W.after, W.one)) }); f.world.mar({ pos: P(STAND, 1.35, 0, 1.0), mood: 'wide', size: 0.8, rz: wag(t, 7) }); f.world.label({ text: '30 MIN', pos: P(STAND, 0, 3.68, 0.2), k: LBL(t, W.after + 0.5), size: 0.24 }); },
+      act: (t, f) => { f.world.stand({ t, gone: 1 + 6 * remap(t, W.after + 0.2, W.one + 0.1), min: 10 + 20 * easeInOutCubic(remap(t, W.after, W.one)) }); f.world.mar({ pos: P(STAND, 1.0, 0, 1.0), mood: 'wide', size: 0.8, rz: wag(t, 7) }); f.world.label({ text: '30 MIN', pos: P(STAND, 0, 3.68, 0.2), k: LBL(t, W.after + 0.5), size: 0.24 }); },
     },
     // ------------------------------------------------ the shop
     {
@@ -323,7 +323,7 @@ function shots(): Shot[] {
     {
       id: 'search: the dog', a: N.dog, b: N.so, look: SEARCH_L, hand: 0.7,
       cam: path(SEARCH, [[N.dog, [-0.7, 3.6, 6.6], [0.0, 3.55, -0.5], 53], [W.two, [-0.2, 2.9, 6.5], [-0.05, 2.9, -0.3], 53], [N.so, [0.0, 2.9, 6.1], [-0.05, 2.9, -0.3], 53]]),
-      act: (t, f) => { const d = t > W.snow2 - 0.2, x = lerp(1.1, -0.15, easeInOutCubic(remap(t, N.dog, W.smell))); f.world.search({ t, dig: d ? 1 : 0 }); f.world.dog({ pos: P(SEARCH, x, TOP - 0.03, 0.05), mood: d ? (Math.sin(t * 26) > 0 ? 'dig' : 'dig2') : 'sniff', size: 1.35, flip: !d && x > 0.0, rz: d ? 0 : wag(t, 12, 0.03) }); f.put('otto', P(SEARCH, 0.25, 1.3, 0.6), { face: d ? 'laugh' : 'worried', arms: d ? 'wave' : 'down', phase: t, look: 0.4 } as Pose, false, { blob: false, roll: Math.PI / 2 - 0.05, pivot: 1.0 }); f.world.whiff(0, 4, t, 0.55, (u, i) => [P(SEARCH, -0.35 + 0.5 * i * 0.6, 1.85 + 1.3 * u, 0.3), 0.55 * Math.sin(Math.PI * u) * remap(t, W.smell - 0.4, W.smell)]); f.world.label({ text: 'FOUND!', pos: P(SEARCH, 0.55, TOP + 1.85, 0.2), k: LBL(t, W.snow2), size: 0.2, rz: 0.05 }); },
+      act: (t, f) => { const d = t > W.two - 0.1, x = lerp(1.1, -0.15, easeInOutCubic(remap(t, N.dog, W.smell))); f.world.search({ t, dig: d ? 1 : 0 }); f.world.dog({ pos: P(SEARCH, x, TOP - 0.03, 0.05), mood: d ? (Math.sin(t * 26) > 0 ? 'dig' : 'dig2') : 'sniff', size: 1.35, flip: !d && x > 0.0, rz: d ? 0 : wag(t, 12, 0.03) }); f.put('otto', P(SEARCH, 0.25, 1.3, 0.6), { face: d ? 'laugh' : 'worried', arms: d ? 'wave' : 'down', phase: t, look: 0.4 } as Pose, false, { blob: false, roll: Math.PI / 2 - 0.05, pivot: 1.0 }); f.world.whiff(0, 4, t, 0.55, (u, i) => [P(SEARCH, -0.35 + 0.5 * i * 0.6, 1.85 + 1.3 * u, 0.3), 0.55 * Math.sin(Math.PI * u) * remap(t, W.smell - 0.4, W.smell)]); f.world.label({ text: 'FOUND!', pos: P(SEARCH, 0.6, TOP + 1.42, 0.2), k: LBL(t, W.two + 0.15), size: 0.2, rz: 0.05 }); },
     },
     // ------------------------------------------------ so
     {
@@ -334,7 +334,7 @@ function shots(): Shot[] {
     {
       id: 'dusk: the echo', a: N.throat, b: N.feet, look: DUSK_L, hand: 0.7,
       cam: path(SLOPE, [[N.throat, [0.4, 1.8, 4.7], [0.05, 1.85, 0], 50], [W.echo - 0.3, [0.1, 1.9, 5.0], [0.05, 2.1, 0], 50], [N.feet, [0.0, 2.2, 5.8], [0.1, 3.0, -1], 52]]),
-      act: (t, f) => { const e = W.echo - 0.45; f.world.slope({ t, sun: true, shush: false }); peakFace(f, t, 'sleep'); f.put('otto', P(SLOPE, -0.45, 0, 0.2), { face: t < e ? 'worried' : 'laugh', arms: t < e ? 'cough' : 'ears', phase: t * 2, look: 0.7 } as Pose); ([['HELLO!', 0.9, 3.9, 0.2, 0], ['HELLO', 0.25, 3.35, 0.15, 0.25], ['hello', 0.95, 2.85, 0.11, 0.5]] as [string, number, number, number, number][]).forEach(([s, x, y, z, d]) => f.world.label({ text: s, pos: P(SLOPE, x, y + 0.04 * Math.sin(t * 4 + d * 9), 0.0), k: LBL(t, e + d), size: z, rz: -0.06 })); f.world.mar({ pos: P(SLOPE, 0.72, 0, -0.5), mood: 'cross', size: 0.85, rz: wag(t, 5) }); },
+      act: (t, f) => { const e = W.echo - 0.45; f.world.slope({ t, sun: true, shush: false }); peakFace(f, t, 'sleep'); f.put('otto', P(SLOPE, -0.45, 0, 0.2), { face: t < e ? 'worried' : 'laugh', arms: t < e ? 'cough' : 'ears', phase: t * 2, look: 0.7 } as Pose); ([['HELLO!', 0.62, 2.72, 0.19, 0], ['HELLO', 0.92, 3.3, 0.15, 0.25], ['hello', 0.84, 3.78, 0.12, 0.5]] as [string, number, number, number, number][]).forEach(([s, x, y, z, d]) => f.world.label({ text: s, pos: P(SLOPE, x, y + 0.04 * Math.sin(t * 4 + d * 9), 0.0), k: LBL(t, e + d), size: z, rz: -0.06 })); f.world.mar({ pos: P(SLOPE, 0.72, 0, -0.5), mood: 'cross', size: 0.85, rz: wag(t, 5) }); },
     },
     {
       id: 'dusk: it listens', a: N.feet, b: N.all, look: DUSK_L, hand: 0.6,
