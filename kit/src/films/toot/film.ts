@@ -152,6 +152,13 @@ function keyPath(keys: Key[]) {
 const K = (t: number, pos: THREE.Vector3, tgt: THREE.Vector3, fov: number): Key => ({ t, pos, tgt, fov });
 
 
+/** v4: the same move seen from the side: the camera goes round the place's middle from y0 to y1 degrees between a and b */
+const orb = (o: THREE.Vector3, cam: (t: number) => Cam, a: number, b: number, y0: number, y1: number, pz = -0.2) => (t: number): Cam => {
+  const c = cam(t), y = (lerp(y0, y1, easeInOutSine(remap(t, a, b))) * Math.PI) / 180, s = Math.sin(y), k = Math.cos(y);
+  const r = (v: THREE.Vector3) => { const x = v.x - o.x, z = v.z - o.z - pz; return V(o.x + x * k + z * s, v.y, o.z + pz - x * s + z * k); };
+  return { ...c, pos: r(c.pos), tgt: r(c.tgt) };
+};
+
 // ---------------------------------------------------------------- the words we cut on
 const WORDS = words as Word[];
 const at = (s: string, n = 0) => { const k = WORDS.filter((x) => x.w.replace(/[^\w'-]/g, '') === s)[n]; if (!k) throw new Error(`toot: no word "${s}" ${n}`); return k.s; };
@@ -193,162 +200,162 @@ function shots(): Shot[] {
     // ------------------------------------------------ the hook
     {
       id: 'lib: holding', a: 0, b: N.out, look: LIB_L, hand: 1.2,
-      cam: path(LIB, [[0, [0.5, 1.9, 5.1], [0.02, 1.55, 0], 50], [N.out, [0.2, 1.8, 4.3], [0.02, 1.5, 0], 50]]),
+      cam: orb(LIB, path(LIB, [[0, [0.5, 1.9, 5.1], [0.02, 1.55, 0], 50], [N.out, [0.2, 1.8, 4.3], [0.02, 1.5, 0], 50]]), 0, N.out, 20, 6),
       act: (t, f) => { f.world.lib({ t }); readers(f, t, 'look'); f.put('otto', P(LIB, 0.2, 0, 0.3), { face: 'determined', arms: 'belly', lean: squirm(t), squash: 0.95 + 0.03 * Math.sin(t * 11), tears: 0.7 } as Pose); f.world.dog({ pos: P(LIB, -0.72, 0, 0.55), mood: 'wide', size: 0.95, rz: wag(t, 5) }); },
     },
     {
       id: 'lib: out of his mouth', a: N.out, b: N.poor, look: LIB_L, hand: 0.9,
-      cam: path(LIB, [[N.out, [-0.3, 1.7, 3.6], [0.0, 1.62, 0], 50], [N.poor, [0.0, 1.7, 3.3], [0.0, 1.62, 0], 50]]),
+      cam: orb(LIB, path(LIB, [[N.out, [-0.3, 1.7, 3.6], [0.0, 1.62, 0], 50], [N.poor, [0.0, 1.7, 3.3], [0.0, 1.62, 0], 50]]), N.out, N.poor, -16, -4),
       act: (t, f) => { f.world.lib({ t }); f.put('otto', P(LIB, -0.38, 0, 0.1), { face: 'neutral', arms: 'down', look: 0.8, turn: 0.4, talk: t > W.breathe - 0.35 ? 4 : undefined }); puffOut(f, t, W.breathe - 0.3, 0, P(LIB, -0.05, 1.32, 0.3), P(LIB, 0.42, 1.82, 0.35), 0.6, 0.7); puffOut(f, t, W.breathe + 0.05, 1, P(LIB, -0.05, 1.32, 0.25), P(LIB, 0.22, 2.35, 0.1), 0.6, 0.4, 'wink'); },
     },
     {
       id: 'lib: poor otto', a: N.poor, b: N.ask, look: LIB_L, hand: 0.7,
-      cam: path(LIB, [[N.poor, [-0.7, 2.3, 7.2], [0.0, 2.25, -1.0], 54], [N.ask, [-0.1, 1.9, 5.7], [0.0, 2.0, -0.6], 54]]),
+      cam: orb(LIB, path(LIB, [[N.poor, [-0.7, 2.3, 7.2], [0.0, 2.25, -1.0], 54], [N.ask, [-0.1, 1.9, 5.7], [0.0, 2.0, -0.6], 54]]), N.poor, N.ask, 26, 8),
       act: (t, f) => { const h = t > W.holds - 0.15; f.world.lib({ t }); readers(f, t, h ? 'look' : 'read'); f.put('otto', P(LIB, 0.25, 0, 0.2), { face: h ? 'determined' : 'worried', arms: 'belly', lean: squirm(t, h ? 1 : 0.4), walk: h ? t * 2 : undefined, look: Math.sin(t * 3) } as Pose); f.world.dog({ pos: P(LIB, -0.72, 0, 0.6), mood: h ? 'peg' : (t % 1.3) < 0.1 ? 'blink' : 'sit', size: 0.95, rz: wag(t, 4) }); },
     },
     // ------------------------------------------------ the early ask
     {
       id: 'lib: ask', a: N.ask, b: N.liter, look: LIB_L, hand: 0.9,
-      cam: path(LIB, [[N.ask, [0.4, 2.1, 5.6], [0.05, 1.95, 0], 52], [N.liter, [0.0, 2.0, 5.2], [0.05, 1.9, 0], 52]]),
+      cam: orb(LIB, path(LIB, [[N.ask, [0.4, 2.1, 5.6], [0.05, 1.95, 0], 52], [N.liter, [0.0, 2.0, 5.2], [0.05, 1.9, 0], 52]]), N.ask, N.liter, -16, -2),
       act: (t, f) => { const press = t > W.sub - 0.05 && t < W.sub + 0.6, up = easeOutCubic(remap(t, N.ask - 0.15, W.like + 0.2)), l = t > W.loses - 0.1; f.world.lib({ t, board: { pos: P(V(0, 0, 0), lerp(3.4, 0.62, up), 2.3, 0.1), k: press ? 1 + 0.06 * Math.sin((t - W.sub) * 14) : 1 } }); f.world.man(1, { pos: P(LIB, -1.75, 0.72, -1.6), mood: l ? 'gasp' : 'look', size: 1.2 }); f.put('otto', P(LIB, -0.72, 0, 0.3), { face: l ? 'determined' : 'laugh', arms: l ? 'belly' : 'point', look: 0.8, lean: squirm(t, l ? 1.4 : 0.2), walk: l ? t * 2.4 : undefined, talk: talk(t, !l), squash: l ? 0.94 + 0.04 * Math.sin(t * 12) : 1 } as Pose); f.world.dog({ pos: P(LIB, 0.78, 0, 0.9), mood: 'peg', size: 0.85, flip: true, rz: wag(t, 5) }); },
     },
     // ------------------------------------------------ what it is
     {
       id: 'clinic: a liter', a: N.liter, b: N.air, look: CLINIC_L, hand: 0.7,
-      cam: path(CLINIC, [[N.liter, [0.9, 2.2, 5.4], [0.3, 2.1, -0.4], 52], [N.air, [0.5, 2.1, 4.8], [0.3, 1.95, -0.4], 52]]),
+      cam: orb(CLINIC, path(CLINIC, [[N.liter, [0.9, 2.2, 5.4], [0.3, 2.1, -0.4], 52], [N.air, [0.5, 2.1, 4.8], [0.3, 1.95, -0.4], 52]]), N.liter, N.air, 20, 4),
       act: (t, f) => { f.world.clinic({ t, liter: remap(t, N.liter - 0.1, W.liter + 0.7) }); f.put('mabel', P(CLINIC, -0.55, 0, 0.2), { face: 'neutral', arms: 'point', look: 0.8, talk: talk(t) }); burst(f, t, W.liter + 0.5, P(CLINIC, 0.95, 2.0, 0.2), 0.8, 12, 0.9); },
     },
     {
       id: 'gut: air', a: N.air, b: N.diner, look: GUT_L, hand: 0.8,
-      cam: path(GUT, [[N.air, [-0.4, 3.0, 6.6], [0.0, 3.6, -1.2], 54], [N.diner, [0.0, 2.6, 6.0], [0.0, 3.0, -1.0], 54]]),
+      cam: orb(GUT, path(GUT, [[N.air, [-0.4, 3.0, 6.6], [0.0, 3.6, -1.2], 54], [N.diner, [0.0, 2.6, 6.0], [0.0, 3.0, -1.0], 54]]), N.air, N.diner, -16, -2),
       act: (t, f) => { f.world.gut({ t, air: 1, diner: true }); },
     },
     {
       id: 'gut: the diner', a: N.diner, b: N.jars, look: GUT_L, hand: 0.7,
-      cam: path(GUT, [[N.diner, [0.7, 2.1, 5.4], [0.0, 2.1, -0.4], 52], [W.dinner, [-0.2, 1.9, 4.6], [-0.1, 1.85, -0.4], 52], [N.jars, [-0.4, 2.0, 4.8], [-0.1, 2.1, -0.4], 52]]),
+      cam: orb(GUT, path(GUT, [[N.diner, [0.7, 2.1, 5.4], [0.0, 2.1, -0.4], 52], [W.dinner, [-0.2, 1.9, 4.6], [-0.1, 1.85, -0.4], 52], [N.jars, [-0.4, 2.0, 4.8], [-0.1, 2.1, -0.4], 52]]), N.diner, N.jars, 18, 0),
       act: (t, f) => { f.world.gut({ t, diner: true, cheer: t > W.dinner + 0.5 }); for (let i = 0; i < 4; i++) puffOut(f, t, W.dinner - 0.5 + i * 0.28, i, P(GUT, -1.1 + i * 0.75, 1.75, -0.4), P(GUT, -0.95 + i * 0.62, 2.5 + 0.3 * (i % 2), -0.5), 1.0, 0.5, i % 2 ? 'wide' : 'calm', i === 2 ? 0 : 1); },
     },
     {
       id: 'jars: no smell', a: N.jars, b: N.bad, look: JARS_L, hand: 0.7,
-      cam: path(JARS, [[N.jars, [-0.6, 3.1, 6.3], [0.0, 3.1, -1.0], 54], [N.bad, [0.0, 3.1, 5.6], [0.1, 3.1, -1.0], 54]]),
+      cam: orb(JARS, path(JARS, [[N.jars, [-0.6, 3.1, 6.3], [0.0, 3.1, -1.0], 54], [N.bad, [0.0, 3.1, 5.6], [0.1, 3.1, -1.0], 54]]), N.jars, N.bad, 20, 8),
       act: (t, f) => { f.world.jars({ t, big: 0 }); f.put('mabel', P(JARS, -0.72, 0, 0.1), { face: 'smug', arms: 'raise', look: 0.5 }); f.world.label({ text: 'NO SMELL', pos: P(JARS, 0.1, 4.5, -0.3), k: LBL(t, W.smell - 0.25), size: 0.26 }); },
     },
     {
       id: 'jars: the stinker', a: N.bad, b: N.where, look: JARS_L, hand: 0.7,
-      cam: path(JARS, [[N.bad, [0.0, 3.1, 5.6], [0.1, 3.1, -1.0], 54], [W.stink + 0.35, [0.5, 3.0, 2.0], [0.55, 2.9, -1.0], 50], [N.where, [0.5, 3.0, 1.8], [0.55, 2.92, -1.0], 50]]),
+      cam: orb(JARS, path(JARS, [[N.bad, [0.0, 3.1, 5.6], [0.1, 3.1, -1.0], 54], [W.stink + 0.35, [0.5, 3.0, 2.0], [0.55, 2.9, -1.0], 50], [N.where, [0.5, 3.0, 1.8], [0.55, 2.92, -1.0], 50]]), N.bad, N.where, 8, -6),
       act: (t, f) => { f.world.jars({ t, big: easeOutCubic(remap(t, W.stink - 0.1, W.stink + 0.4)) }); f.world.label({ text: 'LESS THAN 1%', pos: P(JARS, 0.55, 3.72, -0.4), k: LBL(t, W.less), size: 0.115 }); },
     },
     // ------------------------------------------------ where does it go? it waits
     {
       id: 'lib: where', a: N.where, b: N.wait, look: LIB_L, hand: 0.8,
-      cam: path(LIB, [[N.where, [0.6, 1.9, 4.6], [0.0, 1.65, 0], 50], [N.wait, [0.3, 1.8, 4.2], [0.0, 1.6, 0], 50]]),
+      cam: orb(LIB, path(LIB, [[N.where, [0.6, 1.9, 4.6], [0.0, 1.65, 0], 50], [N.wait, [0.3, 1.8, 4.2], [0.0, 1.6, 0], 50]]), N.where, N.wait, -20, -6),
       act: (t, f) => { f.world.lib({ t }); readers(f, t, 'look'); f.put('otto', P(LIB, 0.3, 0, 0.3), { face: 'worried', arms: t > W.go0 - 0.3 ? 'shrug' : 'belly', lean: squirm(t, 0.5), look: -0.6, phase: t } as Pose); f.world.dog({ pos: P(LIB, -0.72, 0, 0.5), mood: 'peg', size: 1.0, rz: wag(t, 4) }); },
     },
     {
       id: 'gut: it waits', a: N.wait, b: N.swell, look: GUT_L, hand: 0.6,
-      cam: path(GUT, [[N.wait, [-0.5, 2.3, 6.0], [0.05, 1.85, -0.8], 53], [N.swell, [0.0, 2.1, 5.9], [0.05, 1.75, -0.8], 53]]),
+      cam: orb(GUT, path(GUT, [[N.wait, [-0.5, 2.3, 6.0], [0.05, 1.85, -0.8], 53], [N.swell, [0.0, 2.1, 5.9], [0.05, 1.75, -0.8], 53]]), N.wait, N.swell, -14, 4),
       act: (t, f) => { f.world.gut({ t, diner: false }); ([['bored', -1.15, 1], ['case', -0.35, 0], ['wide', 0.42, 1]] as const).forEach(([m, x, h], i) => f.world.gas(i, h, { pos: P(GUT, x, 1.12 + 0.04 * Math.abs(Math.sin(t * 4 + i * 1.4)), -0.3), mood: m, size: 0.86, rz: wag(t + i, 3) })); f.world.gas(3, 0, { pos: P(GUT, 1.15, 0.95, 0.0), mood: 'push', size: 0.7, rz: wag(t, 15, 0.06) }); },
     },
     {
       id: 'lib: the belly', a: N.swell, b: N.leak, look: LIB_L, hand: 0.8,
-      cam: (t) => shake(path(LIB, [[N.swell, [-0.4, 1.7, 4.4], [0.02, 1.5, 0], 50], [N.leak, [0.1, 1.6, 4.9], [0.02, 1.5, 0], 50]])(t), t, W.hurts, 0.05, 4),
+      cam: orb(LIB, (t) => shake(path(LIB, [[N.swell, [-0.4, 1.7, 4.4], [0.02, 1.5, 0], 50], [N.leak, [0.1, 1.6, 4.9], [0.02, 1.5, 0], 50]])(t), t, W.hurts, 0.05, 4), N.swell, N.leak, 20, 2),
       act: (t, f) => { const k = easeInOutCubic(remap(t, W.swells - 0.25, W.hurts)), h = t > W.hurts - 0.05; f.world.lib({ t }); readers(f, t, h ? 'gasp' : 'look'); f.put('otto', P(LIB, 0.1, 0, 0.1), { face: h ? 'shock' : 'worried', arms: 'flail', phase: t * (h ? 1.4 : 0.6), tears: h ? 1 : 0 } as Pose); f.world.belly(P(LIB, 0.1, 0.62 + 0.06 * k, 0.28), lerp(0.5, 1.22, k) * (1 + 0.025 * Math.sin(t * 15)), 0.04 * Math.sin(t * 9)); f.world.dog({ pos: P(LIB, -0.95, 0, -0.1), mood: 'wide', size: 0.95, rz: wag(t, 8) }); f.world.label({ text: 'OW', pos: P(LIB, 0.72, 2.15, 0.3), k: LBL(t, W.hurts), size: 0.24 }); },
     },
     // ------------------------------------------------ into the blood, to the lungs
     {
       id: 'vein: it leaks', a: N.leak, b: N.ride, look: VEIN_L, hand: 0.8,
-      cam: path(VEIN, [[N.leak, [-0.9, 2.6, 5.0], [-0.5, 2.6, -1.4], 52], [N.ride, [-0.2, 2.5, 5.4], [-0.1, 2.3, -1.2], 52]]),
+      cam: orb(VEIN, path(VEIN, [[N.leak, [-0.9, 2.6, 5.0], [-0.5, 2.6, -1.4], 52], [N.ride, [-0.2, 2.5, 5.4], [-0.1, 2.3, -1.2], 52]]), N.leak, N.ride, 24, 38),
       act: (t, f) => { const u = easeInOutCubic(remap(t, W.leaks - 0.3, W.leaks + 0.7)); f.world.vein({ t, hole: true, raft: P(V(0, 0, 0), -0.1, 1.1, 0.1) }); f.world.gas(0, 0, { pos: P(VEIN, lerp(-1.0, -0.1, u), lerp(3.25, 1.85, u) + 0.5 * Math.sin(Math.PI * u), lerp(-2.5, 0.15, u)), mood: u < 0.15 ? 'push' : u < 0.95 ? 'wide' : 'grin', size: lerp(0.75, 0.95, u), rz: wag(t, 9, 0.06) }); f.world.gas(1, 1, { pos: P(VEIN, -1.0, 3.25, -2.55), mood: 'wide', size: 0.6 * remap(t, W.leaks + 0.2, W.leaks + 0.5) + 0.01 }); },
     },
     {
       id: 'vein: the ride', a: N.ride, b: N.bye, look: VEIN_L, hand: 1.0,
-      cam: path(VEIN, [[N.ride, [0.5, 2.3, 5.6], [0.0, 2.3, -0.6], 54], [N.bye, [-0.2, 2.2, 5.0], [0.0, 2.15, -0.6], 54]]),
+      cam: orb(VEIN, path(VEIN, [[N.ride, [0.5, 2.3, 5.6], [0.0, 2.3, -0.6], 54], [N.bye, [-0.2, 2.2, 5.0], [0.0, 2.15, -0.6], 54]]), N.ride, N.bye, 38, 54),
       act: (t, f) => { const y = 0.1 * Math.sin(t * 5); f.world.vein({ t, go: 2.2, raft: P(V(0, 0, 0), 0.05, 1.12 + y, 0.2) }); f.world.gas(0, 0, { pos: P(VEIN, -0.02, 1.98 + y, 0.3), mood: 'wink', size: 1.15, rz: wag(t, 5, 0.08) }); f.world.gas(1, 1, { pos: P(VEIN, 0.72, 1.72 + y, 0.1), mood: 'wide', size: 0.7, rz: wag(t, 7, 0.08) }); },
     },
     {
       id: 'lib: bye', a: N.bye, b: N.docs, look: LIB_L, hand: 0.8,
-      cam: path(LIB, [[N.bye, [0.3, 1.9, 4.2], [0.05, 1.75, 0], 50], [N.docs, [0.0, 1.85, 3.9], [0.05, 1.75, 0], 50]]),
+      cam: orb(LIB, path(LIB, [[N.bye, [0.3, 1.9, 4.2], [0.05, 1.75, 0], 50], [N.docs, [0.0, 1.85, 3.9], [0.05, 1.75, 0], 50]]), N.bye, N.docs, 16, 4),
       act: (t, f) => { f.world.lib({ t }); readers(f, t, 'read'); f.put('otto', P(LIB, -0.5, 0, 0.1), { face: 'neutral', arms: 'belly', look: 0.8, turn: 0.4, talk: t > W.breathe1 - 0.3 ? 4 : undefined }); puffOut(f, t, W.breathe1 - 0.25, 0, P(LIB, -0.15, 1.32, 0.3), P(LIB, 0.38, 1.95, 0.3), 0.6, 0.88, 'case'); f.world.label({ text: 'BYE!', pos: P(LIB, 0.42, 2.62, 0.3), k: LBL(t, W.breathe1 + 0.25), size: 0.2 }); },
     },
     // ------------------------------------------------ doctors use it
     {
       id: 'clinic: the breath test', a: N.docs, b: N.chart, look: CLINIC_L, hand: 0.7,
-      cam: path(CLINIC, [[N.docs, [0.8, 2.3, 6.2], [0.3, 2.0, -0.6], 52], [N.chart, [0.4, 2.1, 5.6], [0.25, 1.82, -0.6], 52]]),
+      cam: orb(CLINIC, path(CLINIC, [[N.docs, [0.8, 2.3, 6.2], [0.3, 2.0, -0.6], 52], [N.chart, [0.4, 2.1, 5.6], [0.25, 1.82, -0.6], 52]]), N.docs, N.chart, -18, -4),
       act: (t, f) => { const b = remap(t, W.test - 0.35, W.test + 0.8); f.world.clinic({ t, blow: b }); f.world.sci({ pos: P(CLINIC, 1.15, 0, 0.55), mood: 'shrug', size: 1.55, rz: wag(t, 3) }); f.put('otto', P(CLINIC, -0.4, 0, 0.1), { face: 'blow', arms: 'hips', look: 0.6, turn: 0.4, lean: 0.06 * b, squash: 1 - 0.05 * b }); },
     },
     {
       id: 'clinic: the chart', a: N.chart, b: N.surely, look: CLINIC_L, hand: 0.7,
-      cam: path(CLINIC, [[N.chart, [0.4, 2.1, 5.6], [0.25, 1.82, -0.6], 52], [N.chart + 0.7, [-0.5, 2.7, 4.0], [-0.85, 2.55, -2.0], 52], [N.surely, [-0.7, 2.7, 3.7], [-0.88, 2.55, -2.0], 52]]),
+      cam: orb(CLINIC, path(CLINIC, [[N.chart, [0.4, 2.1, 5.6], [0.25, 1.82, -0.6], 52], [N.chart + 0.7, [-0.5, 2.7, 4.0], [-0.85, 2.55, -2.0], 52], [N.surely, [-0.7, 2.7, 3.7], [-0.88, 2.55, -2.0], 52]]), N.chart, N.surely, -4, 6),
       act: (t, f) => { f.world.clinic({ t, blow: 1 }); f.put('otto', P(CLINIC, -0.4, 0, 0.1), { face: 'blow', arms: 'hips', look: -0.6, turn: 0.4 }); f.world.sci({ pos: P(CLINIC, 1.15, 0, 0.55), mood: 'shrug', size: 1.55 }); },
     },
     // ------------------------------------------------ forever? nope
     {
       id: 'lib: forever', a: N.surely, b: N.nope, look: LIB_L, hand: 0.7,
-      cam: path(LIB, [[N.surely, [-0.5, 1.5, 5.0], [0.0, 1.85, 0], 50], [N.nope, [0.0, 1.5, 4.5], [0.0, 1.8, 0], 50]]),
+      cam: orb(LIB, path(LIB, [[N.surely, [-0.5, 1.5, 5.0], [0.0, 1.85, 0], 50], [N.nope, [0.0, 1.5, 4.5], [0.0, 1.8, 0], 50]]), N.surely, N.nope, -22, -4),
       act: (t, f) => { f.world.lib({ t }); readers(f, t, 'read'); f.put('otto', P(LIB, 0.15, 0, 0.2), { face: 'smug', arms: 'hips', lean: squirm(t, 0.25), talk: undefined } as Pose); f.world.belly(P(LIB, 0.15, 0.62, 0.38), 0.82 * (1 + 0.03 * Math.sin(t * 15)), 0.03 * Math.sin(t * 9)); f.world.dog({ pos: P(LIB, -0.85, 0, 0.5), mood: 'blink', size: 0.95 }); f.world.label({ text: 'FOREVER?', pos: P(LIB, 0.1, 2.55, 0.3), k: LBL(t, W.forever), size: 0.24 }); },
     },
     {
       id: 'bed: asleep', a: N.nope, b: N.goes, look: BED_L, hand: 0.5,
-      cam: path(BED, [[N.nope, [0.7, 2.6, 6.2], [0.0, 2.1, -0.8], 52], [N.goes, [0.1, 2.2, 5.1], [0.0, 1.75, -0.8], 52]]),
+      cam: orb(BED, path(BED, [[N.nope, [0.7, 2.6, 6.2], [0.0, 2.1, -0.8], 52], [N.goes, [0.1, 2.2, 5.1], [0.0, 1.75, -0.8], 52]]), N.nope, N.goes, 18, 6),
       act: (t, f) => { f.world.bed({ t, puff: 0, hour: 2 + 0.3 * (t - N.nope) }); f.put('otto', P(BED, -0.4, 1.2, -0.42), { face: 'sleepy', arms: 'down' }, false, { blob: false, roll: Math.PI / 2 - 0.12, pivot: 0.92, sx: 1, sy: 1 }); f.world.dog({ pos: P(BED, -0.72, 0.28, 0.9), mood: 'sleep', size: 0.95, sy: 1 + 0.03 * Math.sin(t * 2.2) }); f.world.label({ text: 'zzz', pos: P(BED, -0.75, 2.05 + 0.06 * Math.sin(t * 3), 0), k: LBL(t, W.asleep), size: 0.2 }); },
     },
     {
       id: 'bed: out it goes', a: N.goes, b: N.plane, look: BED_L, hand: 0.8,
-      cam: (t) => shake(path(BED, [[N.goes, [0.1, 2.2, 5.1], [0.0, 1.75, -0.8], 52], [N.plane, [0.2, 2.2, 5.3], [0.05, 1.9, -0.8], 52]])(t), t, W.goes - 0.15, 0.1, 4),
+      cam: orb(BED, (t) => shake(path(BED, [[N.goes, [0.1, 2.2, 5.1], [0.0, 1.75, -0.8], 52], [N.plane, [0.2, 2.2, 5.3], [0.05, 1.9, -0.8], 52]])(t), t, W.goes - 0.15, 0.1, 4), N.goes, N.plane, 6, -6),
       act: (t, f) => { const g = W.goes - 0.2, u = t - g, p = u > 0 ? Math.min(1, u * 9) * (0.75 + 0.25 * Math.sin(t * 30)) * Math.exp(-Math.max(0, u - 0.5) * 2) : 0; f.world.bed({ t, puff: p, hour: 3 }); f.put('otto', P(BED, -0.4, 1.2 + 0.05 * p, -0.42), { face: 'sleepy', arms: 'down' }, false, { blob: false, roll: Math.PI / 2 - 0.12, pivot: 0.92 }); f.world.dog({ pos: P(BED, -0.72, 0.28 + (u > 0 ? 0.25 * Math.exp(-u * 4) * Math.abs(Math.sin(u * 12)) : 0), 0.9), mood: u > 0.05 ? 'peg' : 'sleep', size: 0.95 }); for (let i = 0; i < 4; i++) puffOut(f, t, g + 0.06 + i * 0.12, i, P(BED, 1.0, 1.25, 0.1), P(BED, [0.35, 0.95, 0.0, 0.7][i], [2.35, 2.75, 3.0, 3.3][i], -0.2), 0.6, 0.62, (['grin', 'wink', 'wide', 'grin'] as const)[i], i % 2); },
     },
     // ------------------------------------------------ the plane
     {
       id: 'plane: worse', a: N.plane, b: N.drop, look: PLANE_L, hand: 1.0,
-      cam: path(PLANE, [[N.plane, [0.9, 2.4, 5.6], [0.0, 1.85, -0.8], 54], [N.drop, [0.4, 2.1, 5.1], [0.0, 1.75, -0.8], 54]]),
+      cam: orb(PLANE, path(PLANE, [[N.plane, [0.9, 2.4, 5.6], [0.0, 1.85, -0.8], 54], [N.drop, [0.4, 2.1, 5.1], [0.0, 1.75, -0.8], 54]]), N.plane, N.drop, 18, 4),
       act: (t, f) => { f.world.plane({ t }); row(f, t, 'bored'); f.put('otto', P(PLANE, 0, -0.28, 0.1), { face: 'worried', arms: 'belly', lean: squirm(t, 0.6), look: Math.sin(t * 3) } as Pose, false, { blob: false }); },
     },
     {
       id: 'plane: it grows', a: N.drop, b: N.sci, look: PLANE_L, hand: 0.8,
-      cam: path(PLANE, [[N.drop, [-0.5, 2.3, 5.2], [0.0, 1.72, -0.3], 52], [N.sci, [0.0, 2.0, 5.0], [0.0, 1.66, -0.3], 52]]),
+      cam: orb(PLANE, path(PLANE, [[N.drop, [-0.5, 2.3, 5.2], [0.0, 1.72, -0.3], 52], [N.sci, [0.0, 2.0, 5.0], [0.0, 1.66, -0.3], 52]]), N.drop, N.sci, -14, -2),
       act: (t, f) => { const g = remap(t, W.drops - 0.5, W.drops + 0.5), k = easeInOutCubic(remap(t, W.grows - 0.3, W.third + 0.2)); f.world.plane({ t, gauge: 1 - g, tray: true, swell: k }); row(f, t, 'bored'); f.put('otto', P(PLANE, -0.05, -0.28, 0.1), { face: k > 0.3 ? 'shock' : 'worried', arms: 'flail', phase: t * (0.4 + k) } as Pose, false, { blob: false }); f.world.belly(P(PLANE, -0.05, 0.5, 0.34), lerp(0.6, 1.05, k) * (1 + 0.02 * Math.sin(t * 15))); f.world.label({ text: '+ 1/3', pos: P(PLANE, 0.62, 2.5, 0.3), k: LBL(t, W.third), size: 0.19 }); },
     },
     {
       id: 'plane: advice', a: N.sci, b: N.just, look: PLANE_L, hand: 0.7,
-      cam: path(PLANE, [[N.sci, [0.6, 2.3, 5.4], [0.0, 1.75, -0.3], 52], [N.just, [0.2, 2.1, 5.2], [0.0, 1.7, -0.3], 52]]),
+      cam: orb(PLANE, path(PLANE, [[N.sci, [0.6, 2.3, 5.4], [0.0, 1.75, -0.3], 52], [N.just, [0.2, 2.1, 5.2], [0.0, 1.7, -0.3], 52]]), N.sci, N.just, 14, 4),
       act: (t, f) => { f.world.plane({ t }); row(f, t, 'bored', true); f.put('otto', P(PLANE, 0, -0.28, -0.1), { face: 'worried', arms: 'belly', look: 0.8 } as Pose, false, { blob: false }); f.world.sci({ pos: P(PLANE, 0.82, 0, 0.45), mood: t > W.advice - 0.1 ? 'shrug' : 'hold', size: 1.62, rz: wag(t, 4) }); },
     },
     {
       id: 'plane: let it go', a: N.just, b: N.y69, look: PLANE_L, hand: 0.9,
-      cam: (t) => shake(path(PLANE, [[N.just, [0.2, 2.2, 5.0], [0.0, 1.7, -0.3], 52], [N.y69, [-0.2, 2.2, 5.6], [0.0, 1.9, -0.3], 52]])(t), t, W.go1, 0.06, 3),
+      cam: orb(PLANE, (t) => shake(path(PLANE, [[N.just, [0.2, 2.2, 5.0], [0.0, 1.7, -0.3], 52], [N.y69, [-0.2, 2.2, 5.6], [0.0, 1.9, -0.3], 52]])(t), t, W.go1, 0.06, 3), N.just, N.y69, 4, -8),
       act: (t, f) => { const g = t > W.go1 - 0.15; f.world.plane({ t, free: g }); row(f, t, g ? 'ease' : 'bored', true); f.put('otto', P(PLANE, 0, -0.28, -0.1), { face: g ? 'laugh' : 'worried', arms: g ? 'up' : 'belly' } as Pose, false, { blob: false }); f.world.sci({ pos: P(PLANE, 0.82, 0, 0.45), mood: 'shrug', size: 1.62, rz: wag(t, 4) }); for (let i = 0; i < 6; i++) puffOut(f, t, W.go1 - 0.15 + i * 0.05, i, P(PLANE, -1.3 + i * 0.45, 0.9, 0.2), P(PLANE, -1.15 + i * 0.45, 2.5 + 0.4 * (i % 2), 0.0), 0.55, 0.55, (['grin', 'wink', 'calm'] as const)[i % 3], i % 2); },
     },
     // ------------------------------------------------ 1969
     {
       id: 'test: space food', a: N.y69, b: N.ship, look: TEST_L, hand: 0.7,
-      cam: path(TEST, [[N.y69, [-0.5, 2.5, 6.6], [0.0, 2.5, -0.8], 54], [W.fed, [-0.2, 2.1, 5.7], [0.0, 2.12, -0.8], 54], [N.ship, [0.2, 2.4, 6.0], [0.05, 2.5, -0.8], 54]]),
+      cam: orb(TEST, path(TEST, [[N.y69, [-0.5, 2.5, 6.6], [0.0, 2.5, -0.8], 54], [W.fed, [-0.2, 2.1, 5.7], [0.0, 2.12, -0.8], 54], [N.ship, [0.2, 2.4, 6.0], [0.05, 2.5, -0.8], 54]]), N.y69, N.ship, 18, -6),
       act: (t, f) => { const m = t > W.measured - 0.15; f.world.test({ t, gas: easeOutCubic(remap(t, W.measured - 0.1, W.measured + 0.6)) }); [0, 1, 3].forEach((i, n) => f.world.man(i, { pos: P(TEST, -1.15 + n * 1.15, 0.72, -0.72), mood: m ? 'gasp' : Math.sin(t * 5 + n * 2) > -0.3 ? 'tube' : 'bored', size: 1.28, rz: wag(t + n, m ? 12 : 3) })); f.world.dog({ pos: P(TEST, 0.55, 0, 0.75), mood: m ? 'peg' : 'sit', size: 0.9, rz: wag(t, 4) }); f.world.label({ text: '1969', pos: P(TEST, 0.05, 2.72, 0.2), k: LBL(t, N.y69 + 0.5) * (1 - remap(t, W.measured - 0.5, W.measured - 0.2)), size: 0.3 }); f.world.whiff(0, 3, t, m ? 0.9 : 0.001, (u, i) => [P(TEST, -1.0 + i * 1.0, 2.2 + 0.8 * u, 0.1), m ? 0.8 * Math.sin(Math.PI * u) : 0]); },
     },
     {
       id: 'ship: fire', a: N.ship, b: N.so, look: SHIP_L, hand: 1.0,
-      cam: path(SHIP, [[N.ship, [0.6, 2.4, 6.0], [0.0, 2.55, -0.8], 54], [N.so, [-0.1, 2.3, 5.1], [0.0, 2.45, -0.8], 54]]),
+      cam: orb(SHIP, path(SHIP, [[N.ship, [0.6, 2.4, 6.0], [0.0, 2.55, -0.8], 54], [N.so, [-0.1, 2.3, 5.1], [0.0, 2.45, -0.8], 54]]), N.ship, N.so, -16, 6),
       act: (t, f) => { const w = t > W.fire - 0.2; f.world.ship({ t }); f.world.astro(0, { pos: P(SHIP, -0.65, 2.35 + 0.1 * Math.sin(t * 2), 0.1), mood: w ? 'wide' : 'float', size: 1.5, rz: 0.2 * Math.sin(t * 1.5) }); f.world.astro(1, { pos: P(SHIP, 0.9, 1.75 + 0.1 * Math.sin(t * 2.3 + 1), -0.5), mood: w ? 'wide' : 'float', size: 1.35, rz: -0.35 + 0.15 * Math.sin(t * 1.7), flip: true }); for (let i = 0; i < 4; i++) { const a = t * 0.7 + i * 1.57; f.world.gas(i, i % 2, { pos: P(SHIP, 0.25 + 1.0 * Math.cos(a), 3.2 + 0.45 * Math.sin(a * 1.3), 0.3), mood: w ? 'wide' : 'grin', size: 0.5, rz: 0.3 * Math.sin(t * 2 + i) }); } f.world.flame(0, 1, t, 0.001, () => [P(SHIP, 0.55, 2.75 + 0.05 * Math.sin(t * 9), 0.5), w ? 1.1 + 0.12 * Math.sin(t * 19) : 0.01, 0.1 * Math.sin(t * 13)]); },
     },
     // ------------------------------------------------ so: it gets out anyway
     {
       id: 'lib: so', a: N.so, b: N.sore, look: LIB_L, hand: 1.0,
-      cam: path(LIB, [[N.so, [0.6, 2.2, 6.2], [0.0, 2.25, -0.6], 53], [N.sore, [0.2, 1.8, 4.9], [0.0, 1.75, -0.2], 53]]),
+      cam: orb(LIB, path(LIB, [[N.so, [0.6, 2.2, 6.2], [0.0, 2.25, -0.6], 53], [N.sore, [0.2, 1.8, 4.9], [0.0, 1.75, -0.2], 53]]), N.so, N.sore, 24, 8),
       act: (t, f) => { f.world.lib({ t }); readers(f, t, 'look'); f.put('otto', P(LIB, 0.15, 0, 0.1), { face: 'determined', arms: 'belly', lean: squirm(t, 1.3), walk: t * 2.5, tears: 1 } as Pose); f.world.belly(P(LIB, 0.15, 0.64, 0.28), 1.0 * (1 + 0.04 * Math.sin(t * 17)), squirm(t, 1.3)); f.world.dog({ pos: P(LIB, -0.85, 0, 0.5), mood: 'peg', size: 0.95, rz: wag(t, 6) }); },
     },
     {
       id: 'lib: anyway', a: N.sore, b: N.garden, look: LIB_L, hand: 0.8,
-      cam: (t) => shake(path(LIB, [[N.sore, [-0.3, 1.9, 5.0], [0.0, 1.8, -0.2], 53], [W.gets, [-0.1, 2.0, 5.3], [0.0, 2.0, -0.2], 53], [N.garden, [0.1, 2.1, 5.9], [0.0, 2.25, -0.4], 53]])(t), t, W.gets, 0.14, 3.5),
+      cam: orb(LIB, (t) => shake(path(LIB, [[N.sore, [-0.3, 1.9, 5.0], [0.0, 1.8, -0.2], 53], [W.gets, [-0.1, 2.0, 5.3], [0.0, 2.0, -0.2], 53], [N.garden, [0.1, 2.1, 5.9], [0.0, 2.25, -0.4], 53]])(t), t, W.gets, 0.14, 3.5), N.sore, N.garden, -14, 2),
       act: (t, f) => { const g = W.gets - 0.1, u = t - g, o = u > 0; f.world.lib({ t }); readers(f, t, o ? 'gasp' : 'look'); f.put('otto', P(LIB, 0.15, o ? 0.3 * Math.exp(-u * 3) * Math.abs(Math.sin(u * 8)) : 0, 0.1), { face: o ? 'shock' : 'worried', arms: o ? 'up' : 'belly', lean: squirm(t, o ? 0.4 : 1), phase: t } as Pose); const k = o ? Math.max(0, 1 - u * 4) : 1; if (k > 0.02) f.world.belly(P(LIB, 0.15, 0.64, 0.28), (0.45 + 0.6 * k) * (1 + 0.04 * Math.sin(t * 17)), squirm(t, 1)); for (let i = 0; i < 7; i++) puffOut(f, t, g + 0.02 + i * 0.07, i, P(LIB, 0.25, 0.7, -0.1), P(LIB, [-0.95, 0.95, -0.35, 0.6, -1.1, 1.15, 0.05][i], [2.25, 2.3, 2.85, 3.0, 3.2, 3.35, 3.55][i], [-0.5, -0.4, -0.6, -0.6, -0.8, -0.8, -0.9][i]), 0.6, 0.68, (['grin', 'wink', 'wide', 'grin', 'calm', 'wink', 'grin'] as const)[i], i % 3 === 1 ? 1 : 0); f.world.dog({ pos: P(LIB, -0.85, o ? 0.25 * Math.exp(-u * 4) : 0, 0.5), mood: 'peg', size: 0.95, rz: o ? 0.15 * Math.exp(-u) * Math.sin(u * 12) : 0 }); },
     },
     // ------------------------------------------------ outside; and the dog
     {
       id: 'garden: let it go', a: N.garden, b: N.dog, look: GARDEN_L, hand: 0.8,
-      cam: path(GARDEN, [[N.garden, [0.7, 2.1, 5.8], [0.0, 2.1, -0.6], 52], [N.dog, [0.1, 1.9, 5.2], [0.0, 1.95, -0.6], 52]]),
+      cam: orb(GARDEN, path(GARDEN, [[N.garden, [0.7, 2.1, 5.8], [0.0, 2.1, -0.6], 52], [N.dog, [0.1, 1.9, 5.2], [0.0, 1.95, -0.6], 52]]), N.garden, N.dog, -20, -4),
       act: (t, f) => { const g = W.let2 - 0.05, o = t > g; f.world.garden({ t, wilt: easeInOutCubic(remap(t, g + 0.1, g + 0.8)) }); f.put('otto', P(GARDEN, lerp(-0.9, -0.1, easeOutCubic(remap(t, N.garden, W.outside + 0.4))), 0, 0.2), { face: o ? 'laugh' : 'determined', arms: o ? 'up' : 'belly', walk: t < W.outside + 0.3 ? t * 2.4 : undefined, squash: o ? 1 + 0.03 * Math.sin(t * 20) : 1 } as Pose); for (let i = 0; i < 5; i++) puffOut(f, t, g + i * 0.1, i, P(GARDEN, 0.1, 0.7, 0.0), P(GARDEN, [0.45, 0.95, 0.15, 0.75, 1.1][i], [2.15, 2.55, 2.85, 3.3, 1.85][i], -0.2), 0.7, 0.62, (['grin', 'wink', 'case', 'calm', 'grin'] as const)[i], i % 2); f.world.dog({ pos: P(GARDEN, 0.95, 0, 0.7), mood: o ? 'peg' : 'sit', size: 0.9, flip: true, rz: wag(t, 5) }); },
     },
     {
       id: 'garden: the dog', a: N.dog, b: W.end + 0.01, look: GARDEN_L, hand: 0.6,
-      cam: path(GARDEN, [[N.dog, [-0.4, 1.9, 5.0], [0.05, 1.45, 0], 50], [W.dog, [0.0, 1.7, 4.7], [0.0, 1.3, 0], 50], [W.end, [0.1, 1.65, 4.5], [0.0, 1.25, 0], 50]]),
+      cam: orb(GARDEN, path(GARDEN, [[N.dog, [-0.4, 1.9, 5.0], [0.05, 1.45, 0], 50], [W.dog, [0.0, 1.7, 4.7], [0.0, 1.3, 0], 50], [W.end, [0.1, 1.65, 4.5], [0.0, 1.25, 0], 50]]), N.dog, W.end, 16, 2),
       act: (t, f) => { const g = W.dog + 0.42, u = t - g, o = u > 0; f.world.garden({ t, wilt: o ? easeOutCubic(Math.min(1, u * 2.5)) : 0.0, banner: { pos: P(V(0, 0, 0), 0.5, 1.95, -0.25), rz: 0.05 * Math.sin(t * 3) } }); f.put('otto', P(GARDEN, -0.68, 0, -0.35), { face: o ? 'shock' : 'smirk', arms: o ? 'flail' : 'point', look: 0.8, turn: 0.3, phase: t } as Pose); f.world.dog({ pos: P(GARDEN, 0.28, o ? 0.12 * Math.exp(-u * 6) : 0, 0.6), mood: o ? 'smug' : 'sad', size: 1.3, flip: false, rz: o ? 0.06 * Math.sin(t * 24) * Math.exp(-u * 4) : wag(t, 3) }); if (o) puffOut(f, t, g, 0, P(GARDEN, -0.25, 0.35, 0.65), P(GARDEN, -0.34, 0.98, 0.75), 0.4, 0.52, 'grin'); puffOut(f, t, g + 0.45, 1, P(GARDEN, -0.25, 0.35, 0.6), P(GARDEN, -0.42, 2.25, 0.3), 0.7, 0.4, 'wink'); puffOut(f, t, g + 0.7, 2, P(GARDEN, -0.25, 0.35, 0.6), P(GARDEN, -0.68, 2.72, 0.2), 0.7, 0.34, 'grin'); },
     },
   ];
@@ -600,7 +607,7 @@ export class Film {
     this.core.view(this.scene, weight, {
       clear: new THREE.Color(p.look.clear),
       ink: p.look.ink,
-      inkFar: 150,
+      inkFar: 26,
       bloom: p.look.bloom,
       bloomThreshold: p.look.bloomThreshold,
       focus: p.focus ? p.focus(t) : cam.pos.distanceTo(cam.tgt),
