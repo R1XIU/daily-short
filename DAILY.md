@@ -145,6 +145,25 @@ Still first: the face, the action and the sign must be the clearest thing in the
 a face or over writing, is calmer in colour than the cast, and any writing on it is whole or not there. The music stays
 calm. If the renders get too slow, cut props far from the camera first.
 
+## 3e. Real 3D places and far more detail (the user, 2027-01-02: "내일부터 디테일 개선에 엄청 신경써 지금도 디테일이 너무 안좋아 그리고 하나도 배경이 3d가 아니야")
+
+This comes before every number in this file. What made the films look flat (checked in the code of film 26): mountains, balloons, planes and
+far buildings were pictures on upright planes (`pic()`), the ground was one flat plane, the walls were bare planes with wallpaper, and the camera
+only crept forward, so nothing slid past anything else. For every film made from 2027-01-03 on:
+
+- **No painted backdrop.** Mountains, hills, buildings, trees, clouds, vehicles and furniture are geometry with volume. `pic()` is only for
+  faces, signs, screens, posters and things that are flat in life. The ground has height (`terrain`), and things sit in it, not on it.
+- **Show the depth in every shot.** Objects at 4 or more distances (near the lens, action, middle, far); far ones paler and bluer; a key light
+  from the side with clear shadows that fall across the ground and over other objects.
+- **Move the camera so the depth is seen.** In most shots over 2 s the camera travels sideways, arcs or rises by at least 0.8 m, so that near
+  things visibly slide across far ones. A plain creep forward isn't enough.
+- **Detail on the things themselves, not on their textures:** planks with gaps, roof tiles, window frames with depth, handles, bolts, cables,
+  snow on ledges, grass and stones, folds and seams, lit rooms inside windows. At least 12 modelled props in each place, and the hero object
+  of a shot is built from 15 or more parts.
+- **Fewer places, built properly.** 5 or 6 rich places seen from several angles are better than 10 thin ones.
+- **The test, on stills before v1:** two stills of each place from camera positions 1.5 m apart. If the background looks the same in both, or
+  something looks like a cut-out, rebuild it. Then compare with film 26: the new place must be clearly richer side by side.
+
 ## 4. The loop: v2 … v5, then stop
 
 Each round, as the skill's `references/loop.md` says: measure ours
