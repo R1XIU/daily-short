@@ -37,18 +37,22 @@ const AIR: Look = { ...IN, hemiSky: '#eaf4ff', hemiGround: '#d0d0dc', key: 1.65,
 const at = (x: number, L: Partial<Look> = {}): Look => ({ ...IN, shadow: [x, -0.5, 7, 1.5], ...L });
 const DAY: Look = { ...AIR, hemiGround: '#c8d0ec', key: 1.45, fog: '#ccd8ec', fogDensity: 0.006, clear: '#ccd8ec', sky: { ...AIR.sky, top: '#70b0e8', bottom: '#dce8f0' }, grade: { ...BASE.grade, exposure: 0.49 }, snow: 0.3, snowSpeed: 0.35, snowColor: '#ffffff', snowSize: 0.5 };
 const out = (x: number, L: Partial<Look> = {}): Look => ({ ...DAY, shadow: [x, -1, 8, 1.5], ...L });
-export const SLOPE_L = out(0);
+/** light from the side, so every shape has a bright and a dark face */
+const SIDE: Partial<Look> = { keyDir: dir(-0.62, 0.7, 0.62) };
+const ROOM: Partial<Look> = { ...SIDE, hemi: 1.7, hemiSky: '#fff6ea', hemiGround: '#ecc8b0', key: 1.5, fog: '#e8e0e4', fogDensity: 0.012, clear: '#ccd8ec', sky: { ...SKY, top: '#70b0e8', bottom: '#e4ecf4' } };
+const OPEN: Partial<Look> = { ...SIDE, hemi: 0.95, fogDensity: 0.011 };
+export const SLOPE_L = out(0, { ...OPEN, keyColor: '#fff8ee', hemiSky: '#e4f0ff', hemiGround: '#ccd6f4' });
 /** the same slope at the end of the day */
 export const DUSK_L = out(0, { hemiSky: '#ffdcd0', hemiGround: '#b0a8dc', keyColor: '#ffc890', keyDir: dir(0.55, 0.5, 0.75), fog: '#f0c4b8', clear: '#f0c4b8', sky: { ...SKY, top: '#9498e0', bottom: '#ffd0a8' }, snow: 0.15 });
-export const FAIR_L = out(400, { hemiSky: '#a8b4f0', hemiGround: '#8c88cc', hemi: 0.85, key: 0.85, keyColor: '#ffd8b4', fog: '#3c4488', clear: '#3c4488', sky: { ...SKY, top: '#2c3884', bottom: '#7070c0', stars: 1.0, neb: 0.3 }, grade: { ...BASE.grade, exposure: 0.66 }, snow: 0.6 });
-export const CAKE_L = at(800, { hemiSky: '#fff4e8', grade: { ...BASE.grade, exposure: 0.52 } });
-export const RIDGE_L = out(1200, { hemiSky: '#dce4f4', key: 1.15, keyColor: '#ffe8d4', fog: '#a8b0d0', clear: '#a8b0d0', sky: { ...SKY, top: '#8c9ccc', bottom: '#d4d8e8' }, grade: { ...BASE.grade, exposure: 0.48 }, snow: 0.5 });
-export const RUN_L = out(1600, { hemiSky: '#dce4f4', key: 1.2, keyColor: '#ffe8d4', fog: '#b0b8d8', clear: '#b0b8d8', sky: { ...SKY, top: '#8c9ccc', bottom: '#d4d8e8' }, grade: { ...BASE.grade, exposure: 0.47 }, snow: 0.6, snowSpeed: 0.8 });
-export const LINE_L = at(2000, { hemiSky: '#e8eef4', keyColor: '#ffecd0', grade: { ...BASE.grade, exposure: 0.5 } });
-export const UNDER_L = at(2400, { hemiSky: '#c4d4ff', hemiGround: '#8c98d0', hemi: 0.95, key: 1.0, keyColor: '#dce4ff', shadow: [2400, -0.5, 7, 2], sky: { ...SKY, top: '#8c9ccc', bottom: '#d4d8e8' }, grade: { ...BASE.grade, exposure: 0.6 } });
-export const STAND_L = out(2800, { sky: { ...SKY, top: '#5c94cc', bottom: '#e8e0dc' } });
-export const SHOP_L = at(3200, { hemiSky: '#f4f4ff', keyColor: '#ffeed8', grade: { ...BASE.grade, exposure: 0.53 } });
-export const SEARCH_L = out(3600, { hemiSky: '#c8c4f0', hemiGround: '#9c9cd8', hemi: 0.95, key: 1.05, keyColor: '#ffc8a0', shadow: [3600, -1, 8, 3], fog: '#8c88c0', clear: '#8c88c0', sky: { ...SKY, top: '#5860b4', bottom: '#d8a0a8', stars: 0.5 }, grade: { ...BASE.grade, exposure: 0.58 }, snow: 0.7 });
+export const FAIR_L = out(400, { hemiSky: '#a8b4f0', hemiGround: '#8c88cc', hemi: 0.85, key: 0.85, keyColor: '#ffd8b4', fog: '#3c4488', clear: '#3c4488', sky: { ...SKY, top: '#2c3884', bottom: '#7070c0', stars: 1.0, neb: 0.3 }, grade: { ...BASE.grade, exposure: 0.66 }, snow: 0.6, ...OPEN });
+export const CAKE_L = at(800, { hemiSky: '#fff4e8', grade: { ...BASE.grade, exposure: 0.46 }, ...ROOM });
+export const RIDGE_L = out(1200, { hemiSky: '#dce4f4', key: 1.15, keyColor: '#ffe8d4', fog: '#a8b0d0', clear: '#a8b0d0', sky: { ...SKY, top: '#8c9ccc', bottom: '#d4d8e8' }, grade: { ...BASE.grade, exposure: 0.55 }, snow: 0.5, ...OPEN });
+export const RUN_L = out(1600, { hemiSky: '#dce4f4', key: 1.2, keyColor: '#ffe8d4', fog: '#b0b8d8', clear: '#b0b8d8', sky: { ...SKY, top: '#8c9ccc', bottom: '#d4d8e8' }, grade: { ...BASE.grade, exposure: 0.52 }, snow: 0.6, snowSpeed: 0.8, ...OPEN });
+export const LINE_L = at(2000, { hemiSky: '#e8eef4', keyColor: '#ffecd0', grade: { ...BASE.grade, exposure: 0.5 }, ...ROOM });
+export const UNDER_L = at(2400, { hemiSky: '#c4d4ff', hemiGround: '#8c98d0', hemi: 0.95, key: 1.0, keyColor: '#dce4ff', shadow: [2400, -0.5, 7, 2], sky: { ...SKY, top: '#8c9ccc', bottom: '#d4d8e8' }, grade: { ...BASE.grade, exposure: 0.6 }, ...SIDE });
+export const STAND_L = out(2800, { sky: { ...SKY, top: '#5c94cc', bottom: '#e8e0dc' }, ...OPEN, keyColor: '#fff8ee', hemiGround: '#ccd6f4' });
+export const SHOP_L = at(3200, { hemiSky: '#f4f4ff', keyColor: '#ffeed8', grade: { ...BASE.grade, exposure: 0.46 }, ...ROOM, hemi: 1.45 });
+export const SEARCH_L = out(3600, { hemiSky: '#c8c4f0', hemiGround: '#9c9cd8', hemi: 0.95, key: 1.05, keyColor: '#ffc8a0', shadow: [3600, -1, 8, 3], fog: '#8c88c0', clear: '#8c88c0', sky: { ...SKY, top: '#5860b4', bottom: '#d8a0a8', stars: 0.5 }, grade: { ...BASE.grade, exposure: 0.58 }, snow: 0.7, ...OPEN });
 /** The film-wide trim (the tunnel film's, already measured against the references). */
 export const TRIM: Partial<Grade> = { exposure: 0.70, gamma: 2.35, lift: 0.07, contrast: 1.35, sat: 0.84, gain: 1.15 };
 
