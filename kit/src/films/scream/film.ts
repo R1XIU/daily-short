@@ -355,7 +355,7 @@ function shots(): Shot[] {
     },
     {
       id: 'dusk: watch your step', a: N.just, b: W.end + 0.01, look: DUSK_L, hand: 0.6,
-      cam: orb(SLOPE, (t) => shake(path(SLOPE, [[N.just, [-0.2, 1.1, 4.3], [0.05, 1.55, 0], 50], [W.step, [0.0, 1.0, 3.9], [0.05, 1.5, 0], 50], [W.step + 0.55, [0.1, 1.2, 5.9], [0.15, 2.45, -1.5], 54], [W.end, [0.1, 1.2, 6.2], [0.15, 2.6, -1.5], 54]])(t), t, W.step + 0.12, 0.1, 2.5), N.just, W.end + 0.01, -12, 4),
+      cam: orb(SLOPE, (t) => shake(path(SLOPE, [[N.just, [-0.3, 1.2, 5.1], [-0.12, 1.7, 0], 54], [W.step, [-0.1, 1.1, 4.7], [-0.12, 1.6, 0], 54], [W.step + 0.55, [0.1, 1.2, 5.9], [0.15, 2.45, -1.5], 54], [W.end, [0.1, 1.2, 6.2], [0.15, 2.6, -1.5], 54]])(t), t, W.step + 0.12, 0.1, 2.5), N.just, W.end + 0.01, -12, 4),
       act: (t, f) => { const g = W.step + 0.12, o = t > g, x = lerp(-0.5, 0.18, remap(t, N.just, W.step)), hop = o ? 0 : 0.14 * Math.abs(Math.sin((t - N.just) * 8)); f.world.slope({ t, sun: true, shush: false, jolt: o ? 1 : 0, crack: easeOutCubic(remap(t, g, g + 0.7)) }); peakFace(f, t, t > g + 0.3 ? 'wide' : 'sleep', 4.0); f.put('otto', P(SLOPE, -0.85, 0, -0.5), { face: o ? 'shock' : 'smirk', arms: o ? 'up' : 'hips', look: 0.7 } as Pose); f.put('mabel', P(SLOPE, 0.95, 0, -0.5), { face: o ? 'shock' : 'neutral', arms: o ? 'up' : 'down', look: -0.7 } as Pose); f.world.mar({ pos: P(SLOPE, x, hop, 0.9), mood: o ? 'wide' : 'tip', size: 0.82, rz: o ? 0.04 * Math.sin(t * 22) : wag(t, 8, 0.07) }); f.world.label({ text: 'crunch', pos: P(SLOPE, 0.12, 1.85, 0.6), k: LBL(t, g, 0.02, 0.12) * (1 - remap(t, g + 0.8, g + 1.0)), size: 0.15, rz: -0.08 }); burst(f, t, g, P(SLOPE, 0.2, 0.1, 1.1), 0.7, 10, 0.6); },
     },
   ];
